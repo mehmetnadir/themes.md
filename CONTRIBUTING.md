@@ -1,4 +1,4 @@
-# Contributing to AI Design Tokens
+# Contributing to themes.md
 
 We love community contributions! If you have perfected a specific aesthetic for AI generation, we want it in our free core library.
 

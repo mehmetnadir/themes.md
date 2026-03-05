@@ -1,4 +1,4 @@
-# The Vision: AI Design Marketplace
+# The Vision: themes.md (AI Design Marketplace)
 
 Our open-source GitHub repository is just Phase 1. The ultimate goal is to launch the **World's First Marketplace for AI-Readable Design Tokens**.
 

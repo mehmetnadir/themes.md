@@ -1,6 +1,6 @@
-# AI Design Tokens 🎨🤖
+# themes.md 🎨🤖
 
-Welcome to the **AI Design Tokens** repository! This open-source community provides meticulously crafted, **AI-readable Design System Profiles (.md)** that you can feed directly into AI coding agents (like Cursor, Claude, v0, Windsurf) to generate perfectly styled, consistent, and beautiful web applications in seconds.
+Welcome to the **themes.md** repository! This open-source community provides meticulously crafted, **AI-readable Design System Profiles (.md)** that you can feed directly into AI coding agents (like Cursor, Claude, v0, Windsurf) to generate perfectly styled, consistent, and beautiful web applications in seconds.
 
 ## The Problem
 Telling an AI to "make it look modern and sleek" usually results in generic, uninspired designs. To get a truly premium UI, you need to provide specific rules for colors, typography, padding, and micro-interactions. Prompting these manually wastes tokens, time, and patience.
