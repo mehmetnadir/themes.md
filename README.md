@@ -15,7 +15,7 @@ We provide **"Design Tokens as Markdown"**. Each `.md` file in our `themes/` dir
 4. Watch the AI generate a pixel-perfect UI on the first try.
 
 ## Available Themes (Free Core Collection)
-- **[Xquik Modern SaaS](./themes/xquik-modern-saas.md):** Dark mode first, cyber-security/dev-tool aesthetic. High tech, neon glows, and data-driven minimal styling.
+- **[Modern SaaS](./themes/modern-saas.md):** Dark mode first, cyber-security/dev-tool aesthetic. High tech, neon glows, and data-driven minimal styling.
 - **[Nadir Premium Editorial](./themes/nadir-premium-editorial.md):** Sophisticated, modern editorial layout with high contrast, elegant typography, and a premium gallery feel. (Extracted from the Nadir Premium Portfolio).
 
 ## The Marketplace Vision 🚀

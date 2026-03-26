@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteHive — Yapay Zekâ Destekli Bilgi Yönetimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Phudu:wght@400;700&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== BOLD KNOWLEDGE SaaS — Design Tokens ===== */
+:root {
+  /* Colors — Light */
+  --bg-page: #FCFCFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F5F6F7;
+  --bg-surface-dim: #F0F1F2;
+  --text-primary: #0D0D0D;
+  --text-secondary: #999999;
+  --text-muted: rgba(0, 0, 0, 0.4);
+  /* Colors — Dark sections */
+  --bg-dark: #0D0D0D;
+  --bg-dark-alt: #0E0E0E;
+  --bg-dark-elevated: #333333;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-secondary: rgba(255, 255, 255, 0.6);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.4);
+  /* Accent */
+  --gold: #FBDA5F;
+  --gold-hover: #FFE066;
+  --gold-dim: rgba(251, 218, 95, 0.15);
+  --link-blue: #006AFF;
+  --green-glow: rgba(34, 197, 94, 0.35);
+  --green-glow-soft: rgba(34, 197, 94, 0.12);
+  /* Borders & Shadows */
+  --border-hairline: rgba(0, 0, 0, 0.1) 0 0 0 0.5px;
+  --border-light: rgba(30, 30, 31, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --shadow-card: rgba(0, 0, 0, 0.2) 0px 0px 20px -16px;
+  --shadow-hairline: rgba(0, 0, 0, 0.1) 0px 0px 0px 0.5px;
+  /* Radii — signature super-pill */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 160px;
+  /* Fonts */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-accent: 'Phudu', cursive;
+  --font-mono: 'Inconsolata', monospace;
+  /* Spacing */
+  --section-gap: 100px;
+  --container-max: 1200px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-display);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px; background: rgba(252,252,252,0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+.nav-logo { font-weight: 900; font-size: 20px; color: var(--text-primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.nav-logo .logo-icon { width: 28px; height: 28px; background: var(--gold); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-link { color: var(--text-primary); text-decoration: none; font-size: 15px; font-weight: 600; transition: color 0.2s; }
+.nav-link:hover { color: var(--text-secondary); }
+.nav-cta {
+  background: var(--gold); color: var(--text-primary); font-weight: 700; font-size: 14px;
+  padding: 10px 24px; border-radius: var(--radius-pill); text-decoration: none;
+  transition: all 0.2s; border: none; cursor: pointer;
+}
+.nav-cta:hover { background: var(--gold-hover); transform: scale(1.02); }
+.mobile-menu { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.mobile-menu span { display: block; width: 20px; height: 2px; background: var(--text-primary); margin: 4px 0; border-radius: 2px; }
+
+/* ===== HERO ===== */
+.hero {
+  padding: 160px 24px 80px; text-align: center;
+  max-width: var(--container-max); margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 18px; border-radius: var(--radius-pill);
+  background: var(--gold-dim); font-size: 13px; font-weight: 600;
+  color: var(--text-primary); margin-bottom: 28px;
+  font-family: var(--font-accent);
+}
+.hero h1 {
+  font-size: clamp(40px, 6vw, 64px); font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 20px;
+  text-wrap: balance;
+}
+.hero h1 .gold { color: var(--gold); }
+.hero p {
+  font-size: 20px; line-height: 1.5; color: var(--text-secondary);
+  max-width: 560px; margin: 0 auto 36px; text-wrap: pretty;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--text-primary); font-weight: 700; font-size: 16px;
+  padding: 14px 36px; border-radius: var(--radius-pill); text-decoration: none;
+  transition: all 0.2s; border: none; cursor: pointer;
+}
+.btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px) scale(1.02); }
+.btn-gold:active { transform: scale(0.98); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--text-primary); font-weight: 600; font-size: 16px;
+  padding: 14px 36px; border-radius: var(--radius-pill); text-decoration: none;
+  border: 1px solid rgba(0,0,0,0.15); transition: all 0.2s; cursor: pointer;
+}
+.btn-outline:hover { background: rgba(0,0,0,0.04); }
+
+/* ===== HERO MOCKUP ===== */
+.hero-mockup {
+  max-width: 900px; margin: 56px auto 0; border-radius: var(--radius-xl);
+  overflow: hidden; box-shadow: var(--shadow-card), var(--shadow-hairline);
+  background: var(--bg-surface);
+}
+.mockup-bar {
+  display: flex; align-items: center; gap: 6px; padding: 14px 18px;
+  background: var(--bg-surface-alt); border-bottom: 1px solid var(--border-light);
+}
+.mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mockup-dot.r { background: #ff5f57; } .mockup-dot.y { background: #ffbd2e; } .mockup-dot.g { background: #28c840; }
+.mockup-body {
+  padding: 32px; display: grid; grid-template-columns: 240px 1fr; gap: 24px; min-height: 340px;
+}
+.mockup-sidebar { display: flex; flex-direction: column; gap: 4px; }
+.mockup-sidebar-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  border-radius: var(--radius-md); font-size: 13px; font-weight: 500;
+  color: var(--text-secondary); cursor: default; transition: all 0.2s;
+}
+.mockup-sidebar-item.active { background: var(--gold-dim); color: var(--text-primary); font-weight: 600; }
+.mockup-sidebar-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.mockup-main { display: flex; flex-direction: column; gap: 16px; }
+.mockup-note {
+  padding: 20px; border-radius: var(--radius-lg); background: var(--bg-surface-alt);
+  box-shadow: var(--shadow-hairline);
+}
+.mockup-note h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.mockup-note p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.mockup-note .tag {
+  display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 600; margin-top: 8px;
+}
+.tag-gold { background: var(--gold-dim); color: #8a7530; }
+.tag-green { background: rgba(34,197,94,0.1); color: #1a7a3a; }
+.tag-blue { background: rgba(0,106,255,0.08); color: #004ebd; }
+
+/* ===== LOGO BAR ===== */
+.logo-bar {
+  padding: 48px 24px; text-align: center;
+  border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);
+}
+.logo-bar p { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+.logo-bar-logos { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; opacity: 0.35; }
+.logo-bar-logos span { font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: 0.02em; }
+
+/* ===== SECTIONS ===== */
+.section { padding: var(--section-gap) 24px; max-width: var(--container-max); margin: 0 auto; }
+.section-dark {
+  background: var(--bg-dark); color: var(--text-on-dark);
+  padding: var(--section-gap) 24px; margin: 0; max-width: none;
+}
+.section-dark .section-inner { max-width: var(--container-max); margin: 0 auto; }
+.section-label {
+  font-size: 14px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;
+}
+.section-dark .section-label { color: var(--text-on-dark-muted); }
+.section h2 {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance;
+}
+.section p.sub {
+  font-size: 18px; line-height: 1.6; color: var(--text-secondary);
+  max-width: 560px; text-wrap: pretty;
+}
+.section-dark p.sub { color: var(--text-on-dark-secondary); }
+.section-center { text-align: center; }
+.section-center p.sub { margin: 0 auto; }
+
+/* ===== FEATURES ===== */
+.feature-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; padding: 60px 0;
+}
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+.feature-text h3 { font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 12px; }
+.feature-text p { font-size: 17px; line-height: 1.65; color: var(--text-secondary); }
+.section-dark .feature-text p { color: var(--text-on-dark-secondary); }
+.feature-text .feature-tags { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.feature-tag {
+  padding: 5px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600;
+  background: var(--gold-dim); color: #8a7530;
+}
+.section-dark .feature-tag { background: rgba(251,218,95,0.15); color: var(--gold); }
+.feature-visual {
+  border-radius: var(--radius-xl); overflow: hidden;
+  background: var(--bg-surface-alt); aspect-ratio: 4/3;
+  box-shadow: var(--shadow-hairline);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; color: var(--text-muted);
+}
+.section-dark .feature-visual { background: var(--bg-dark-elevated); box-shadow: none; }
+
+/* ===== SUBFEATURE GRID ===== */
+.subfeature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.subfeature-card {
+  padding: 28px 24px; border-radius: var(--radius-lg);
+  background: var(--bg-surface); box-shadow: var(--shadow-hairline);
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1); cursor: default;
+}
+.subfeature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card), var(--shadow-hairline); }
+.subfeature-card .icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.subfeature-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+.subfeature-card p { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+/* ===== STATS ===== */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; text-align: center; }
+.stat-num { font-family: var(--font-mono); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--gold); }
+.stat-label { font-size: 14px; font-weight: 500; color: var(--text-on-dark-muted); margin-top: 4px; }
+
+/* ===== PRICING ===== */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 48px auto 0; }
+.pricing-card {
+  padding: 36px 28px; border-radius: var(--radius-xl);
+  background: var(--bg-surface); box-shadow: var(--shadow-hairline);
+  transition: all 0.3s; text-align: left;
+}
+.pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card), var(--shadow-hairline); }
+.pricing-card.featured { border: 2px solid var(--gold); position: relative; }
+.pricing-card.featured::before {
+  content: 'En Popüler'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--text-primary); padding: 4px 16px;
+  border-radius: var(--radius-pill); font-size: 11px; font-weight: 700;
+}
+.pricing-card .plan-name { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.pricing-card .plan-price { font-family: var(--font-mono); font-size: 46px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 4px; }
+.pricing-card .plan-price span { font-size: 16px; font-weight: 400; color: var(--text-secondary); }
+.pricing-card .plan-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+.pricing-features { list-style: none; margin-bottom: 28px; }
+.pricing-features li { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; color: var(--text-secondary); }
+.pricing-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+.btn-full { width: 100%; text-align: center; justify-content: center; }
+
+/* ===== CTA ===== */
+.cta-section {
+  text-align: center; padding: 80px 24px; margin: 0;
+  background: var(--bg-dark); color: var(--text-on-dark);
+}
+.cta-section h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; text-wrap: balance; }
+.cta-section p { font-size: 18px; color: var(--text-on-dark-secondary); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--bg-dark); color: var(--text-on-dark-muted);
+  padding: 40px 24px; text-align: center;
+  border-top: 1px solid var(--border-dark);
+}
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 12px; }
+.footer-links a { font-size: 13px; color: var(--text-on-dark-muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer p { font-size: 12px; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; } .reveal-d2 { transition-delay: 0.2s; } .reveal-d3 { transition-delay: 0.3s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .feature-row { grid-template-columns: 1fr; gap: 32px; }
+  .feature-row.reverse { direction: ltr; }
+  .subfeature-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .mockup-body { grid-template-columns: 1fr; }
+  .mockup-sidebar { display: none; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .mobile-menu { display: block; }
+  .hero { padding: 120px 16px 60px; }
+  .hero h1 { font-size: 36px; }
+  .section, .section-dark { padding: 64px 16px; }
+  .subfeature-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-outline { width: 100%; max-width: 300px; justify-content: center; }
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat-num { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🐝</div>
+    NoteHive
+  </a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Özellikler</a>
+    <a href="#pricing" class="nav-link">Fiyatlandırma</a>
+    <a href="#" class="nav-link">Blog</a>
+    <a href="#" class="nav-cta">Ücretsiz Başla</a>
+  </div>
+  <button class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge reveal">🐝 Yapay zekâ ile not alma</div>
+  <h1 class="reveal">Notlarınız artık<br><span class="gold">sizin için düşünsün</span></h1>
+  <p class="reveal">Web'den, kitaplardan, videolardan topladığınız her bilgiyi yapay zekâ ile organize edin. Sorular sorun, bağlantılar kurun, bilgiyi üretin.</p>
+  <div class="hero-actions reveal">
+    <a href="#" class="btn-gold">Ücretsiz Deneyin →</a>
+    <a href="#features" class="btn-outline">Nasıl Çalışır?</a>
+  </div>
+
+  <!-- MOCKUP -->
+  <div class="hero-mockup reveal">
+    <div class="mockup-bar">
+      <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+      <span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-weight:500;">notehive.app/workspace</span>
+    </div>
+    <div class="mockup-body">
+      <div class="mockup-sidebar">
+        <div style="font-size:14px;font-weight:800;padding:10px 14px;margin-bottom:8px;">🐝 NoteHive</div>
+        <div class="mockup-sidebar-item active"><div class="dot" style="background:var(--gold)"></div> Tüm Notlar</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#006AFF"></div> Araştırmalar</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#28c840"></div> Projeler</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#ff6b6b"></div> Yer İşaretleri</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:var(--text-secondary)"></div> Arşiv</div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-light);">
+          <div class="mockup-sidebar-item"><div class="dot" style="background:var(--gold)"></div> AI Asistanı</div>
+        </div>
+      </div>
+      <div class="mockup-main">
+        <div class="mockup-note">
+          <h4>React Server Components Derinlemesine</h4>
+          <p>Server Component'ler istemci tarafında JavaScript göndermez. Bu, bundle boyutunu dramatik şekilde azaltır ve ilk yükleme süresini iyileştirir...</p>
+          <span class="tag tag-blue">React</span>
+          <span class="tag tag-green">Araştırma</span>
+        </div>
+        <div class="mockup-note">
+          <h4>OKLCH Renk Uzayı — Neden Önemli?</h4>
+          <p>Algısal olarak uniform, P3 gamut destekli. HSL'deki mavi-sarı tutarsızlığı OKLCH'da çözülüyor...</p>
+          <span class="tag tag-gold">Tasarım</span>
+        </div>
+        <div class="mockup-note">
+          <h4>2026 SaaS Büyüme Stratejileri</h4>
+          <p>Product-led growth artık standart. Freemium → aktif kullanıcı → ödeme dönüşümü zinciri...</p>
+          <span class="tag tag-green">İş Geliştirme</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO BAR -->
+<div class="logo-bar reveal">
+  <p>Binlerce ekip NoteHive ile çalışıyor</p>
+  <div class="logo-bar-logos">
+    <span>Spotify</span><span>Shopify</span><span>Notion</span><span>Linear</span><span>Vercel</span><span>Stripe</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-center reveal">
+    <div class="section-label">NoteHive ile neler yapabilirsiniz</div>
+    <h2>Bilgiyi yakalayın, düzenleyin, kullanın</h2>
+  </div>
+
+  <div class="feature-row reveal">
+    <div class="feature-text">
+      <h3>Tek tıkla her şeyi kaydedin</h3>
+      <p>Web sayfaları, YouTube videoları, makaleler, PDF'ler — karşınıza çıkan her bilgiyi tek tıkla NoteHive'a gönderin. Tarayıcı eklentisi ile anında yakalayın.</p>
+      <div class="feature-tags">
+        <span class="feature-tag">Chrome Eklentisi</span>
+        <span class="feature-tag">Mobil Uygulama</span>
+        <span class="feature-tag">API</span>
+      </div>
+    </div>
+    <div class="feature-visual">📥</div>
+  </div>
+
+  <div class="feature-row reverse reveal">
+    <div class="feature-text">
+      <h3>AI otomatik organize etsin</h3>
+      <p>Yapay zekâ notlarınızı kategorize eder, etiketler, ilişkilendirir. Siz etiket düşünmekle vakit kaybetmeyin — AI bunu sizin için yapar.</p>
+      <div class="feature-tags">
+        <span class="feature-tag">Otomatik Etiket</span>
+        <span class="feature-tag">Akıllı Klasör</span>
+      </div>
+    </div>
+    <div class="feature-visual">🧠</div>
+  </div>
+</section>
+
+<!-- DARK FEATURE SECTION -->
+<section class="section-dark">
+  <div class="section-inner">
+    <div class="feature-row reveal">
+      <div class="feature-text">
+        <h3>Bilginize sorular sorun</h3>
+        <p>Kaydettiğiniz tüm bilgiler üzerinde arama yapın, sorular sorun, bağlantılar keşfedin. AI, notlarınız arasındaki ilişkileri sizin için bulur.</p>
+        <div class="feature-tags">
+          <span class="feature-tag">Semantik Arama</span>
+          <span class="feature-tag">AI Soru-Cevap</span>
+          <span class="feature-tag">Bağlam Haritası</span>
+        </div>
+      </div>
+      <div class="feature-visual" style="box-shadow: rgba(34,197,94,0.35) 0 0 30px 8px inset, rgba(34,197,94,0.12) 0 0 80px 15px inset;">🔍</div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row reveal">
+      <div><div class="stat-num" data-target="12000">0</div><div class="stat-label">Aktif kullanıcı</div></div>
+      <div><div class="stat-num" data-target="3">0</div><div class="stat-label">Milyon+ kaydedilen not</div></div>
+      <div><div class="stat-num" data-target="95">0</div><div class="stat-label">Kullanıcı memnuniyeti %</div></div>
+      <div><div class="stat-num" data-target="50">0</div><div class="stat-label">Zaman tasarrufu %</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBFEATURES -->
+<section class="section">
+  <div class="section-center reveal">
+    <div class="section-label">Daha fazlası</div>
+    <h2>Tüm özellikler bir arada</h2>
+    <p class="sub">İhtiyacınız olan her araç tek platformda.</p>
+  </div>
+  <div class="subfeature-grid">
+    <div class="subfeature-card reveal"><span class="icon">📹</span><h4>Video Özeti</h4><p>YouTube videolarını otomatik özetleyin, önemli noktaları çıkarın.</p></div>
+    <div class="subfeature-card reveal reveal-d1"><span class="icon">📰</span><h4>Makale Özeti</h4><p>Uzun makaleleri saniyeler içinde özetleyin, kilit bilgileri yakalayın.</p></div>
+    <div class="subfeature-card reveal reveal-d2"><span class="icon">🔖</span><h4>Akıllı Yer İşareti</h4><p>Yer işaretleriniz artık organize ve aranabilir.</p></div>
+    <div class="subfeature-card reveal"><span class="icon">✏️</span><h4>Web Notu</h4><p>Herhangi bir web sayfasının üzerine not alın, vurgulayın.</p></div>
+    <div class="subfeature-card reveal reveal-d1"><span class="icon">🔗</span><h4>Bağlam Haritası</h4><p>Notlarınız arasındaki ilişkileri görsel olarak keşfedin.</p></div>
+    <div class="subfeature-card reveal reveal-d2"><span class="icon">📤</span><h4>Kolay Paylaşım</h4><p>Notları ve koleksiyonları ekibinizle paylaşın.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-center reveal">
+    <div class="section-label">Fiyatlandırma</div>
+    <h2>Basit, şeffaf planlar</h2>
+    <p class="sub">Gizli ücret yok. İhtiyacınıza uygun planı seçin.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0<span>/ay</span></div>
+      <div class="plan-desc">Kişisel kullanım</div>
+      <ul class="pricing-features">
+        <li>100 not/ay</li>
+        <li>Temel AI özetleme</li>
+        <li>Tarayıcı eklentisi</li>
+        <li>Mobil uygulama</li>
+      </ul>
+      <a href="#" class="btn-outline btn-full">Ücretsiz Başla</a>
+    </div>
+    <div class="pricing-card featured reveal reveal-d1">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$9<span>/ay</span></div>
+      <div class="plan-desc">Profesyoneller için</div>
+      <ul class="pricing-features">
+        <li>Sınırsız not</li>
+        <li>Gelişmiş AI + soru-cevap</li>
+        <li>Bağlam haritası</li>
+        <li>Ekip paylaşımı (5 kişi)</li>
+        <li>Öncelikli destek</li>
+      </ul>
+      <a href="#" class="btn-gold btn-full">14 Gün Ücretsiz Dene</a>
+    </div>
+    <div class="pricing-card reveal reveal-d2">
+      <div class="plan-name">Takım</div>
+      <div class="plan-price">$29<span>/ay</span></div>
+      <div class="plan-desc">Büyüyen ekipler</div>
+      <ul class="pricing-features">
+        <li>Her şey Pro'da olan</li>
+        <li>Sınırsız ekip üyesi</li>
+        <li>Yönetici paneli</li>
+        <li>SSO + API erişimi</li>
+        <li>Adanmış destek</li>
+      </ul>
+      <a href="#" class="btn-outline btn-full">Satış ile Görüşün</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="reveal">Bilginizi güce dönüştürün</h2>
+  <p class="reveal">14 günlük ücretsiz denemeyle başlayın. Kredi kartı gerekmez.</p>
+  <a href="#" class="btn-gold reveal" style="font-size:17px;padding:16px 44px;">Hemen Başlayın →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">Hakkımızda</a><a href="#">Blog</a><a href="#">Yardım Merkezi</a><a href="#">Gizlilik</a><a href="#">İletişim</a>
+  </div>
+  <p>© 2025 NoteHive. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Counter animation
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = 'true';
+      const target = parseInt(e.target.dataset.target);
+      const start = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - start) / 2000, 1);
+        e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => cObs.observe(el));
+</script>
+</body>
+</html>

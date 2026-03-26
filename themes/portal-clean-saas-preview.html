@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Clean SaaS — Theme Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #000;
+  background: #F7F7F7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.nav.scrolled {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: #fff;
+}
+.nav.scrolled .nav-logo { color: #000; }
+.nav-logo svg { width: 32px; height: 32px; }
+.nav-logo span {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700; font-size: 18px;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-link {
+  color: rgba(255,255,255,0.85); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  padding: 8px 16px; border-radius: 50px;
+  transition: all 0.3s ease;
+}
+.nav.scrolled .nav-link { color: rgba(0,0,0,0.7); }
+.nav-link:hover { color: #fff; }
+.nav.scrolled .nav-link:hover { color: #000; }
+.nav-link.active {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+}
+.nav.scrolled .nav-link.active {
+  background: rgba(0,0,0,0.06);
+  border-color: rgba(0,0,0,0.1);
+  color: #000;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 120px 24px 80px;
+}
+
+/* Sky gradient */
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #0f0f3d 0%,
+    #1a1a5e 15%,
+    #2d2b7c 30%,
+    #4a3a8a 45%,
+    #7a4a8a 55%,
+    #c46a7a 65%,
+    #e8808a 72%,
+    #f4a985 80%,
+    #f8c87c 88%,
+    #fad68a 95%,
+    #F7F7F7 100%
+  );
+}
+
+/* Stars */
+.stars {
+  position: absolute; inset: 0; z-index: 1;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 4px rgba(180, 239, 249, 0.8));
+  animation: twinkle 3s ease-in-out infinite;
+}
+.star:nth-child(2n) { animation-delay: 0.5s; }
+.star:nth-child(3n) { animation-delay: 1.2s; width: 2px; height: 2px; }
+.star:nth-child(5n) { animation-delay: 2s; width: 4px; height: 4px; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Decorative sparkle SVGs */
+.sparkle {
+  position: absolute; z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(180, 239, 249, 0.6));
+}
+.sparkle svg { width: 100%; height: 100%; }
+
+/* Mountains */
+.mountains {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  z-index: 2; height: 35%;
+}
+
+/* Robot */
+.robot {
+  position: absolute; bottom: 5%; right: 8%;
+  z-index: 4; width: 120px; height: 140px;
+}
+
+/* Hero content */
+.hero-content {
+  position: relative; z-index: 5;
+  max-width: 800px;
+}
+.hero-content h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 52px; font-weight: 400;
+  line-height: 1.15; letter-spacing: -0.01em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.hero-content p {
+  font-size: 16px; line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+  max-width: 600px; margin: 0 auto 36px;
+}
+.hero-cta {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  border-radius: 50px;
+  color: #fff; font-size: 15px; font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  background: rgba(255,255,255,0.05);
+}
+.hero-cta:hover {
+  border-color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+/* Hero mockup */
+.hero-mockup {
+  position: relative; z-index: 5;
+  margin-top: 60px;
+  width: 100%; max-width: 900px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.1),
+    0 20px 60px rgba(0,0,0,0.3);
+  padding: 16px;
+}
+.mockup-inner {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.mockup-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+.mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+.mockup-dot.red { background: #ff5f57; }
+.mockup-dot.yellow { background: #ffbd2e; }
+.mockup-dot.green { background: #28c840; }
+.mockup-content { padding: 24px; min-height: 280px; }
+.mockup-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.mockup-avatar { display: flex; align-items: center; gap: 10px; }
+.mockup-avatar-img {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.mockup-avatar-text h4 { font-size: 13px; font-weight: 600; color: #000; }
+.mockup-avatar-text p { font-size: 11px; color: rgba(0,0,0,0.5); text-align: left; margin: 0; }
+.mockup-nav-links { display: flex; gap: 16px; }
+.mockup-nav-links span { font-size: 12px; color: rgba(0,0,0,0.4); font-weight: 500; }
+.mockup-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 8px;
+  background: #f0f0f0; font-size: 12px; font-weight: 600;
+  margin-bottom: 20px;
+}
+.mockup-badge::before {
+  content: ''; width: 8px; height: 8px; border-radius: 3px;
+  background: #007AFF; display: block;
+}
+.mockup-project-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; font-weight: 400;
+  color: #000; margin-bottom: 16px; line-height: 1.3;
+}
+.mockup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mockup-card { padding: 16px; border-radius: 12px; border: 1px solid #eee; }
+.mockup-card label {
+  font-size: 10px; color: rgba(0,0,0,0.4);
+  text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;
+}
+.mockup-card .value { font-size: 13px; font-weight: 600; color: #000; margin-top: 4px; }
+.mockup-card .status { display: flex; align-items: center; gap: 6px; }
+.mockup-card .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #28c840; }
+.mockup-card .price-row {
+  display: flex; justify-content: space-between;
+  padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px;
+}
+.mockup-card .price-row:last-child { border-bottom: none; }
+.mockup-card .price-row span:first-child { color: rgba(0,0,0,0.5); }
+.mockup-card .price-row span:last-child { font-weight: 600; font-family: 'IBM Plex Mono', monospace; }
+
+/* ===== SECTIONS ===== */
+.section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+.section-narrow { max-width: 700px; margin: 0 auto; text-align: center; }
+.section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px; font-weight: 400; line-height: 1.2;
+  color: #000; margin-bottom: 16px;
+}
+.section p.subtitle {
+  font-size: 17px; line-height: 1.6; color: rgba(0,0,0,0.55); margin-bottom: 48px;
+}
+
+/* Value Grid */
+.value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+.value-card {
+  background: #fff; border-radius: 24px; padding: 32px 24px; text-align: center;
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.04), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.06), 0 20px 60px -1.25px rgba(0,0,0,0.1);
+}
+.value-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(0, 122, 255, 0.08);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.value-icon svg { width: 24px; height: 24px; color: #007AFF; }
+.value-card h3 { font-size: 15px; font-weight: 700; color: #000; margin-bottom: 8px; }
+.value-card p { font-size: 14px; line-height: 1.5; color: rgba(0,0,0,0.5); }
+
+/* Feature Row */
+.feature-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; padding: 80px 0;
+}
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+.feature-text h2 { font-size: 32px; margin-bottom: 16px; text-align: left; }
+.feature-text p { font-size: 16px; line-height: 1.7; color: rgba(0,0,0,0.55); text-align: left; }
+.feature-list { list-style: none; margin-top: 24px; }
+.feature-list li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  font-size: 14px; font-weight: 500; color: rgba(0,0,0,0.7); text-align: left;
+}
+.feature-list li svg { width: 18px; height: 18px; color: #007AFF; flex-shrink: 0; }
+.feature-image {
+  background: #fff; border-radius: 24px; padding: 8px;
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+}
+.feature-image-inner {
+  width: 100%; aspect-ratio: 4/3; border-radius: 18px;
+  background: linear-gradient(135deg, #e8e0f0, #d0d8f0, #c8e0e8);
+}
+
+/* Payment Cards */
+.payment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 32px; }
+.payment-card {
+  background: #fff; border-radius: 20px; padding: 28px;
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+}
+.payment-card h4 { font-size: 15px; font-weight: 700; color: #000; margin-bottom: 6px; }
+.payment-card p { font-size: 13px; line-height: 1.5; color: rgba(0,0,0,0.5); }
+
+/* Project Cards */
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+.project-card {
+  background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+.project-card:hover { transform: translateY(-4px); }
+.project-card-image { width: 100%; aspect-ratio: 16/10; background: linear-gradient(135deg, #dcd0f0, #b8c8f0); }
+.project-card:nth-child(2) .project-card-image { background: linear-gradient(135deg, #d0e8d8, #a8d0c0); }
+.project-card:nth-child(3) .project-card-image { background: linear-gradient(135deg, #f0d8c8, #e0b8a0); }
+.project-card-body { padding: 20px; }
+.project-card-body h4 { font-size: 14px; font-weight: 600; color: #000; margin-bottom: 4px; }
+.project-card-body .price { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: #000; }
+.project-card-body .status-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 50px;
+  font-size: 11px; font-weight: 600; background: #e8f5e9; color: #2e7d32; margin-top: 8px;
+}
+
+/* Steps */
+.steps { display: flex; gap: 32px; margin-top: 48px; position: relative; }
+.steps::before {
+  content: ''; position: absolute; top: 24px; left: 24px; right: 24px;
+  height: 2px; background: linear-gradient(90deg, #007AFF, rgba(0,122,255,0.2)); z-index: 0;
+}
+.step { flex: 1; text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 48px; height: 48px; border-radius: 50%; background: #007AFF;
+  color: #fff; font-weight: 700; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(0,122,255,0.3);
+}
+.step h4 { font-size: 14px; font-weight: 700; color: #000; margin-bottom: 6px; }
+.step p { font-size: 13px; line-height: 1.5; color: rgba(0,0,0,0.5); }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+.pricing-card {
+  background: #fff; border-radius: 24px; padding: 40px 32px; text-align: left;
+  box-shadow: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+}
+.pricing-card.featured { border: 2px solid #007AFF; position: relative; }
+.pricing-card.featured::before {
+  content: 'Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: #007AFF; color: #fff; padding: 4px 16px; border-radius: 50px; font-size: 12px; font-weight: 600;
+}
+.pricing-card .plan-name {
+  font-size: 14px; font-weight: 600; color: rgba(0,0,0,0.5); margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.pricing-card .plan-price {
+  font-family: 'IBM Plex Mono', monospace; font-size: 42px; font-weight: 700; color: #000; margin-bottom: 4px;
+}
+.pricing-card .plan-price span { font-size: 16px; font-weight: 400; color: rgba(0,0,0,0.4); }
+.pricing-card .plan-desc { font-size: 14px; color: rgba(0,0,0,0.5); margin-bottom: 24px; }
+.pricing-features { list-style: none; margin-bottom: 32px; }
+.pricing-features li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; color: rgba(0,0,0,0.7);
+}
+.pricing-features li svg { width: 16px; height: 16px; color: #007AFF; }
+.btn-primary {
+  display: block; width: 100%; padding: 14px 24px;
+  background: #007AFF; color: #fff; border: none; border-radius: 50px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  text-align: center; text-decoration: none; transition: all 0.2s ease;
+  box-shadow: inset 0px 1px 0px 1px rgb(140, 194, 255);
+}
+.btn-primary:hover { background: #0099FF; transform: translateY(-1px); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-secondary {
+  display: block; width: 100%; padding: 14px 24px;
+  background: transparent; color: #000; border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 50px; font-size: 15px; font-weight: 600; cursor: pointer;
+  text-align: center; text-decoration: none; transition: all 0.2s ease;
+}
+.btn-secondary:hover { background: rgba(0,0,0,0.04); }
+
+/* Testimonial */
+.testimonial { text-align: center; max-width: 700px; margin: 0 auto; padding: 80px 24px; }
+.testimonial blockquote {
+  font-family: 'DM Serif Display', serif; font-size: 28px; font-style: italic;
+  line-height: 1.4; color: #000; margin-bottom: 32px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.testimonial-info h4 { font-size: 14px; font-weight: 600; color: #000; }
+.testimonial-info p { font-size: 13px; color: rgba(0,0,0,0.5); }
+
+/* Final CTA */
+.final-cta { text-align: center; padding: 80px 24px 120px; max-width: 600px; margin: 0 auto; }
+.final-cta h2 { font-family: 'DM Serif Display', serif; font-size: 40px; color: #000; margin-bottom: 16px; }
+.final-cta p { font-size: 16px; color: rgba(0,0,0,0.5); margin-bottom: 32px; }
+
+/* Footer */
+.footer { text-align: center; padding: 40px 24px; border-top: 1px solid #e5e5e5; }
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 16px; }
+.footer-links a { font-size: 14px; color: rgba(0,0,0,0.5); text-decoration: none; transition: color 0.2s ease; }
+.footer-links a:hover { color: #007AFF; }
+.footer p { font-size: 12px; color: rgba(0,0,0,0.3); }
+
+/* Scroll Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .value-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-row { grid-template-columns: 1fr; gap: 32px; }
+  .feature-row.reverse { direction: ltr; }
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav { padding: 16px 20px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-mockup { margin-top: 40px; }
+  .mockup-grid { grid-template-columns: 1fr; }
+  .mockup-nav-links { display: none; }
+  .section { padding: 60px 20px; }
+  .section h2 { font-size: 28px; }
+  .value-grid { grid-template-columns: 1fr; }
+  .steps { flex-direction: column; gap: 24px; }
+  .steps::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .project-grid { grid-template-columns: 1fr; }
+  .payment-grid { grid-template-columns: 1fr; }
+  .robot { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="8" fill="currentColor" fill-opacity="0.15"/>
+      <path d="M10 16L14 12L22 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 20L22 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    </svg>
+    <span>Portal</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link active">Product</a>
+    <a href="#pricing" class="nav-link">Blog</a>
+    <a href="#footer" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Sparkle decorations -->
+  <div class="sparkle" style="top:12%;left:8%;width:20px;height:20px;">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="white" opacity="0.6"/></svg>
+  </div>
+  <div class="sparkle" style="top:18%;right:12%;width:16px;height:16px;">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="white" opacity="0.4"/></svg>
+  </div>
+  <div class="sparkle" style="top:8%;left:35%;width:12px;height:12px;">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="white" opacity="0.5"/></svg>
+  </div>
+  <div class="sparkle" style="top:25%;right:30%;width:14px;height:14px;">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="white" opacity="0.35"/></svg>
+  </div>
+  <div class="sparkle" style="top:6%;right:45%;width:10px;height:10px;">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="white" opacity="0.45"/></svg>
+  </div>
+
+  <!-- Mountains -->
+  <div class="mountains">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" style="position:absolute;bottom:0;width:100%;height:100%;">
+      <path d="M0 400V200C100 180 200 140 350 170C500 200 550 120 700 150C850 180 950 100 1100 130C1250 160 1350 140 1440 160V400H0Z" fill="#122a2a"/>
+      <path d="M0 400V260C80 240 180 220 300 250C420 280 500 200 650 230C800 260 900 190 1050 220C1200 250 1300 210 1440 240V400H0Z" fill="#0d2020"/>
+    </svg>
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none" style="position:absolute;bottom:0;width:100%;height:70%;">
+      <path d="M0 300V180C120 200 250 150 400 170C550 190 700 130 850 160C1000 190 1150 140 1300 170C1350 175 1400 180 1440 185V300H0Z" fill="#0a1a1a"/>
+    </svg>
+  </div>
+
+  <!-- Robot character -->
+  <div class="robot">
+    <svg viewBox="0 0 120 150" fill="none">
+      <rect x="25" y="50" width="70" height="60" rx="12" fill="#E8A030"/>
+      <rect x="30" y="55" width="60" height="50" rx="8" fill="#F0B040"/>
+      <rect x="30" y="20" width="60" height="35" rx="10" fill="#E8A030"/>
+      <rect x="35" y="25" width="50" height="25" rx="6" fill="#F0B040"/>
+      <circle cx="50" cy="37" r="6" fill="#fff"/>
+      <circle cx="70" cy="37" r="6" fill="#fff"/>
+      <circle cx="51" cy="38" r="3" fill="#222"/>
+      <circle cx="71" cy="38" r="3" fill="#222"/>
+      <line x1="60" y1="20" x2="60" y2="8" stroke="#E8A030" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="60" cy="6" r="4" fill="#FF6B6B"/>
+      <rect x="10" y="60" width="18" height="10" rx="5" fill="#E8A030"/>
+      <rect x="92" y="60" width="18" height="10" rx="5" fill="#E8A030"/>
+      <rect x="38" y="108" width="14" height="22" rx="6" fill="#E8A030"/>
+      <rect x="68" y="108" width="14" height="22" rx="6" fill="#E8A030"/>
+      <rect x="34" y="126" width="22" height="10" rx="5" fill="#D09028"/>
+      <rect x="64" y="126" width="22" height="10" rx="5" fill="#D09028"/>
+      <rect x="45" y="68" width="30" height="20" rx="4" fill="#E8A030"/>
+      <rect x="48" y="71" width="24" height="14" rx="3" fill="#222" opacity="0.2"/>
+      <circle cx="55" cy="78" r="3" fill="#28c840"/>
+      <circle cx="65" cy="78" r="3" fill="#FF6B6B"/>
+    </svg>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <h1>Your beautiful freelance toolkit.<br>From sending proposals to getting paid</h1>
+    <p>Make your services stand out by presenting them with finesse. Forget emailing PDFs, late payments, or not hearing back. Send branded digital proposals, collect payments, & more.</p>
+    <a href="#features" class="hero-cta">Join beta</a>
+  </div>
+
+  <!-- Hero Mockup -->
+  <div class="hero-mockup">
+    <div class="mockup-inner">
+      <div class="mockup-bar">
+        <div class="mockup-dot red"></div>
+        <div class="mockup-dot yellow"></div>
+        <div class="mockup-dot green"></div>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-header">
+          <div class="mockup-avatar">
+            <div class="mockup-avatar-img"></div>
+            <div class="mockup-avatar-text">
+              <h4>Roman Tesliuk</h4>
+              <p>Creating digital experiences & building ideas</p>
+            </div>
+          </div>
+          <div class="mockup-nav-links">
+            <span>Portfolio</span>
+            <span>Twitter</span>
+            <span>Contact</span>
+          </div>
+        </div>
+        <div class="mockup-badge">All Projects</div>
+        <div class="mockup-project-title">0&#8594;1 Mobile App Design for a travel companion app</div>
+        <div class="mockup-grid">
+          <div class="mockup-card">
+            <div class="status" style="margin-bottom:12px;">
+              <div class="status-dot"></div>
+              <div class="value" style="color:#2e7d32;">Active</div>
+            </div>
+            <label>Project Status</label>
+            <p style="font-size:12px;color:rgba(0,0,0,0.5);margin-top:8px;line-height:1.4;">You have successfully paid the down payment and started the project.</p>
+          </div>
+          <div class="mockup-card">
+            <div class="price-row"><span>Total Price</span><span>11,900&euro;</span></div>
+            <div class="price-row"><span>Subtotal</span><span>10,000&euro;</span></div>
+            <div class="price-row"><span>19% VAT</span><span>1,900&euro;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPOSITION -->
+<section class="section" id="features">
+  <div class="section-narrow reveal">
+    <h2>Your projects deserve a beautiful digital home</h2>
+    <p class="subtitle">Not another PDF. Portal gives you everything to run your freelance business with style.</p>
+  </div>
+  <div class="value-grid">
+    <div class="value-card reveal">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+      </div>
+      <h3>Create proposals</h3>
+      <p>Beautiful branded proposals that impress your clients</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <h3>Receive payments</h3>
+      <p>40+ payment options, down payments, and subscriptions</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <h3>Run subscriptions</h3>
+      <p>Recurring billing made simple for retainer clients</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <h3>Transfer deliverables</h3>
+      <p>Share files and assets securely with your clients</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE: PRESENT -->
+<section class="section">
+  <div class="feature-row reveal">
+    <div class="feature-text">
+      <h2>Present your work with style</h2>
+      <p>Customize your portal with your brand colors, fonts, and assets. Make every client touchpoint feel uniquely yours.</p>
+      <ul class="feature-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Custom branding & colors</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Personalized project pages</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Professional client experience</li>
+      </ul>
+    </div>
+    <div class="feature-image"><div class="feature-image-inner"></div></div>
+  </div>
+</section>
+
+<!-- FEATURE: PAYMENTS -->
+<section class="section">
+  <div class="feature-row reverse reveal">
+    <div class="feature-text">
+      <h2>Stop chasing clients for payments</h2>
+      <p>Get paid on time, every time. Portal handles invoicing, reminders, and payment collection so you can focus on the work.</p>
+      <div class="payment-grid">
+        <div class="payment-card"><h4>40+ payment options</h4><p>Credit cards, bank transfers, and more</p></div>
+        <div class="payment-card"><h4>Down payments</h4><p>Collect deposits before starting work</p></div>
+        <div class="payment-card"><h4>Buy now, pay later</h4><p>Flexible payment plans for clients</p></div>
+        <div class="payment-card"><h4>Recurring payments</h4><p>Automatic billing for retainers</p></div>
+      </div>
+    </div>
+    <div class="feature-image"><div class="feature-image-inner" style="background:linear-gradient(135deg,#d0f0d8,#a8e0c0,#80d0b0);"></div></div>
+  </div>
+</section>
+
+<!-- PROJECT TYPES -->
+<section class="section" id="projects">
+  <div class="section-narrow reveal">
+    <h2>A freelance toolkit for any type of project</h2>
+    <p class="subtitle">Whether you're designing apps, building websites, or creating brands — Portal adapts to your workflow.</p>
+  </div>
+  <div class="project-grid">
+    <div class="project-card reveal">
+      <div class="project-card-image"></div>
+      <div class="project-card-body"><h4>Mobile app design</h4><div class="price">4,500&euro;</div><div class="status-badge">paid</div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-image"></div>
+      <div class="project-card-body"><h4>Landing page design</h4><div class="price">5,250&euro;</div><div class="status-badge">paid</div></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-image"></div>
+      <div class="project-card-body"><h4>iOS app development</h4><div class="price">8,000&euro;</div><div class="status-badge">paid</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-narrow reveal">
+    <h2>How it works</h2>
+    <p class="subtitle">Five simple steps from proposal to payment.</p>
+  </div>
+  <div class="steps reveal">
+    <div class="step"><div class="step-num">1</div><h4>Select project type</h4><p>Choose from templates or create custom</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Send invite</h4><p>Share your portal link with the client</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Client reviews</h4><p>They review proposal and approve</p></div>
+    <div class="step"><div class="step-num">4</div><h4>Complete & transfer</h4><p>Deliver files through the portal</p></div>
+    <div class="step"><div class="step-num">5</div><h4>Get paid!</h4><p>Automatic payment collection</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-narrow reveal">
+    <h2>Pricing? Glad you asked.</h2>
+    <p class="subtitle">Start free, upgrade when you're ready.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0<span>/mo</span></div>
+      <div class="plan-desc">Perfect for getting started</div>
+      <ul class="pricing-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 3 active projects</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Basic proposals</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Payment collection</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> File transfers</li>
+      </ul>
+      <a href="#" class="btn-secondary">Get started free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$19<span>/mo</span></div>
+      <div class="plan-desc">For growing freelancers</div>
+      <ul class="pricing-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Unlimited projects</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Custom branding</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Down payments & subscriptions</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Analytics dashboard</li>
+      </ul>
+      <a href="#" class="btn-primary">Start free trial</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial reveal">
+  <blockquote>"I built Portal because I was tired of the messy workflow — scattered PDFs, chasing invoices, unprofessional-looking proposals. I wanted something beautiful and simple."</blockquote>
+  <div class="testimonial-author">
+    <div class="testimonial-avatar"></div>
+    <div class="testimonial-info"><h4>Roman Tesliuk</h4><p>Maker of Portal &middot; Berlin, Germany</p></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta reveal">
+  <h2>Grow your freelance business with Portal</h2>
+  <p>Join the beta and be among the first to experience a better way to freelance.</p>
+  <a href="#" class="btn-primary" style="display:inline-block;width:auto;padding:16px 40px;">Join beta now</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="footer-links"><a href="#">Contact</a><a href="#">Blog</a><a href="#">Legal</a></div>
+  <p>&copy; 2025 Portal. All rights reserved.</p>
+</footer>
+
+<script>
+// Generate stars
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 55 + '%';
+  star.style.animationDelay = (Math.random() * 4) + 's';
+  star.style.animationDuration = (2 + Math.random() * 3) + 's';
+  starsContainer.appendChild(star);
+}
+
+// Nav scroll behavior
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 100);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
