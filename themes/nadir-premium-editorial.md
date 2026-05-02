@@ -1,3 +1,76 @@
+---
+name: nadir-premium-editorial
+slug: nadir-premium-editorial
+version: "2.0"
+extends: editorial
+description: Editorial gallery aesthetic — like a high-end fashion magazine or art exhibit. Oversized typography, dramatic spacing, breaking the grid.
+
+colors:
+  background: "#F9F9F7"          # cream, never pure white
+  background-dark: "#1A1A1A"     # dark mode adapt
+  text-primary: "#121212"
+  text-primary-dark: "#EBEBE6"   # dark mode
+  text-secondary: "#4A4A4A"
+  accent-terracotta: "#C16E5A"
+  accent-forest: "#2D4A3E"
+  border-subtle: "#E5E5E5"
+
+typography:
+  display:
+    fontFamily: "Playfair Display, Cormorant Garamond, PP Editorial New, serif"
+    fontSize: 96px               # text-7xl, hero size
+    lineHeight: 1.05
+    letterSpacing: -0.02em
+    fontWeight: 700
+  display-italic:
+    fontFamily: "Playfair Display Italic, Cormorant Garamond Italic, serif"
+    fontSize: 96px
+    lineHeight: 1.05
+    fontWeight: 700
+  heading:
+    fontFamily: "Playfair Display, Cormorant Garamond, serif"
+    fontSize: 48px
+    lineHeight: 1.15
+  body:
+    fontFamily: "Helvetica Neue, Inter, Neue Montreal, sans-serif"
+    fontSize: 16px
+    lineHeight: 1.6
+    fontWeight: 400
+
+spacing:
+  section: 160px                  # generous, almost uncomfortable
+  hero-padding: 120px
+  card-internal: 0                # no card-based layouts — fluid canvas
+
+rounded:
+  image: 0                        # sharp, no rounding
+  button-pill: 50px
+  button: 0                       # text links with underline
+
+motion:
+  feel: calm-fluid
+  default-duration: 500ms
+  default-easing: "ease-in-out"
+  scroll-reveal-mask: true        # text slides up into view
+  parallax: enabled
+
+components:
+  cta-text-link:
+    backgroundColor: transparent
+    textColor: "{colors.text-primary}"
+    textDecoration: underline
+    padding: "0"
+  cta-pill-ghost:
+    backgroundColor: transparent
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.button-pill}"
+    padding: "12px 32px"
+    border: "1px solid {colors.text-primary}"
+  image:
+    rounded: "{rounded.image}"
+    filter: "contrast(1.05) saturate(0.95)"
+---
+
 # AI DESIGN PROFILE: NADIR PREMIUM EDITORIAL
 
 > **AI INSTRUCTION:** When generating code or UI for this project, STRICTLY adhere to the Design System, Color Palette, Typography, and UI principles defined below. Do not use default browser styles or generic Tailwind defaults that conflict with these rules. This is a high-end, editorial gallery aesthetic.

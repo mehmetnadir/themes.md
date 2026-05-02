@@ -1,3 +1,119 @@
+---
+name: saveday-bold-knowledge
+slug: saveday-bold-knowledge
+version: "2.0"
+extends: brand-marketing
+heavy_package: clones/save-day
+description: Bold & clean knowledge tool aesthetic — high contrast black/white with signature gold accent, ultra-bold Inter Display typography, super-pill buttons.
+
+colors:
+  background: "#FCFCFC"             # near-white, never pure
+  surface-light: "#FFFFFF"
+  surface-gray-1: "#F5F6F7"
+  surface-gray-2: "#F0F1F2"
+  surface-dark-1: "#0D0D0D"
+  surface-dark-2: "#0E0E0E"
+  surface-dark-3: "#333333"
+  text-primary: "#0D0D0D"
+  text-primary-dark: "#FFFFFF"      # on dark sections
+  text-secondary: "#999999"
+  text-secondary-dark: "rgba(255,255,255,0.6)"
+  text-muted: "rgba(0, 0, 0, 0.4)"
+  text-muted-dark: "rgba(255, 255, 255, 0.4)"
+  accent-gold: "#FBDA5F"
+  accent-gold-hover: "#FFE066"
+  link-blue: "#006AFF"
+  border-hairline: "rgba(0, 0, 0, 0.1)"
+  border-light: "rgba(30, 30, 31, 0.1)"
+  border-dark: "rgba(255, 255, 255, 0.1)"
+
+typography:
+  display:
+    fontFamily: "Inter Display, Inter, system-ui, sans-serif"
+    fontSize: 64px
+    lineHeight: 1.05
+    letterSpacing: -0.03em
+    fontWeight: 900
+  display-mobile:
+    fontFamily: "Inter Display, Inter, system-ui, sans-serif"
+    fontSize: 40px
+    lineHeight: 1.05
+    letterSpacing: -0.03em
+    fontWeight: 900
+  heading:
+    fontFamily: "Inter Display, Inter, system-ui, sans-serif"
+    fontSize: 40px
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+    fontWeight: 800
+  feature-heading:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 32px
+    lineHeight: 1.15
+    fontWeight: 700
+  body-large:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 20px
+    lineHeight: 1.5
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 18px
+    lineHeight: 1.6
+  decorative:
+    fontFamily: "Phudu, sans-serif"
+  mono:
+    fontFamily: "Inconsolata, monospace"
+
+spacing:
+  section: 100px
+  section-mobile: 60px
+  hero-padding-top: 140px
+  card-internal: 28px
+
+rounded:
+  small: 12px
+  medium: 16px
+  large: 24px
+  card: 32px
+  pill: 160px         # super-pill, distinctive
+  full: 1600px
+
+motion:
+  feel: confident-restrained
+  default-duration: 300ms
+  default-easing: "ease-out"
+  scroll-reveal-distance: 20px
+  card-hover-lift: 4px
+  cta-hover-scale: 1.02
+
+components:
+  cta-primary:
+    backgroundColor: "{colors.accent-gold}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.pill}"
+    padding: "14px 32px"
+    fontWeight: 700
+  cta-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.pill}"
+    padding: "14px 32px"
+    border: "1px solid {colors.border-hairline}"
+  card:
+    backgroundColor: "{colors.surface-light}"
+    rounded: "{rounded.card}"
+    padding: "28px"
+  card-dark:
+    backgroundColor: "{colors.surface-dark-2}"
+    rounded: "{rounded.card}"
+    padding: "28px"
+  badge:
+    backgroundColor: "{colors.accent-gold}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.pill}"
+    padding: "4px 12px"
+---
+
 # AI DESIGN PROFILE: BOLD KNOWLEDGE SaaS
 
 > **AI INSTRUCTION:** When generating code or UI for this project, STRICTLY adhere to the Design System, Color Palette, Typography, and UI principles defined below. Do not use default browser styles or generic Tailwind defaults that conflict with these rules. This is a bold, knowledge-focused SaaS aesthetic inspired by save.day — high contrast black & white with a signature gold accent.

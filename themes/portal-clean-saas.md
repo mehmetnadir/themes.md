@@ -1,3 +1,129 @@
+---
+name: portal-clean-saas
+slug: portal-clean-saas
+version: "2.0"
+extends: brand-marketing
+description: Illustrated SaaS, dreamy gradient hero, minimal content sections — premium freelance tool aesthetic inspired by Portal (useportal.net).
+
+colors:
+  background: "#F7F7F7"
+  surface: "#FFFFFF"
+  text-primary: "#000000"
+  text-secondary: "rgba(0,0,0,0.6)"
+  text-muted: "rgba(0,0,0,0.4)"
+  accent-primary: "#007AFF"
+  accent-hover: "#0099FF"
+  accent-active: "#005FC6"
+  accent-glow: "#8CC2FF"
+  border: "rgba(0,0,0,0.15)"
+  border-separator: "#D9D9D9"
+  hero-sky-top: "#1a1a4e"
+  hero-sky-mid: "#2d2b7c"
+  hero-horizon-pink: "#e8808a"
+  hero-horizon-coral: "#f4a985"
+  hero-horizon-orange: "#f8c87c"
+  hero-mountain-1: "#1a3a3a"
+  hero-mountain-2: "#0d2626"
+  hero-star-glow: "rgba(180, 239, 249, 0.8)"
+
+typography:
+  display:
+    fontFamily: "Perfectly Nineties Regular, Playfair Display, DM Serif Display, serif"
+    fontSize: 48px
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  display-mobile:
+    fontFamily: "Perfectly Nineties Regular, Playfair Display, DM Serif Display, serif"
+    fontSize: 36px
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  heading:
+    fontFamily: "Perfectly Nineties Regular, Playfair Display, serif"
+    fontSize: 36px
+    lineHeight: 1.2
+  subheading:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 24px
+    lineHeight: 1.3
+    fontWeight: 600
+  body-large:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 18px
+    lineHeight: 1.5
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 16px
+    lineHeight: 1.5
+  caption:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: 14px
+  mono:
+    fontFamily: "IBM Plex Mono, Fragment Mono, monospace"
+    fontSize: 14px
+
+spacing:
+  section-min: 100px
+  section-max: 180px
+  card-internal: 24px
+  card-internal-large: 40px
+  card-gap: 40px
+  grid-gap: 16px
+  container-text: 700px
+  container-full: 1200px
+
+rounded:
+  card: 24px
+  card-hero: 40px
+  button: 50px
+  small: 16px
+
+motion:
+  feel: calm-premium
+  default-duration: 500ms
+  default-easing: "cubic-bezier(0.44, 0, 0.56, 1)"
+  hover-easing: "ease"
+  hover-duration: 200ms
+  scroll-reveal-distance: 20px
+  press-scale: 0.97
+
+components:
+  cta-primary:
+    backgroundColor: "{colors.accent-primary}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.button}"
+    padding: "12px 24px"
+  cta-hero:
+    backgroundColor: transparent
+    textColor: "#FFFFFF"
+    rounded: "{rounded.button}"
+    padding: "14px 32px"
+  cta-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.button}"
+    padding: "12px 24px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "24px"
+  card-hero:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card-hero}"
+    padding: "40px"
+  icon-button:
+    backgroundColor: "{colors.surface}"
+    rounded: "50%"
+    padding: "0"
+    size: "48px"
+
+assets:
+  hero-product: "https://framerusercontent.com/images/a0dJIrS6DWxVsDPzjVpt1qGmHHk.webp"
+  customization-showcase: "https://framerusercontent.com/images/JXR6jjJ29QlC8NvxRBJ2QbkHyo8.webp"
+  decorative-star-svg: "https://framerusercontent.com/images/f2oh4Suv8obSeW9fraOlWiB0k.svg"
+  logo-svg: "https://framerusercontent.com/images/tPyzjYQlX4UO5r04F6dJBKg76cQ.svg"
+  og-image: "https://framerusercontent.com/images/WHmmty0mOv1Z8l7qMLwjGOGpPs.png"
+---
+
 # AI DESIGN PROFILE: PORTAL CLEAN SAAS
 
 > **AI INSTRUCTION:** When generating code or UI for this project, STRICTLY adhere to the Design System, Color Palette, Typography, and UI principles defined below. Do not use default browser styles or generic Tailwind defaults that conflict with these rules. This is a minimal, copy-focused, premium freelance SaaS aesthetic inspired by Portal (useportal.net).

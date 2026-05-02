@@ -1,3 +1,83 @@
+---
+name: modern-saas
+slug: modern-saas
+version: "2.0"
+extends: saas-dashboard
+overrides:
+  MOTION_INTENSITY: 4   # saas-dashboard default 3, hafif neon glow + stagger için yukarı
+description: Dark-mode first, cyber-security/dev-tool aesthetic. Bento-grid asymmetrical, neon glows, glassmorphism cards.
+
+colors:
+  background: "#000000"
+  background-alt: "#050505"
+  surface: "rgba(20, 20, 25, 0.4)"
+  surface-glassmorphism: "rgba(20, 20, 25, 0.4)"
+  text-primary: "#FFFFFF"
+  text-secondary: "#A1A1AA"
+  accent-primary: "#3B82F6"
+  accent-success: "#10B981"
+  border: "#27272A"
+  border-subtle: "rgba(255, 255, 255, 0.1)"
+
+typography:
+  display:
+    fontFamily: "Inter, Geist, Outfit, system-ui, sans-serif"
+    fontSize: 48px
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+    fontWeight: 700
+  heading:
+    fontFamily: "Inter, Geist, Outfit, sans-serif"
+    fontSize: 32px
+    lineHeight: 1.2
+    fontWeight: 700
+  body:
+    fontFamily: "Inter, Geist, Outfit, sans-serif"
+    fontSize: 16px
+    lineHeight: 1.5
+    fontWeight: 400
+  body-medium:
+    fontFamily: "Inter, Geist, Outfit, sans-serif"
+    fontSize: 16px
+    fontWeight: 500
+  mono:
+    fontFamily: "JetBrains Mono, Fira Code, monospace"
+    fontSize: 14px
+
+spacing:
+  section: 96px
+  card-internal: 24px
+  card-gap: 16px
+
+rounded:
+  card: 12px
+  button: 8px
+  small: 6px
+
+motion:
+  feel: energetic-data
+  default-duration: 300ms
+  default-easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+  press-scale: 0.95
+  load-stagger: 50ms
+
+components:
+  cta-primary:
+    backgroundColor: "#FFFFFF"
+    textColor: "#000000"
+    rounded: "{rounded.button}"
+    padding: "10px 20px"
+  cta-ghost:
+    backgroundColor: transparent
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.button}"
+    padding: "10px 20px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "24px"
+---
+
 # AI DESIGN PROFILE: MODERN-SAAS
 
 > **AI INSTRUCTION:** When generating code or UI for this project, STRICTLY adhere to the Design System, Color Palette, Typography, and UI principles defined below. Do not use default browser styles or generic Tailwind defaults that conflict with these rules.
