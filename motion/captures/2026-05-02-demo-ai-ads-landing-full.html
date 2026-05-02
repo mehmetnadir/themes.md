@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdSync AI — Yapay Zeka ile Reklam Yönetimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME SYSTEM (CSS Custom Properties) ===== */
+:root {
+  --transition-theme: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --accent: #007AFF;
+  --accent-hover: #0099FF;
+  --accent-active: #005FC6;
+  --accent-glow: rgba(0, 122, 255, 0.15);
+  --accent-soft: rgba(0, 122, 255, 0.08);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg-page: #0a0a1a;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --bg-nav: rgba(10,10,26,0.8);
+  --bg-hero: linear-gradient(180deg, #0a0a1a 0%, #0f0f3d 20%, #1a1a5e 40%, #2d2b7c 55%, #4a3a8a 68%, #7a4a8a 78%, #c46a7a 86%, #e8808a 92%, #f4a985 96%, #0a0a1a 100%);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255,255,255,0.65);
+  --text-muted: rgba(255,255,255,0.4);
+  --border-color: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.15);
+  --shadow-card: 0 0.6px 2.3px rgba(0,0,0,0.2), 0 2.3px 8.7px rgba(0,0,0,0.15), 0 10px 38px rgba(0,0,0,0.2);
+  --shadow-card-hover: 0 2px 4px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.25), 0 20px 60px rgba(0,0,0,0.3);
+  --glow-hero: rgba(122, 74, 138, 0.3);
+  --mountain-back: #0d1a2a;
+  --mountain-mid: #091420;
+  --mountain-front: #060e18;
+  --icon-bg: rgba(0, 122, 255, 0.12);
+}
+
+/* SEMI-DARK THEME */
+[data-theme="semi-dark"] {
+  --bg-page: #1a1a2e;
+  --bg-card: rgba(255,255,255,0.06);
+  --bg-card-hover: rgba(255,255,255,0.1);
+  --bg-nav: rgba(26,26,46,0.85);
+  --bg-hero: linear-gradient(180deg, #1a1a2e 0%, #16213e 20%, #1a1a5e 40%, #2d2b7c 55%, #4a3a8a 68%, #7a4a8a 78%, #c46a7a 86%, #e8808a 92%, #f4a985 96%, #1a1a2e 100%);
+  --text-primary: #f0f0f5;
+  --text-secondary: rgba(240,240,245,0.65);
+  --text-muted: rgba(240,240,245,0.4);
+  --border-color: rgba(255,255,255,0.1);
+  --border-hover: rgba(255,255,255,0.2);
+  --shadow-card: 0 0.6px 2.3px rgba(0,0,0,0.15), 0 2.3px 8.7px rgba(0,0,0,0.12), 0 10px 38px rgba(0,0,0,0.18);
+  --shadow-card-hover: 0 2px 4px rgba(0,0,0,0.2), 0 8px 20px rgba(0,0,0,0.2), 0 20px 60px rgba(0,0,0,0.25);
+  --glow-hero: rgba(122, 74, 138, 0.25);
+  --mountain-back: #101828;
+  --mountain-mid: #0c1420;
+  --mountain-front: #080e16;
+  --icon-bg: rgba(0, 122, 255, 0.15);
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg-page: #F7F7F7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-nav: rgba(247,247,247,0.85);
+  --bg-hero: linear-gradient(180deg, #0f0f3d 0%, #1a1a5e 15%, #2d2b7c 30%, #4a3a8a 45%, #7a4a8a 55%, #c46a7a 65%, #e8808a 72%, #f4a985 80%, #f8c87c 88%, #fad68a 95%, #F7F7F7 100%);
+  --text-primary: #000000;
+  --text-secondary: rgba(0,0,0,0.6);
+  --text-muted: rgba(0,0,0,0.4);
+  --border-color: rgba(0,0,0,0.08);
+  --border-hover: rgba(0,0,0,0.15);
+  --shadow-card: 0 0.6px 2.3px -0.42px rgba(0,0,0,0.03), 0 2.3px 8.7px -0.83px rgba(0,0,0,0.04), 0 10px 38px -1.25px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 2px 4px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.06), 0 20px 60px rgba(0,0,0,0.1);
+  --glow-hero: rgba(122, 74, 138, 0.2);
+  --mountain-back: #122a2a;
+  --mountain-mid: #0d2020;
+  --mountain-front: #0a1a1a;
+  --icon-bg: rgba(0, 122, 255, 0.08);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition-theme), color var(--transition-theme);
+  overflow-x: hidden;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  background: transparent;
+  transition: background var(--transition-theme), backdrop-filter 0.3s ease;
+}
+.nav.scrolled {
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.nav-logo {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; color: #fff;
+  font-family: var(--font-body); font-weight: 700; font-size: 18px;
+}
+.nav.scrolled .nav-logo { color: var(--text-primary); }
+.nav-logo svg { width: 28px; height: 28px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-link {
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  font-size: 14px; font-weight: 500; padding: 7px 14px;
+  border-radius: var(--radius-pill); transition: all 0.25s ease;
+}
+.nav.scrolled .nav-link { color: var(--text-secondary); }
+.nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.nav.scrolled .nav-link:hover { color: var(--text-primary); background: var(--accent-soft); }
+
+/* Theme toggle */
+.theme-toggle {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(255,255,255,0.1); border-radius: var(--radius-pill);
+  padding: 3px; border: 1px solid rgba(255,255,255,0.1);
+  transition: all var(--transition-theme);
+}
+.nav.scrolled .theme-toggle {
+  background: var(--accent-soft);
+  border-color: var(--border-color);
+}
+.theme-btn {
+  width: 30px; height: 30px; border-radius: 50%; border: none;
+  background: transparent; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s ease; color: rgba(255,255,255,0.5);
+}
+.nav.scrolled .theme-btn { color: var(--text-muted); }
+.theme-btn.active {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 2px 8px rgba(0,122,255,0.3);
+}
+
+/* Mobile nav */
+.mobile-menu-btn {
+  display: none; width: 40px; height: 40px; border: none;
+  background: rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.mobile-menu-btn span {
+  display: block; width: 18px; height: 2px; background: #fff;
+  border-radius: 2px; transition: all 0.3s ease;
+}
+.nav.scrolled .mobile-menu-btn { background: var(--accent-soft); }
+.nav.scrolled .mobile-menu-btn span { background: var(--text-primary); }
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 99;
+  background: var(--bg-page); opacity: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  transition: opacity 0.3s ease;
+}
+.mobile-nav.open { opacity: 1; pointer-events: auto; }
+.mobile-nav a {
+  font-size: 24px; font-weight: 600; color: var(--text-primary);
+  text-decoration: none; transition: color 0.2s ease;
+}
+.mobile-nav a:hover { color: var(--accent); }
+.mobile-nav-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 40px; height: 40px; border: none; background: var(--accent-soft);
+  border-radius: 12px; cursor: pointer; font-size: 20px; color: var(--text-primary);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden; padding: 140px 24px 100px;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; background: var(--bg-hero); transition: background 0.6s ease; }
+.stars { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.star {
+  position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%;
+  filter: drop-shadow(0 0 3px rgba(180, 239, 249, 0.7));
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* Mountains */
+.mountains { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; height: 30%; }
+
+/* Hero content with stagger animation */
+.hero-content { position: relative; z-index: 5; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8);
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #28c840; animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.hero-content h1 {
+  font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px); font-weight: 400;
+  line-height: 1.08; letter-spacing: -0.025em; color: #fff; margin-bottom: 22px;
+  text-wrap: balance;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+.hero-content h1 .gradient-text {
+  background: linear-gradient(135deg, #8CC2FF 0%, #c084fc 50%, #f472b6 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-content p {
+  font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.7);
+  max-width: 540px; margin: 0 auto 36px;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+.hero-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+
+/* Animated platform icons floating around hero */
+.platform-icons {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+}
+.platform-icon {
+  position: absolute; width: 48px; height: 48px;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #fff;
+  animation: float 6s ease-in-out infinite;
+}
+.platform-icon:nth-child(1) { top: 22%; left: 8%; animation-delay: 0s; }
+.platform-icon:nth-child(2) { top: 15%; right: 10%; animation-delay: 1.5s; }
+.platform-icon:nth-child(3) { top: 55%; left: 5%; animation-delay: 3s; }
+.platform-icon:nth-child(4) { top: 50%; right: 6%; animation-delay: 4.5s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(2deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+/* Hero mockup */
+.hero-mockup {
+  position: relative; z-index: 5; margin-top: 56px;
+  width: 100%; max-width: 960px;
+  border-radius: 16px; overflow: hidden;
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  animation: fadeSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+.mockup-bar {
+  display: flex; align-items: center; gap: 6px; padding: 12px 16px;
+  background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+.mockup-dot.r { background: #ff5f57; } .mockup-dot.y { background: #ffbd2e; } .mockup-dot.g { background: #28c840; }
+.mockup-body { padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 16px; min-height: 320px; }
+.mockup-sidebar {
+  background: rgba(255,255,255,0.04); border-radius: 12px; padding: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.mockup-sidebar-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-radius: 8px; font-size: 12px; color: rgba(255,255,255,0.5);
+  margin-bottom: 4px; transition: all 0.2s ease; font-weight: 500;
+}
+.mockup-sidebar-item.active { background: var(--accent-glow); color: var(--accent); }
+.mockup-sidebar-item .dot { width: 6px; height: 6px; border-radius: 50%; }
+.mockup-main { display: flex; flex-direction: column; gap: 12px; }
+.mockup-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mockup-stat {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px;
+}
+.mockup-stat label { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.mockup-stat .val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #fff; margin-top: 4px; }
+.mockup-stat .change { font-size: 11px; font-weight: 600; margin-top: 2px; }
+.mockup-stat .change.up { color: #28c840; }
+.mockup-stat .change.down { color: #ff5f57; }
+.mockup-chart {
+  flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 16px; position: relative; overflow: hidden;
+}
+.mockup-chart-label { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 600; margin-bottom: 12px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 100px; }
+.chart-bar {
+  flex: 1; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--accent), rgba(0,122,255,0.3));
+  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-body);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: inset 0 1px 0 1px rgba(140,194,255,0.4), 0 2px 8px rgba(0,122,255,0.25);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: inset 0 1px 0 1px rgba(140,194,255,0.4), 0 4px 16px rgba(0,122,255,0.35); }
+.btn-ghost {
+  background: rgba(255,255,255,0.06); color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.35); }
+[data-theme="light"] .btn-ghost { background: transparent; color: var(--text-primary); border-color: var(--border-hover); }
+[data-theme="light"] .btn-ghost:hover { background: var(--accent-soft); }
+
+/* ===== SECTIONS ===== */
+.section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+.section-center { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.section h2 {
+  font-family: var(--font-display); font-size: clamp(30px, 4vw, 42px); font-weight: 400;
+  line-height: 1.12; letter-spacing: -0.02em;
+  color: var(--text-primary); margin-bottom: 16px;
+  text-wrap: balance;
+  transition: color var(--transition-theme);
+}
+.section p.sub {
+  font-size: 17px; line-height: 1.65; color: var(--text-secondary);
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+  transition: color var(--transition-theme);
+}
+
+/* Logos bar */
+.logos-bar {
+  display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;
+  padding: 48px 24px; opacity: 0.5;
+}
+.logos-bar span {
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  transition: color var(--transition-theme);
+}
+
+/* Features grid */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 32px 24px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+.feature-icon {
+  width: 48px; height: 48px; border-radius: 14px; background: var(--icon-bg);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  transition: background var(--transition-theme);
+}
+.feature-icon svg { width: 24px; height: 24px; color: var(--accent); }
+.feature-card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 8px; transition: color var(--transition-theme); }
+.feature-card p { font-size: 14px; line-height: 1.65; letter-spacing: 0.005em; color: var(--text-secondary); transition: color var(--transition-theme); }
+
+/* Platform section */
+.platforms-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px;
+}
+.platform-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 28px 20px; text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.platform-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-card-hover);
+}
+.platform-card .platform-logo {
+  width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+  transition: all var(--transition-theme);
+}
+.platform-card h4 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; transition: color var(--transition-theme); }
+.platform-card p { font-size: 12px; color: var(--text-muted); transition: color var(--transition-theme); }
+.platform-card:nth-child(1) .platform-logo { background: rgba(24,119,242,0.12); color: #1877F2; }
+.platform-card:nth-child(2) .platform-logo { background: rgba(234,67,53,0.12); color: #EA4335; }
+.platform-card:nth-child(3) .platform-logo { background: rgba(255,0,80,0.12); color: #ff0050; }
+.platform-card:nth-child(4) .platform-logo { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+
+/* Stats */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-mono); font-size: 44px; font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.stat-label { font-size: 13px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-muted); transition: color var(--transition-theme); }
+
+/* How it works */
+.steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; position: relative; }
+.steps-row::before {
+  content: ''; position: absolute; top: 28px; left: 28px; right: 28px;
+  height: 2px; background: linear-gradient(90deg, var(--accent), rgba(0,122,255,0.1)); z-index: 0;
+}
+.step-item { text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #fff;
+  background: var(--accent); box-shadow: 0 4px 16px rgba(0,122,255,0.3);
+}
+.step-item h4 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; transition: color var(--transition-theme); }
+.step-item p { font-size: 13px; line-height: 1.5; color: var(--text-secondary); transition: color var(--transition-theme); }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.pricing-card {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); padding: 36px 28px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+.pricing-card.featured {
+  border-color: var(--accent); position: relative;
+  background: linear-gradient(180deg, rgba(0,122,255,0.06), var(--bg-card));
+}
+.pricing-card.featured::before {
+  content: 'En Popüler'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #fff; padding: 4px 16px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+}
+.pricing-card .plan-name { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; transition: color var(--transition-theme); }
+.pricing-card .plan-price { font-family: var(--font-mono); font-size: 46px; font-weight: 700; letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 4px; transition: color var(--transition-theme); }
+.pricing-card .plan-price span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+.pricing-card .plan-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; transition: color var(--transition-theme); }
+.pricing-features { list-style: none; margin-bottom: 28px; }
+.pricing-features li {
+  display: flex; align-items: center; gap: 8px; padding: 6px 0;
+  font-size: 13px; color: var(--text-secondary); transition: color var(--transition-theme);
+}
+.pricing-features li svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+/* CTA Section */
+.cta-section {
+  text-align: center; padding: 80px 24px;
+  background: linear-gradient(180deg, transparent, var(--accent-glow), transparent);
+  border-radius: 32px; margin: 0 24px;
+}
+.cta-section h2 { font-family: var(--font-display); font-size: clamp(30px, 4.5vw, 46px); letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 16px; text-wrap: balance; transition: color var(--transition-theme); }
+.cta-section p { font-size: 17px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; text-wrap: pretty; transition: color var(--transition-theme); }
+
+/* Footer */
+.footer {
+  text-align: center; padding: 40px 24px;
+  border-top: 1px solid var(--border-color);
+  transition: border-color var(--transition-theme);
+}
+.footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 12px; }
+.footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease; }
+.footer-links a:hover { color: var(--accent); }
+.footer p { font-size: 12px; color: var(--text-muted); transition: color var(--transition-theme); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .platforms-row { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .steps-row { grid-template-columns: repeat(2, 1fr); }
+  .steps-row::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-content p { font-size: 15px; }
+  .hero-mockup { margin-top: 40px; }
+  .mockup-body { grid-template-columns: 1fr; }
+  .mockup-sidebar { display: none; }
+  .mockup-stat-row { grid-template-columns: repeat(3, 1fr); }
+  .section { padding: 64px 16px; }
+  .section h2 { font-size: 30px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .platforms-row { grid-template-columns: repeat(2, 1fr); }
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .stat-num { font-size: 32px; }
+  .steps-row { grid-template-columns: 1fr; gap: 20px; }
+  .platform-icons { display: none; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 280px; justify-content: center; }
+  .cta-section { margin: 0 16px; padding: 56px 20px; }
+  .cta-section h2 { font-size: 30px; }
+}
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 30px; }
+  .mockup-stat-row { grid-template-columns: 1fr; }
+  .platforms-row { grid-template-columns: 1fr; }
+  .pricing-grid { max-width: 100%; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.15s !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+  <a href="#features" onclick="closeMobileNav()">Özellikler</a>
+  <a href="#platforms" onclick="closeMobileNav()">Platformlar</a>
+  <a href="#pricing" onclick="closeMobileNav()">Fiyatlandırma</a>
+  <a href="#cta" onclick="closeMobileNav()">Başlayalım</a>
+  <div style="display:flex;gap:8px;margin-top:16px;">
+    <button class="theme-btn" onclick="setTheme('dark')" title="Karanlık">&#9790;</button>
+    <button class="theme-btn" onclick="setTheme('semi-dark')" title="Yarı Karanlık">&#9788;</button>
+    <button class="theme-btn" onclick="setTheme('light')" title="Açık">&#9728;</button>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav-left">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.15"/>
+        <path d="M8 14l4-4 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2.5" fill="currentColor" opacity="0.5"/>
+      </svg>
+      AdSync AI
+    </a>
+  </div>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Özellikler</a>
+    <a href="#platforms" class="nav-link">Platformlar</a>
+    <a href="#pricing" class="nav-link">Fiyatlandırma</a>
+    <div class="theme-toggle">
+      <button class="theme-btn active" onclick="setTheme('dark')" id="btn-dark" title="Karanlık">&#9790;</button>
+      <button class="theme-btn" onclick="setTheme('semi-dark')" id="btn-semi-dark" title="Yarı Karanlık">&#9788;</button>
+      <button class="theme-btn" onclick="setTheme('light')" id="btn-light" title="Açık">&#9728;</button>
+    </div>
+  </div>
+  <button class="mobile-menu-btn" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+
+  <!-- Floating platform icons -->
+  <div class="platform-icons">
+    <div class="platform-icon" style="font-size:18px;font-weight:700;">f</div>
+    <div class="platform-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.38 8.59 8.59 0 01-2.72 1.04A4.28 4.28 0 0012 9.54a12.14 12.14 0 01-8.82-4.47 4.28 4.28 0 001.32 5.71 4.24 4.24 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.19 4.27 4.27 0 01-1.93.07 4.28 4.28 0 004 2.97A8.58 8.58 0 012 19.54a12.1 12.1 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2l-.02-.56A8.72 8.72 0 0024 5.06a8.5 8.5 0 01-2.54.7z"/></svg>
+    </div>
+    <div class="platform-icon" style="font-size:16px;font-weight:800;">G</div>
+    <div class="platform-icon" style="font-size:14px;font-weight:800;">TT</div>
+  </div>
+
+  <!-- Mountains -->
+  <div class="mountains">
+    <svg viewBox="0 0 1440 350" preserveAspectRatio="none" fill="none" style="position:absolute;bottom:0;width:100%;height:100%;">
+      <path d="M0 350V180C100 160 250 120 400 150C550 180 650 100 800 130C950 160 1050 90 1200 120C1300 140 1380 130 1440 140V350H0Z" fill="var(--mountain-back)"/>
+      <path d="M0 350V230C80 210 200 190 350 220C500 250 600 180 750 210C900 240 1000 170 1150 200C1300 230 1380 200 1440 220V350H0Z" fill="var(--mountain-mid)"/>
+    </svg>
+    <svg viewBox="0 0 1440 250" preserveAspectRatio="none" fill="none" style="position:absolute;bottom:0;width:100%;height:60%;">
+      <path d="M0 250V160C150 180 300 140 450 155C600 170 750 120 900 145C1050 170 1200 130 1350 150L1440 155V250H0Z" fill="var(--mountain-front)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Beta erişiminiz hazır</div>
+    <h1>Tüm reklamlarınızı<br><span class="gradient-text">yapay zekâ ile yönetin</span></h1>
+    <p>Meta, Google, TikTok ve X.com reklamlarınızı tek panelden yönetin. AI optimizasyonu ile bütçenizi %40'a kadar daha verimli kullanın.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-primary">Ücretsiz Deneyin</a>
+      <a href="#features" class="btn btn-ghost">Nasıl Çalışıyor?</a>
+    </div>
+  </div>
+
+  <!-- Dashboard mockup -->
+  <div class="hero-mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dot r"></div><div class="mockup-dot y"></div><div class="mockup-dot g"></div>
+      <span style="margin-left:auto;font-size:11px;color:rgba(255,255,255,0.3);font-weight:500;">adsync.ai/dashboard</span>
+    </div>
+    <div class="mockup-body">
+      <div class="mockup-sidebar">
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:16px;">AdSync</div>
+        <div class="mockup-sidebar-item active"><div class="dot" style="background:var(--accent)"></div> Dashboard</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#1877F2"></div> Meta Ads</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#EA4335"></div> Google Ads</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:#ff0050"></div> TikTok Ads</div>
+        <div class="mockup-sidebar-item"><div class="dot" style="background:rgba(255,255,255,0.5)"></div> X.com Ads</div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
+          <div class="mockup-sidebar-item"><div class="dot" style="background:#28c840"></div> AI Asistanı</div>
+          <div class="mockup-sidebar-item"><div class="dot" style="background:#ffbd2e"></div> Raporlar</div>
+        </div>
+      </div>
+      <div class="mockup-main">
+        <div class="mockup-stat-row">
+          <div class="mockup-stat"><label>Harcama</label><div class="val">$12.4K</div><div class="change down">-8% vs geçen ay</div></div>
+          <div class="mockup-stat"><label>Dönüşüm</label><div class="val">2,847</div><div class="change up">+23% vs geçen ay</div></div>
+          <div class="mockup-stat"><label>ROAS</label><div class="val">4.2x</div><div class="change up">+0.8 vs geçen ay</div></div>
+        </div>
+        <div class="mockup-chart">
+          <div class="mockup-chart-label">Haftalık Performans</div>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos-bar reveal">
+  <span>Meta</span><span>Google</span><span>TikTok</span><span>X.com</span><span>Snapchat</span><span>LinkedIn</span>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-center reveal">
+    <h2>AI destekli reklam yönetimi</h2>
+    <p class="sub">Kampanya oluşturmadan bütçe optimizasyonuna, hedefleme stratejisinden raporlamaya kadar her adımda yapay zekâ yanınızdadır.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Çoklu Platform Yönetimi</h3>
+      <p>Meta, Google, TikTok ve X.com kampanyalarını tek bir panelden yönetin. Platformlar arası bütçe dağıtımını AI optimize etsin.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Gerçek Zamanlı Optimizasyon</h3>
+      <p>AI motoru 7/24 kampanyalarınızı izler. Düşük performanslı reklamlar otomatik duraklatılır, bütçe yüksek ROAS'lı kanallara aktarılır.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <h3>Akıllı Kreatif Üretimi</h3>
+      <p>AI ile reklam görselleri, metinleri ve A/B test varyantları üretin. Her platforma özgü formatlarda otomatik adapte edin.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Hedef Kitle Analizi</h3>
+      <p>Platformlar arası kitle verilerini birleştirir. Lookalike kitleleri otomatik oluşturur, mikro segmentasyonla dönüşüm arttırır.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+      </div>
+      <h3>Birleşik Raporlama</h3>
+      <p>Tüm platformlardan tek dashboard. ROAS, CPA, CTR ve dönüşüm metrikleri gerçek zamanlı. Haftalık AI özet raporu e-posta kutunuza gelir.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Bütçe Koruması</h3>
+      <p>Günlük harcama limiti, anomali tespiti ve otomatik durdurma. Bütçeniz asla kontrolden çıkmaz. AI beklenmedik harcamaları anında engeller.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="section" id="platforms">
+  <div class="section-center reveal">
+    <h2>Desteklenen platformlar</h2>
+    <p class="sub">Dünyanın en büyük reklam platformlarıyla entegre. Tek tıkla bağlayıp, tüm kampanyaları yönetin.</p>
+  </div>
+  <div class="platforms-row">
+    <div class="platform-card reveal">
+      <div class="platform-logo">f</div>
+      <h4>Meta Ads</h4>
+      <p>Facebook + Instagram</p>
+    </div>
+    <div class="platform-card reveal reveal-delay-1">
+      <div class="platform-logo">G</div>
+      <h4>Google Ads</h4>
+      <p>Search + Display + YouTube</p>
+    </div>
+    <div class="platform-card reveal reveal-delay-2">
+      <div class="platform-logo" style="font-size:16px;">&#9834;</div>
+      <h4>TikTok Ads</h4>
+      <p>For You Feed + TopView</p>
+    </div>
+    <div class="platform-card reveal reveal-delay-3">
+      <div class="platform-logo">X</div>
+      <h4>X.com Ads</h4>
+      <p>Timeline + Spaces + Video</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="2847">0</div>
+      <div class="stat-label">Aktif Kullanıcı</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num" data-target="42">0</div>
+      <div class="stat-label">Ortalama ROAS Artışı %</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num" data-target="12">0</div>
+      <div class="stat-label">Milyon $ Yönetilen Bütçe</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num" data-target="99">0</div>
+      <div class="stat-label">Uptime %</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-center reveal">
+    <h2>4 adımda başlayalım</h2>
+    <p class="sub">Dakikalar içinde tüm reklam hesaplarınızı bağlayın ve AI'ın işin başına geçmesine izin verin.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step-item reveal">
+      <div class="step-num">1</div>
+      <h4>Hesapları Bağlayın</h4>
+      <p>Meta, Google, TikTok ve X.com reklam hesaplarınızı OAuth ile güvenle bağlayın.</p>
+    </div>
+    <div class="step-item reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <h4>Hedef Belirleyin</h4>
+      <p>Dönüşüm, trafik veya marka bilinirliği mi? AI stratejisini hedefinize göre şekillendirsin.</p>
+    </div>
+    <div class="step-item reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <h4>AI Optimize Etsin</h4>
+      <p>Yapay zekâ bütçe dağıtımı, hedefleme ve kreatif optimizasyonunu 7/24 otomatik yapar.</p>
+    </div>
+    <div class="step-item reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <h4>Sonuçları İzleyin</h4>
+      <p>Gerçek zamanlı dashboard ve haftalık AI raporlarıyla kampanya performansınızı takip edin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-center reveal">
+    <h2>Basit, şeffaf fiyatlandırma</h2>
+    <p class="sub">Gizli ücret yok. İhtiyacınıza uygun planı seçin, hemen başlayın.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$0<span>/ay</span></div>
+      <div class="plan-desc">Küçük işletmeler için</div>
+      <ul class="pricing-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 2 platform bağlantısı</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Aylık $1K bütçe limiti</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Temel AI optimizasyonu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Haftalık rapor</li>
+      </ul>
+      <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Ücretsiz Başla</a>
+    </div>
+    <div class="pricing-card featured reveal reveal-delay-1">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$49<span>/ay</span></div>
+      <div class="plan-desc">Büyüyen ajanslara</div>
+      <ul class="pricing-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 4 platform bağlantısı</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sınırsız bütçe</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Gelişmiş AI + kreatif üretimi</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Günlük AI rapor + anomali uyarı</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Öncelikli destek</li>
+      </ul>
+      <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">14 Gün Ücretsiz Dene</a>
+    </div>
+    <div class="pricing-card reveal reveal-delay-2">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price">Özel<span></span></div>
+      <div class="plan-desc">Büyük ajanslara</div>
+      <ul class="pricing-features">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sınırsız her şey</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Özel AI model eğitimleri</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> API erişimi</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Özel entegrasyonlar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Adanmış hesap yöneticisi</li>
+      </ul>
+      <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Satış ile Görüşün</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="cta">
+  <h2>Reklamlarınızı AI'a emanet edin</h2>
+  <p>14 günlük ücretsiz denemeyle başlayalım. Kredi kartı gerekmez.</p>
+  <a href="#" class="btn btn-primary" style="font-size:16px;padding:16px 40px;">Hemen Başla &rarr;</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">Hakkımızda</a><a href="#">Blog</a><a href="#">Dokümantasyon</a><a href="#">Gizlilik</a><a href="#">İletişim</a>
+  </div>
+  <p>&copy; 2025 AdSync AI. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 50 + '%';
+  s.style.animationDelay = (Math.random() * 4) + 's';
+  s.style.animationDuration = (2 + Math.random() * 3) + 's';
+  if (Math.random() > 0.7) { s.style.width = '3px'; s.style.height = '3px'; }
+  starsEl.appendChild(s);
+}
+
+// Chart bars (animated on load)
+const chartBars = document.getElementById('chartBars');
+const barHeights = [45, 62, 38, 78, 55, 90, 72, 85, 60, 95, 68, 80];
+barHeights.forEach((h, i) => {
+  const bar = document.createElement('div');
+  bar.className = 'chart-bar';
+  bar.style.height = '0%';
+  chartBars.appendChild(bar);
+  setTimeout(() => { bar.style.height = h + '%'; }, 1200 + i * 80);
+});
+
+// Nav scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+
+// Theme
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('btn-' + theme);
+  if (btn) btn.classList.add('active');
+  localStorage.setItem('theme', theme);
+}
+const saved = localStorage.getItem('theme');
+if (saved) setTheme(saved);
+
+// Mobile nav
+function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Scroll reveal
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Counter animation
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = 'true';
+      const target = parseInt(e.target.dataset.target);
+      const duration = 2000;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        e.target.textContent = Math.round(target * eased).toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>

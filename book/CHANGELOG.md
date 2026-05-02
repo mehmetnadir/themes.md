@@ -1,5 +1,42 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.3 — 2026-05-02
+
+Atelier Layer Brain (Remix Matrix) seedling: pattern memory tohumu atıldı.
+
+### Eklenen
+- `cli/src/commands/pattern-save.js` — yeni CLI komutu, proje sonu kararını `~/.claude/canavar/remix-matrix.json`'a kaydeder
+- `cli/src/commands/__tests__/pattern-save.test.js` — Vitest integration testleri (4 senaryo, izole HOME env ile matrix kirletmiyor)
+- `~/.claude/canavar/remix-matrix.json` — Brain'in pattern hafızası (schema v1.0)
+- İlk seed pattern: `demo-en-demo-saas` — v0.3.2 motion capture'ına bağlı
+
+### v0.4 hedefleri (Brain derinleşmesi)
+- `pattern-list` ve `pattern-search` komutları (mevcut pattern'leri sorgulama)
+- Brief flow entegrasyonu: yeni proje briefinde matrix taranarak proaktif öneri
+- 5 gerçek proje retrospektifi sonrası ilk pattern emergence analizi
+
+---
+
+## v0.3.2 — 2026-05-02
+
+Atelier Layer Pool 3 (Motion & Video Library) seedling: manual capture pipeline.
+
+### Eklenen
+- `cli/src/commands/motion-save.js` — yeni CLI komutu, HTML çıktıyı `motion/captures/`'a kaydeder + meta.json + INDEX güncelleme
+- `cli/vitest.config.js` + `cli/package.json` test script — Vitest entegrasyon altyapısı
+- `cli/src/commands/__tests__/motion-save.test.js` — Vitest integration testleri (4 senaryo)
+- `motion/captures/` — capture deposu
+- `motion/INDEX.md` — capture tablosu (newest-on-top)
+- `motion/README.md` — pipeline ve schema dokümanı
+- İlk referans capture: `2026-05-02-demo-ai-ads-landing-full` (`demos/ai-ads-landing.html` üzerinden)
+
+### v0.4 hedefleri (Pool 3 derinleşmesi)
+- Auto-capture hook: landing-factory ve frontend-design output'ları otomatik kaydetsin
+- Remix Matrix entegrasyonu: captures `remix-matrix.json` patterns ile referanslı
+- `video/` library iskeleti (Seedance/Veo çıktıları)
+
+---
+
 ## v0.3.1 — 2026-05-02
 
 Atelier Layer vizyonu eklendi (sanatsal tasarım zihni). Master kitap derinleşti, kod değişikliği yok.

@@ -1,0 +1,17 @@
+{
+  "id": "2026-05-02-demo-ai-ads-landing-full",
+  "captured_at": "2026-05-02T17:03:48.976Z",
+  "project": "demo",
+  "scene": "ai-ads-landing-full",
+  "effect_type": "mixed",
+  "source_file": "demos/ai-ads-landing.html",
+  "preview_path": "motion/captures/2026-05-02-demo-ai-ads-landing-full.html",
+  "tags": [
+    "landing",
+    "demo",
+    "full-page"
+  ],
+  "notes": "First v0.3.2 reference capture: full landing demo from initial launch period",
+  "size_bytes": 44726,
+  "schema_version": "1.0"
+}
