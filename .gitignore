@@ -4,3 +4,5 @@ clones/
 *.log
 .env
 .env.*
+.claude/
+

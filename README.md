@@ -15,8 +15,25 @@ We provide **"Design Tokens as Markdown"**. Each `.md` file in our `themes/` dir
 4. Watch the AI generate a pixel-perfect UI on the first try.
 
 ## Available Themes (Free Core Collection)
-- **[Modern SaaS](./themes/modern-saas.md):** Dark mode first, cyber-security/dev-tool aesthetic. High tech, neon glows, and data-driven minimal styling.
-- **[Nadir Premium Editorial](./themes/nadir-premium-editorial.md):** Sophisticated, modern editorial layout with high contrast, elegant typography, and a premium gallery feel. (Extracted from the Nadir Premium Portfolio).
+- **[Modern SaaS](./themes/modern-saas.md):** Dark mode first, cyber-security/dev-tool aesthetic. High tech, neon glows, and data-driven minimal styling. *(v2)*
+- **[Nadir Premium Editorial](./themes/nadir-premium-editorial.md):** Sophisticated, modern editorial layout with high contrast, elegant typography, and a premium gallery feel. *(v2)*
+- **[Portal Clean SaaS](./themes/portal-clean-saas.md):** Illustrated SaaS, dreamy gradient hero, minimal content sections — premium freelance tool aesthetic. *(v2)*
+- **[SaveDay Bold Knowledge](./themes/saveday-bold-knowledge.md):** Bold & clean, high-contrast black/white with signature gold accent, ultra-bold Inter Display typography. *(v2 — heavy package: `clones/save-day/`)*
+
+## Theme Formats
+
+themes.md ekosisteminde **iki tamamlayıcı format** vardır:
+
+- **Lightweight `.md`** (`themes/`) — AI prompt'a copy-paste için tek dosya AI Design Profile. v2 spec'i opsiyonel YAML frontmatter ekler (machine-readable token özeti). Detay: [`docs/AI-DESIGN-PROFILE-v2.md`](./docs/AI-DESIGN-PROFILE-v2.md).
+- **Heavy paket** (`clones/<slug>/`) — marketplace yayını için tam paket: `meta.json` + `design-tokens.json` + `USE-THIS-THEME.md` + HTML pages + assets. Detay: [`docs/THEME-FORMAT.md`](./docs/THEME-FORMAT.md).
+
+Bir tema her iki formatta da bulunabilir; lightweight'ın frontmatter'ındaki `heavy_package` alanı ikisi arasındaki köprüdür.
+
+## Tasarım Kitabı
+
+themes.md sadece bir tema kütüphanesi değil — kapsamlı bir AI-readable design ecosystem'in kalbidir. Master dokümantasyon: [`book/`](./book/)
+
+5-katmanlı mimari: Foundation (themes.md) → Process (briefs) → Craft (subskills) → Platform (HTML/MP4) → Quality (review). Detay: [`book/00-MASTER.md`](./book/00-MASTER.md)
 
 ## The Marketplace Vision 🚀
 We are building a future marketplace for AI Design Tokens! While core themes will always remain free and open-source here, designers and developers will soon be able to **sell their own custom-crafted .md themes** on our platform.

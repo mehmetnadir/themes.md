@@ -24,3 +24,9 @@ We will transition this community into a dual-platform model:
 1. **Community Building:** Grow stars on this GitHub repo by sharing it on Hacker News, Reddit (r/webdev, r/OpenAI), and X.
 2. **Marketplace MVP:** Build a Next.js/Stripe platform where users can authenticate with GitHub and upload their premium themes.
 3. **API Integration:** Allow users to fetch purchased themes directly via an API inside their local IDEs or CLI tools.
+
+## Tasarım Kitabı Entegrasyonu
+
+themes.md, Nadir'in 13+ dış tasarım skill'inden konsolide edilmiş "Tasarım Kitabı"nın Foundation Layer'ıdır. Marketplace MVP'si bu mimarinin yayın çıktısıdır.
+
+Detay: [`book/00-MASTER.md`](./book/00-MASTER.md)
