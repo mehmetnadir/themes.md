@@ -1,5 +1,25 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.4 — 2026-05-03
+
+Open Design bridge Layer 1: capture köprüsü. OD artifacts otomatik `motion/captures/`'a düşer.
+
+### Eklenen
+- `integrations/open-design/INTEGRATION.md` — 4 katmanlı bridge planı (Capture / Theme Import / Brain Pre-launch / Skill Registry)
+- `integrations/open-design/watcher.js` — chokidar tabanlı OD `.od/artifacts/` watcher
+- `cli/src/commands/od-watch.js` — yeni CLI komutu, PID tabanlı daemon (start/stop/status)
+- `cli/src/commands/__tests__/od-watch.test.js` — Vitest integration testleri (3 senaryo, 11/11 pass)
+- `cli/package.json` — `chokidar ^4.0.3` dependency
+- README.md — "Open Design Bridge" referansı
+
+### v0.4 hedefleri (Bridge derinleşmesi)
+- Layer 2: `themes-md theme-import <od-slug>` — Design System mode `DESIGN.md` → `themes/<slug>.md` veya `clones/<slug>/`
+- Layer 3: `themes-md od-bridge "<brief>"` — Brain (remix-matrix) → agent+skill+DS önerisi → OD pre-launch
+- Layer 4: Skill ortak registry (`themes.md/skills.json` + OD'nin 31 skill loader birleşmesi)
+- MCP wrapper: `integrations/open-design/mcp-server.js` — Claude Code'un cross-project OD çağırması
+
+---
+
 ## v0.3.3 — 2026-05-02
 
 Atelier Layer Brain (Remix Matrix) seedling: pattern memory tohumu atıldı.

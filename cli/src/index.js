@@ -7,6 +7,7 @@ import { extractTokens } from "./commands/extract-tokens.js";
 import { generatePreview } from "./commands/preview.js";
 import { motionSave } from "./commands/motion-save.js";
 import { patternSave } from "./commands/pattern-save.js";
+import { odWatch } from "./commands/od-watch.js";
 
 const program = new Command();
 
@@ -65,5 +66,10 @@ program
   .option("-n, --notes <text>", "Free-form notes")
   .option("--force", "Overwrite existing pattern")
   .action(patternSave);
+
+program
+  .command("od-watch <action>")
+  .description("Watch Open Design artifacts and auto-capture to motion/captures/ (action: start|stop|status)")
+  .action(odWatch);
 
 program.parse();

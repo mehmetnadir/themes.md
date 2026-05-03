@@ -35,6 +35,10 @@ themes.md sadece bir tema kütüphanesi değil — kapsamlı bir AI-readable des
 
 5-katmanlı mimari: Foundation (themes.md) → Process (briefs) → Craft (subskills) → Platform (HTML/MP4) → Quality (review). Detay: [`book/00-MASTER.md`](./book/00-MASTER.md)
 
+## Open Design Bridge
+
+themes.md `~/01dev/open-design/` dizinindeki [Open Design](https://github.com/nexu-io/open-design) çıktılarını otomatik `motion/captures/`'a yakalar. Detay: [`integrations/open-design/INTEGRATION.md`](./integrations/open-design/INTEGRATION.md).
+
 ## The Marketplace Vision 🚀
 We are building a future marketplace for AI Design Tokens! While core themes will always remain free and open-source here, designers and developers will soon be able to **sell their own custom-crafted .md themes** on our platform.
 See our [VISION.md](./VISION.md) for details on the upcoming marketplace, subscription models, and how you can earn a 70% commission on your designs!

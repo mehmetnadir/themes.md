@@ -7,11 +7,10 @@
 - quality (~/.claude/skills/quality/output-discipline/SKILL.md): placeholder/TODO ban, KIREM-aware (skeleton, full wire-up in v0.4)
 - motion (motion/captures/, motion/INDEX.md, cli/src/commands/motion-save.js): Pool 3 seedling — manual capture pipeline, auto-hook in v0.4
 - brain (~/.claude/canavar/remix-matrix.json, cli/src/commands/pattern-save.js): Pool 4 (Brain) seedling — pattern memory, populated via pattern-save, queried by future brief flow
+- od-bridge (integrations/open-design/, cli/src/commands/od-watch.js): Layer 1 capture bridge — OD artifacts auto-flow to motion/captures/. Layers 2-4 (theme-import, od-bridge, skill registry) deferred to v0.4.
 
 ## Global Active State
-[STATE: V033_BRAIN_SEEDED] -> v0.3.3 just landed: Atelier Layer Brain seedling. New CLI (themes-md pattern-save) writes design remix patterns to ~/.claude/canavar/remix-matrix.json (schema v1.0). First seed pattern bridges v0.3.2 motion capture. v0.4 priorities: Havuz 2 (themes/awwwards/), pattern-list/pattern-search commands, 5-project retrospective for first emergence analysis. Bilet-alarmi Hyperframes pilot still deferred.
-
-[TEMPORAL_STATE: UNCOMMITTED_V2_MIGRATION] -> 4 themes (modern-saas, nadir-premium-editorial, portal-clean-saas, saveday-bold-knowledge) carry uncommitted v2 frontmatter migration from a prior Claude Desktop session. README.md modified to advertise *(v2)* tags + new "Theme Formats" section. Rationale: pre-existing pending work, intentionally untouched in v0.3 scope. Do not revert.
+[STATE: V034_OD_BRIDGE_LAYER1] -> v0.3.4 just landed: Open Design Layer 1 capture bridge. New CLI `themes-md od-watch start/stop/status` runs a chokidar daemon that auto-captures OD `.od/artifacts/<slug>/index.html` outputs into Pool 3 via motion-save. v0.4 priorities: Layer 2 (theme-import), Layer 3 (od-bridge with Brain), Layer 4 (skill registry), MCP wrapper for cross-project OD orchestration. Havuz 2 (themes/awwwards/) and Hyperframes pilot still deferred.
 
 ## Documentation Index
 - book/00-MASTER.md (master spec, 5-layer architecture, current state + v0.4 roadmap)
@@ -19,6 +18,7 @@
 - book/01-ATELIER-LAYER.md (Atelier Layer vision: 3 pools + 1 brain, 90-day roadmap)
 - motion/README.md (Pool 3 capture library spec)
 - motion/INDEX.md (capture table, searchable)
+- integrations/open-design/INTEGRATION.md (OD bridge plan: 4 layers, capture / theme-import / pre-launch / skill registry)
 - docs/AI-DESIGN-PROFILE-v2.md (canonical lightweight theme spec — Foundation Layer source of truth)
 - docs/THEME-FORMAT.md (heavy package spec — clones/<slug>/ format)
 - docs/HANDOFF-V03-CONSOLIDATION.md (this consolidation's handoff brief)
