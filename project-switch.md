@@ -7,10 +7,10 @@
 - quality (~/.claude/skills/quality/output-discipline/SKILL.md): placeholder/TODO ban, KIREM-aware (skeleton, full wire-up in v0.4)
 - motion (motion/captures/, motion/INDEX.md, cli/src/commands/motion-save.js): Pool 3 seedling — manual capture pipeline, auto-hook in v0.4
 - brain (~/.claude/canavar/remix-matrix.json, cli/src/commands/pattern-save.js): Pool 4 (Brain) seedling — pattern memory, populated via pattern-save, queried by future brief flow
-- od-bridge (integrations/open-design/, cli/src/commands/od-watch.js): Layer 1 capture bridge — OD artifacts auto-flow to motion/captures/. Layers 2-4 (theme-import, od-bridge, skill registry) deferred to v0.4.
+- od-bridge (integrations/open-design/, cli/src/commands/od-watch.js, integrations/open-design/mcp-server.js): Layer 1 capture bridge + MCP wrapper for cross-project orchestration. Layers 2-3 (theme-import, od-bridge with Brain) deferred to v0.4.
 
 ## Global Active State
-[STATE: V034_OD_BRIDGE_LAYER1] -> v0.3.4 just landed: Open Design Layer 1 capture bridge. New CLI `themes-md od-watch start/stop/status` runs a chokidar daemon that auto-captures OD `.od/artifacts/<slug>/index.html` outputs into Pool 3 via motion-save. v0.4 priorities: Layer 2 (theme-import), Layer 3 (od-bridge with Brain), Layer 4 (skill registry), MCP wrapper for cross-project OD orchestration. Havuz 2 (themes/awwwards/) and Hyperframes pilot still deferred.
+[STATE: V035_MCP_WRAPPER] -> v0.3.5 just landed: themes.md OD MCP server. 7 tools (od_health, od_list_agents/skills/design-systems/artifacts, od_generate_prototype, od_open) expose Open Design daemon HTTP API to Claude Code via @modelcontextprotocol/sdk. Cross-project orchestration unlocked: Claude in any project can now call OD directly. Setup: integrations/open-design/MCP-SETUP.md. v0.4 priorities: Layer 2 (theme-import), Layer 3 (od-bridge + Brain), stream support for od_generate.
 
 ## Documentation Index
 - book/00-MASTER.md (master spec, 5-layer architecture, current state + v0.4 roadmap)
@@ -19,6 +19,8 @@
 - motion/README.md (Pool 3 capture library spec)
 - motion/INDEX.md (capture table, searchable)
 - integrations/open-design/INTEGRATION.md (OD bridge plan: 4 layers, capture / theme-import / pre-launch / skill registry)
+- integrations/open-design/MCP-SETUP.md (MCP server setup for Claude Code)
+- integrations/open-design/mcp-server.js (Open Design MCP wrapper, 7 tools)
 - docs/AI-DESIGN-PROFILE-v2.md (canonical lightweight theme spec — Foundation Layer source of truth)
 - docs/THEME-FORMAT.md (heavy package spec — clones/<slug>/ format)
 - docs/HANDOFF-V03-CONSOLIDATION.md (this consolidation's handoff brief)

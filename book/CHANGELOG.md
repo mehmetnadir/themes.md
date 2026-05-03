@@ -1,5 +1,22 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.5 — 2026-05-03
+
+OD Bridge Bonus: MCP server wrapper (cross-project orchestration).
+
+### Eklenen
+- `integrations/open-design/mcp-server.js` — Claude Code MCP server (`@modelcontextprotocol/sdk` v1.0+)
+- `integrations/open-design/package.json` — yeni alt-paket
+- `integrations/open-design/__tests__/mcp-server.test.js` — Vitest unit testleri (3 senaryo)
+- `integrations/open-design/MCP-SETUP.md` — Claude Code config + kullanım rehberi
+- 7 MCP tool: `od_health`, `od_list_agents`, `od_list_skills`, `od_list_design_systems`, `od_list_artifacts`, `od_generate_prototype`, `od_open`
+
+### v0.4 hedefleri
+- Layer 2/3 (theme-import, od-bridge with Brain matrix) MCP tool'larına dahil
+- Stream support for od_generate_prototype (SSE chunks → MCP progress notifications)
+
+---
+
 ## v0.3.4 — 2026-05-03
 
 Open Design bridge Layer 1: capture köprüsü. OD artifacts otomatik `motion/captures/`'a düşer.

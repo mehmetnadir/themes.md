@@ -60,6 +60,8 @@ themes-md od-watch stop
 
 **Mekanizma:** OD'nin `skills/` dizinindeki 31 skill ile `~/.claude/skills/` altındaki 200+ skill arasında ortak discovery layer. Skill overlap tespiti, cross-project reuse. Daha invasive değişiklik gerektirir — sonraki sprint.
 
+**Bonus — MCP wrapper (v0.3.5'te ek):** `integrations/open-design/mcp-server.js` Open Design daemon HTTP API'sini Claude Code MCP tool'ları olarak expose eder. Setup: [`MCP-SETUP.md`](./MCP-SETUP.md). Bu sayede Claude Code, herhangi bir projede iken `mcp__themes_md_od__*` tool'ları üzerinden OD'ye doğrudan komut gönderebilir.
+
 ## v0.4 PR Sırası
 
 | # | İçerik | Durum |
