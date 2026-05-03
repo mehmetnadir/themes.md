@@ -1,5 +1,21 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.7 — 2026-05-04
+
+OD MCP UX katmanı: structured error codes + `od_help` tool + `MCP-USAGE.md` rehberi. AI agent'ları artık MCP'yi nasıl kullanacağını biliyor, hata durumlarında ne yapacağını net görebiliyor.
+
+### Eklenen
+- `OdError` class — 11 yapılandırılmış error code (OD_DAEMON_DOWN, OD_AGENT_UNAVAILABLE, OD_RUN_TIMEOUT, OD_RUN_FAILED, OD_RUN_CANCELED, OD_NO_ARTIFACT, OD_NETWORK_ERROR, ...)
+- Tüm tool dispatch artık `{ ok: true, ... }` veya `{ ok: false, error: { code, message, hint, retry_safe, ... } }` döndürür. MCP `isError` flag'i fail durumunda set edilir.
+- `od_help` tool — quickstart, 5 örnek senaryo, error code tablosu, limits, tool listesi
+- `integrations/open-design/MCP-USAGE.md` — Türkçe uzun-form rehber: flow + error decision tree + 8 senaryo + performans tablosu + cross-project akışı + sorun giderme
+
+### v0.4 hedefleri
+- Layer 2/3 MCP tool'larına dahil
+- SSE streaming for od_generate (uzun render'larda progress notification)
+
+---
+
 ## v0.3.6 — 2026-05-04
 
 OD MCP üretim hatası düzeltildi: conversation flow + auto-project + polling. `od_generate_prototype` artık gerçek üretim yapıyor.

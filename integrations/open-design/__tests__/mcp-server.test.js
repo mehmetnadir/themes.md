@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation } from '../mcp-server.js';
+import { OdError, odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation } from '../mcp-server.js';
 
 const DAEMON_URL = 'http://127.0.0.1:7456';
 let daemonUp = false;
@@ -69,6 +69,23 @@ describe('MCP Server helpers', () => {
     expect(result.conversationId.length).toBeGreaterThan(0);
   });
 
+  // Scenario 6: OdError toPayload returns structured shape
+  it('OdError toPayload returns structured shape', () => {
+    const e = new OdError({ code: 'OD_TEST', message: 'foo', hint: 'bar', retry_safe: true });
+    expect(e.toPayload()).toEqual({
+      ok: false,
+      error: { code: 'OD_TEST', message: 'foo', hint: 'bar', retry_safe: true },
+    });
+    expect(e.name).toBe('OdError');
+    expect(e.code).toBe('OD_TEST');
+  });
+
+  // Scenario 7: daemon down throws OD_DAEMON_DOWN with structured code
+  it('odHealth against unreachable URL throws OdError with code OD_DAEMON_DOWN', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))));
+    await expect(odHealth()).rejects.toMatchObject({ code: 'OD_DAEMON_DOWN' });
+  });
+
   // Scenario 5: odGenerate full flow — integration test (skipped if daemon or gemini not available)
   it('odGenerate full flow with default project/conversation completes within timeout', async () => {
     if (!daemonUp) {
@@ -81,21 +98,30 @@ describe('MCP Server helpers', () => {
       console.log('[skip] Gemini agent not available — skipping integration test.');
       return;
     }
-    const result = await odGenerate({
-      brief: 'Output a minimal HTML page that says "hello world" in an h1 tag.',
-      agent_id: 'gemini',
-      timeout_ms: 120000,
-    });
+    let result;
+    try {
+      result = await odGenerate({
+        brief: 'Output a minimal HTML page that says "hello world" in an h1 tag.',
+        agent_id: 'gemini',
+        timeout_ms: 120000,
+      });
+    } catch (err) {
+      // OD_NO_ARTIFACT is acceptable — run completed but agent produced no files
+      if (err?.code === 'OD_NO_ARTIFACT' || err?.code === 'OD_RUN_FAILED' || err?.code === 'OD_RUN_CANCELED') {
+        console.log('[info] odGenerate threw ' + err.code + ' — run completed, structured error as expected.');
+        return;
+      }
+      throw err;
+    }
     expect(result).toHaveProperty('runId');
     expect(typeof result.runId).toBe('string');
     expect(result).toHaveProperty('status');
-    expect(['succeeded', 'failed', 'canceled']).toContain(result.status);
+    expect(['succeeded']).toContain(result.status);
     expect(typeof result.project_id).toBe('string');
     expect(typeof result.conversation_id).toBe('string');
-    if (result.status === 'succeeded' && result.artifact) {
-      expect(typeof result.artifact.name).toBe('string');
-      expect(typeof result.artifact.url).toBe('string');
-      expect(result.artifact.url).toContain('/api/projects/');
-    }
+    expect(result.artifact).not.toBeNull();
+    expect(typeof result.artifact.name).toBe('string');
+    expect(typeof result.artifact.url).toBe('string');
+    expect(result.artifact.url).toContain('/api/projects/');
   }, 120000);
 });

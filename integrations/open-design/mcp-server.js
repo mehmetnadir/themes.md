@@ -4,39 +4,50 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { randomUUID } from 'node:crypto';
 
-const DAEMON_URL = process.env.OD_DAEMON_URL || 'http://127.0.0.1:7456';
-const DAEMON_DOWN_MSG =
-  'Open Design daemon not running. Start with: cd ~/01dev/open-design && node apps/daemon/dist/cli.js';
+export class OdError extends Error {
+  constructor({ code, message, hint, retry_safe = false, http_status, daemon_url }) {
+    super(message);
+    this.name = 'OdError';
+    this.code = code;
+    this.hint = hint;
+    this.retry_safe = retry_safe;
+    if (http_status !== undefined) this.http_status = http_status;
+    if (daemon_url !== undefined) this.daemon_url = daemon_url;
+  }
+  toPayload() {
+    const e = { code: this.code, message: this.message };
+    if (this.hint) e.hint = this.hint;
+    if (this.retry_safe !== undefined) e.retry_safe = this.retry_safe;
+    if (this.http_status !== undefined) e.http_status = this.http_status;
+    if (this.daemon_url !== undefined) e.daemon_url = this.daemon_url;
+    return { ok: false, error: e };
+  }
+}
 
-/**
- * Fetch from OD daemon. Converts ECONNREFUSED into a user-friendly error.
- * @param {string} path
- * @param {RequestInit} [options]
- * @returns {Promise<any>}
- */
+const DAEMON_URL = process.env.OD_DAEMON_URL || 'http://127.0.0.1:7456';
+const DAEMON_DOWN_HINT = 'Daemon ayakta değil. Başlat: cd ~/01dev/open-design && OD_STATIC_DIR=apps/web/out node apps/daemon/dist/cli.js &';
+
 async function fetchFromDaemon(path, options = {}) {
   try {
     const res = await fetch(`${DAEMON_URL}${path}`, options);
     if (!res.ok) {
       const body = await res.text();
-      throw new Error(`Daemon error ${res.status}: ${body}`);
+      throw new OdError({ code: 'OD_NETWORK_ERROR', message: `Daemon error ${res.status}: ${body}`, hint: 'lsof -i :7456 ile port; daemon process check', retry_safe: true, http_status: res.status, daemon_url: DAEMON_URL });
     }
     return res.json();
   } catch (err) {
     if (err instanceof TypeError || err.cause?.code === 'ECONNREFUSED') {
-      throw new Error(DAEMON_DOWN_MSG);
+      throw new OdError({ code: 'OD_DAEMON_DOWN', message: 'Open Design daemon is not running.', hint: DAEMON_DOWN_HINT, retry_safe: false, daemon_url: DAEMON_URL });
     }
     throw err;
   }
 }
 
-/** @returns {Promise<{ok: boolean, version: string, daemonUrl: string}>} */
 export async function odHealth() {
   const health = await fetchFromDaemon('/api/health');
   return { ok: health.ok === true, version: '0.1.0', daemonUrl: DAEMON_URL };
 }
 
-/** @returns {Promise<Array<{id:string, name:string, version:string, available:boolean, models:string[]}>>} */
 export async function odListAgents() {
   const { agents } = await fetchFromDaemon('/api/agents');
   const filtered = agents.filter((a) => a.available);
@@ -47,7 +58,6 @@ export async function odListAgents() {
   }));
 }
 
-/** @returns {Promise<Record<string, Array<{id:string, mode:string, designSystemRequired:boolean, featured:number|null}>>>} */
 export async function odListSkills() {
   const { skills } = await fetchFromDaemon('/api/skills');
   return skills.reduce((acc, { id, mode, designSystemRequired, featured }) => {
@@ -57,16 +67,11 @@ export async function odListSkills() {
   }, {});
 }
 
-/** @returns {Promise<Array<{id:string, title:string, category:string, surface:string}>>} */
 export async function odListDesignSystems() {
   const { designSystems } = await fetchFromDaemon('/api/design-systems');
   return designSystems.map(({ id, title, category, surface }) => ({ id, title, category, surface }));
 }
 
-/**
- * @param {string} [projectId]
- * @returns {Promise<Array<{runId:string, agentId:string, projectId:string|null, status:string}>>}
- */
 export async function odListArtifacts(projectId) {
   const url = projectId ? `/api/runs?projectId=${encodeURIComponent(projectId)}` : '/api/runs';
   const { runs } = await fetchFromDaemon(url);
@@ -77,43 +82,41 @@ export async function odListArtifacts(projectId) {
     }));
 }
 
-/**
- * @param {{name?:string, skillId?:string, designSystemId?:string, metadata?:any}} params
- */
 export async function odCreateProject({ name, skillId, designSystemId, metadata } = {}) {
   const id = randomUUID();
   const body = { id, name: name || 'MCP project ' + new Date().toISOString() };
   if (skillId) body.skillId = skillId;
   if (designSystemId) body.designSystemId = designSystemId;
   if (metadata) body.metadata = metadata;
-  return fetchFromDaemon('/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const projectResp = await fetchFromDaemon('/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!projectResp?.project?.id) {
+    throw new OdError({ code: 'OD_PROJECT_CREATE_FAILED', message: 'Project creation response missing project.id', hint: 'Daemon log + body shape kontrol; id field UUID olmalı', retry_safe: false });
+  }
+  return projectResp;
 }
 
-/**
- * @param {string} projectId
- * @param {{title?:string}} params
- */
 export async function odCreateConversation(projectId, { title } = {}) {
   const body = {};
   if (title) body.title = title;
-  return fetchFromDaemon('/api/projects/' + encodeURIComponent(projectId) + '/conversations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const convResp = await fetchFromDaemon('/api/projects/' + encodeURIComponent(projectId) + '/conversations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!convResp?.conversation?.id) {
+    throw new OdError({ code: 'OD_CONVERSATION_CREATE_FAILED', message: 'Conversation creation response missing conversation.id', hint: 'Project ID geçerli mi? (od_create_project ile yenile)', retry_safe: false });
+  }
+  return convResp;
 }
 
-/**
- * @param {string} runId
- */
 export async function odRunStatus(runId) {
   return fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
 }
 
-/**
- * @param {{brief:string, agent_id?:string, model?:string, skill_id?:string, design_system_id?:string, project_id?:string, conversation_id?:string, timeout_ms?:number}} params
- * @returns {Promise<{runId:string, status:string, project_id:string, conversation_id:string, artifact: {name:string, path:string, url:string}|null, duration_ms:number, error?:string}>}
- */
 export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000 } = {}) {
-  if (!brief || typeof brief !== 'string' || !brief.trim()) throw new Error('brief is required');
+  if (!brief || typeof brief !== 'string' || !brief.trim()) {
+    throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required and must be a non-empty string', hint: 'En az birkaç cümlelik string brief gönder', retry_safe: false });
+  }
   const agentId = agent_id || (await odListAgents())[0]?.id;
-  if (!agentId) throw new Error('No available agent');
+  if (!agentId) {
+    throw new OdError({ code: 'OD_AGENT_UNAVAILABLE', message: 'No available agent found', hint: 'od_list_agents ile mevcutları listele', retry_safe: false });
+  }
   let projectId = project_id;
   let conversationId = conversation_id;
   if (!projectId) {
@@ -142,15 +145,24 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
     if (TERMINAL.has(lastStatus)) break;
   }
   if (!TERMINAL.has(lastStatus)) {
-    try { await fetchFromDaemon('/api/runs/' + encodeURIComponent(runId) + '/cancel', { method: 'POST' }); } catch {}
-    throw new Error('Run timeout after ' + timeout_ms + 'ms (status: ' + (lastStatus || 'unknown') + ')');
+    try { await fetchFromDaemon('/api/runs/' + encodeURIComponent(runId) + '/cancel', { method: 'POST' }); } catch (e) { /* ignore cancel errors */ }
+    throw new OdError({ code: 'OD_RUN_TIMEOUT', message: 'Run timeout after ' + timeout_ms + 'ms (status: ' + (lastStatus || 'unknown') + ')', hint: 'timeout_ms parametresi yükseltilebilir; ya da od_run_status ile manuel takip', retry_safe: true });
   }
-  if (lastStatus === 'failed' || lastStatus === 'canceled') {
-    return { runId, status: lastStatus, project_id: projectId, conversation_id: conversationId, error: 'Run did not succeed. Check daemon logs.' };
+  if (lastStatus === 'failed') {
+    throw new OdError({ code: 'OD_RUN_FAILED', message: 'Run failed. Check daemon logs.', hint: 'od_run_status veya GET /api/runs/:id/events ile detay', retry_safe: false });
   }
+  if (lastStatus === 'canceled') {
+    throw new OdError({ code: 'OD_RUN_CANCELED', message: 'Run was canceled.', hint: 'Run iptal edildi. Yeni çağrı dene.', retry_safe: true });
+  }
+
   const filesResp = await fetchFromDaemon('/api/projects/' + encodeURIComponent(projectId) + '/files');
   const files = Array.isArray(filesResp.files) ? filesResp.files : [];
   const artifact = files.filter((f) => f.name && (f.name.endsWith('.html') || f.name.endsWith('.htm'))).sort((a, b) => (b.mtime || 0) - (a.mtime || 0))[0] || files[0] || null;
+
+  if (!artifact) {
+    throw new OdError({ code: 'OD_NO_ARTIFACT', message: 'Run succeeded but no artifact files found', hint: 'Brief\'i daha somut yap; agent çıktı üretmedi', retry_safe: false });
+  }
+
   return {
     runId,
     status: 'succeeded',
@@ -161,78 +173,117 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
   };
 }
 
-/** @returns {Promise<{daemon_url:string, message:string}>} */
 export async function odOpen() {
   return { daemon_url: DAEMON_URL, message: 'Open in browser to see Open Design UI' };
 }
 
+export async function odHelp() {
+  return {
+    version: '0.3.7',
+    daemon_url: DAEMON_URL,
+    quickstart: [
+      '1. od_health — verify daemon is up',
+      '2. od_list_agents — see installed CLIs and their models',
+      '3. od_list_skills + od_list_design_systems — pick skill+brand',
+      '4. od_generate_prototype({ brief, agent_id, skill_id, design_system_id, model }) — generate',
+      '5. Result includes artifact.path (relative) and artifact.url (full daemon URL)',
+    ],
+    examples: [
+      {
+        scenario: 'Quick SaaS landing — zero cost',
+        calls: [
+          { tool: 'od_health' },
+          { tool: 'od_list_agents' },
+          { tool: 'od_generate_prototype', args: { brief: 'B2B fintech landing, dark red accent, 3 text rows + CTA', agent_id: 'gemini', model: 'gemini-2.5-flash', skill_id: 'saas-landing', design_system_id: 'linear' } },
+        ],
+        expected_time_s: 30,
+        cost: 'free (Gemini OAuth)',
+      },
+      {
+        scenario: 'Brand-driven design — Stripe aesthetic',
+        calls: [
+          { tool: 'od_list_design_systems' },
+          { tool: 'od_generate_prototype', args: { brief: 'Pricing page, 3 tiers', agent_id: 'gemini', skill_id: 'pricing-page', design_system_id: 'stripe' } },
+        ],
+        expected_time_s: 45,
+        cost: 'free',
+      },
+      {
+        scenario: 'A/B comparison — Gemini Flash vs Pro',
+        calls: [
+          { tool: 'od_generate_prototype', args: { brief: 'X', agent_id: 'gemini', model: 'gemini-2.5-flash' } },
+          { tool: 'od_generate_prototype', args: { brief: 'X', agent_id: 'gemini', model: 'gemini-2.5-pro' } },
+        ],
+        expected_time_s: 60,
+        cost: 'free',
+      },
+      {
+        scenario: 'List past artifacts',
+        calls: [{ tool: 'od_list_artifacts' }],
+        expected_time_s: 1,
+        cost: 'free',
+      },
+      {
+        scenario: 'Manual project + conversation control',
+        calls: [
+          { tool: 'od_create_project', args: { name: 'mastershop-checkout', skill_id: 'web-prototype' } },
+          { tool: 'od_create_conversation', args: { project_id: '<from-prev>', title: 'Step 1' } },
+          { tool: 'od_generate_prototype', args: { project_id: '<>', conversation_id: '<>', brief: '...', agent_id: 'gemini' } },
+        ],
+        expected_time_s: 35,
+        cost: 'free',
+      },
+    ],
+    error_codes: {
+      OD_DAEMON_DOWN: { description: 'Daemon is not reachable at the configured URL', hint: DAEMON_DOWN_HINT },
+      OD_DAEMON_UNHEALTHY: { description: '/api/health returned 5xx or ok:false', hint: 'Daemon log: /tmp/od-daemon.log' },
+      OD_INVALID_BRIEF: { description: 'brief field is empty or wrong type', hint: 'En az birkaç cümlelik string brief gönder' },
+      OD_AGENT_UNAVAILABLE: { description: 'Requested agentId not found or available:false', hint: 'od_list_agents ile mevcutları listele' },
+      OD_PROJECT_CREATE_FAILED: { description: 'POST /api/projects returned 4xx/5xx or missing project.id', hint: 'Daemon log + body shape kontrol; id field UUID olmalı' },
+      OD_CONVERSATION_CREATE_FAILED: { description: 'POST /api/projects/:id/conversations failed or missing conversation.id', hint: 'Project ID geçerli mi? (od_create_project ile yenile)' },
+      OD_RUN_TIMEOUT: { description: 'Polling exceeded timeout_ms', hint: 'timeout_ms parametresi yükseltilebilir; ya da od_run_status ile manuel takip' },
+      OD_RUN_FAILED: { description: 'Run reached terminal status: failed', hint: 'od_run_status veya GET /api/runs/:id/events ile detay' },
+      OD_RUN_CANCELED: { description: 'Run reached terminal status: canceled', hint: 'Run iptal edildi. Yeni çağrı dene.' },
+      OD_NO_ARTIFACT: { description: 'Run succeeded but no output files found', hint: 'Brief\'i daha somut yap; agent çıktı üretmedi' },
+      OD_NETWORK_ERROR: { description: 'Unexpected fetch/network error', hint: 'lsof -i :7456 ile port; daemon process check' },
+    },
+    limits: {
+      default_timeout_ms: 90000,
+      poll_interval_ms: 2000,
+      daemon_url: DAEMON_URL,
+      artifact_format: 'HTML files served at /api/projects/:id/files/<name>',
+    },
+    tools: [
+      { name: 'od_health', summary: 'Daemon status' },
+      { name: 'od_list_agents', summary: 'Installed CLIs + models' },
+      { name: 'od_list_skills', summary: '30+ skills grouped by mode' },
+      { name: 'od_list_design_systems', summary: '137 brand DESIGN.md entries' },
+      { name: 'od_list_artifacts', summary: 'Past prototypes from .od/artifacts/' },
+      { name: 'od_create_project', summary: 'Ad-hoc project; returns project + conversationId' },
+      { name: 'od_create_conversation', summary: 'Explicit conversation under project' },
+      { name: 'od_generate_prototype', summary: 'Full flow: project + conversation + run + artifact' },
+      { name: 'od_run_status', summary: 'Poll a run' },
+      { name: 'od_open', summary: 'Daemon URL for browser open' },
+      { name: 'od_help', summary: 'This guide' },
+    ],
+    see_also: 'integrations/open-design/MCP-USAGE.md (extended scenarios + decision tree)',
+  };
+}
+
 const TOOLS = [
+  { name: 'od_health', description: 'Check Open Design daemon health. Returns ok:true/false and daemonUrl.', inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'od_list_agents', description: 'List available Open Design agents with their supported models.', inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'od_list_skills', description: 'List Open Design skills grouped by mode (prototype, audio, etc.).', inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'od_list_design_systems', description: 'List available Open Design design systems (id, title, category, surface).', inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'od_list_artifacts', description: 'List succeeded generation runs/artifacts, optionally filtered by project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string', description: 'Optional project ID to filter artifacts.' } } } },
+  { name: 'od_generate_prototype', description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' }, model: { type: 'string', description: 'Model ID override for the agent.' }, skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' }, design_system_id: { type: 'string', description: 'Design system ID to use.' }, project_id: { type: 'string', description: 'Project ID to attach the run to.' }, conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' }, timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' } }, required: ['brief'] } },
+  { name: 'od_create_project', description: 'Create a new Open Design project. Returns project metadata and default conversationId.', inputSchema: { type: 'object', properties: { name: { type: 'string' }, skill_id: { type: 'string' }, design_system_id: { type: 'string' } }, required: [] } },
+  { name: 'od_create_conversation', description: 'Create a new conversation under an existing project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string' }, title: { type: 'string' } }, required: ['project_id'] } },
+  { name: 'od_run_status', description: 'Get status of an Open Design run by runId.', inputSchema: { type: 'object', properties: { run_id: { type: 'string' } }, required: ['run_id'] } },
+  { name: 'od_open', description: 'Get the daemon UI URL so the user can open Open Design in their browser.', inputSchema: { type: 'object', properties: {}, required: [] } },
   {
-    name: 'od_health',
-    description: 'Check Open Design daemon health. Returns ok:true/false and daemonUrl.',
-    inputSchema: { type: 'object', properties: {}, required: [] },
-  },
-  {
-    name: 'od_list_agents',
-    description: 'List available Open Design agents with their supported models.',
-    inputSchema: { type: 'object', properties: {}, required: [] },
-  },
-  {
-    name: 'od_list_skills',
-    description: 'List Open Design skills grouped by mode (prototype, audio, etc.).',
-    inputSchema: { type: 'object', properties: {}, required: [] },
-  },
-  {
-    name: 'od_list_design_systems',
-    description: 'List available Open Design design systems (id, title, category, surface).',
-    inputSchema: { type: 'object', properties: {}, required: [] },
-  },
-  {
-    name: 'od_list_artifacts',
-    description: 'List succeeded generation runs/artifacts, optionally filtered by project.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        project_id: { type: 'string', description: 'Optional project ID to filter artifacts.' },
-      },
-    },
-  },
-  {
-    name: 'od_generate_prototype',
-    description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        brief: { type: 'string', description: 'Design brief / user message for the agent.' },
-        agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' },
-        model: { type: 'string', description: 'Model ID override for the agent.' },
-        skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' },
-        design_system_id: { type: 'string', description: 'Design system ID to use.' },
-        project_id: { type: 'string', description: 'Project ID to attach the run to.' },
-        conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' },
-        timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' },
-      },
-      required: ['brief'],
-    },
-  },
-  {
-    name: 'od_create_project',
-    description: 'Create a new Open Design project. Returns project metadata and default conversationId.',
-    inputSchema: { type: 'object', properties: { name: { type: 'string' }, skill_id: { type: 'string' }, design_system_id: { type: 'string' } }, required: [] },
-  },
-  {
-    name: 'od_create_conversation',
-    description: 'Create a new conversation under an existing project.',
-    inputSchema: { type: 'object', properties: { project_id: { type: 'string' }, title: { type: 'string' } }, required: ['project_id'] },
-  },
-  {
-    name: 'od_run_status',
-    description: 'Get status of an Open Design run by runId.',
-    inputSchema: { type: 'object', properties: { run_id: { type: 'string' } }, required: ['run_id'] },
-  },
-  {
-    name: 'od_open',
-    description: 'Get the daemon UI URL so the user can open Open Design in their browser.',
+    name: 'od_help',
+    description: 'Quick reference: recommended call sequence, examples, error codes, limits. AI agents should call this on first use to learn the MCP.',
     inputSchema: { type: 'object', properties: {}, required: [] },
   },
 ];
@@ -247,20 +298,28 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }))
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
   let result;
-  switch (name) {
-    case 'od_health':             result = await odHealth(); break;
-    case 'od_list_agents':        result = await odListAgents(); break;
-    case 'od_list_skills':        result = await odListSkills(); break;
-    case 'od_list_design_systems':result = await odListDesignSystems(); break;
-    case 'od_list_artifacts':     result = await odListArtifacts(args?.project_id); break;
-    case 'od_generate_prototype': result = await odGenerate(args || {}); break;
-    case 'od_create_project': result = await odCreateProject({ name: args?.name, skillId: args?.skill_id, designSystemId: args?.design_system_id }); break;
-    case 'od_create_conversation': result = await odCreateConversation(args.project_id, { title: args?.title }); break;
-    case 'od_run_status': result = await odRunStatus(args.run_id); break;
-    case 'od_open':               result = await odOpen(); break;
-    default: throw new Error(`Unknown tool: ${name}`);
+  try {
+    switch (name) {
+      case 'od_health': result = await odHealth(); break;
+      case 'od_list_agents': result = await odListAgents(); break;
+      case 'od_list_skills': result = await odListSkills(); break;
+      case 'od_list_design_systems': result = await odListDesignSystems(); break;
+      case 'od_list_artifacts': result = await odListArtifacts(args?.project_id); break;
+      case 'od_generate_prototype': result = await odGenerate(args || {}); break;
+      case 'od_create_project': result = await odCreateProject({ name: args?.name, skillId: args?.skill_id, designSystemId: args?.design_system_id }); break;
+      case 'od_create_conversation': result = await odCreateConversation(args.project_id, { title: args?.title }); break;
+      case 'od_run_status': result = await odRunStatus(args.run_id); break;
+      case 'od_open': result = await odOpen(); break;
+      case 'od_help': result = await odHelp(); break;
+      default: throw new OdError({ code: 'OD_UNKNOWN', message: 'Unknown tool: ' + name, hint: 'od_help ile mevcut tool listesini gör', retry_safe: false });
+    }
+    return { content: [{ type: 'text', text: JSON.stringify({ ok: true, ...result }, null, 2) }] };
+  } catch (err) {
+    const payload = err instanceof OdError
+      ? err.toPayload()
+      : { ok: false, error: { code: 'OD_UNKNOWN', message: err.message, retry_safe: false } };
+    return { content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }], isError: true };
   }
-  return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] };
 });
 
 const transport = new StdioServerTransport();
