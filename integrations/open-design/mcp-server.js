@@ -2,6 +2,7 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import { randomUUID } from 'node:crypto';
 
 const DAEMON_URL = process.env.OD_DAEMON_URL || 'http://127.0.0.1:7456';
 const DAEMON_DOWN_MSG =
@@ -77,28 +78,87 @@ export async function odListArtifacts(projectId) {
 }
 
 /**
- * @param {{brief:string, agent_id?:string, model?:string, skill_id?:string, design_system_id?:string, project_id?:string}} params
- * @returns {Promise<{runId:string, status:string, poll_url:string, daemon_url:string}>}
+ * @param {{name?:string, skillId?:string, designSystemId?:string, metadata?:any}} params
  */
-export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id }) {
-  let agentId = agent_id;
-  if (!agentId) {
-    const agents = await odListAgents();
-    if (!agents.length) throw new Error('No Open Design agents available.');
-    agentId = agents[0].id;
+export async function odCreateProject({ name, skillId, designSystemId, metadata } = {}) {
+  const id = randomUUID();
+  const body = { id, name: name || 'MCP project ' + new Date().toISOString() };
+  if (skillId) body.skillId = skillId;
+  if (designSystemId) body.designSystemId = designSystemId;
+  if (metadata) body.metadata = metadata;
+  return fetchFromDaemon('/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+}
+
+/**
+ * @param {string} projectId
+ * @param {{title?:string}} params
+ */
+export async function odCreateConversation(projectId, { title } = {}) {
+  const body = {};
+  if (title) body.title = title;
+  return fetchFromDaemon('/api/projects/' + encodeURIComponent(projectId) + '/conversations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+}
+
+/**
+ * @param {string} runId
+ */
+export async function odRunStatus(runId) {
+  return fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
+}
+
+/**
+ * @param {{brief:string, agent_id?:string, model?:string, skill_id?:string, design_system_id?:string, project_id?:string, conversation_id?:string, timeout_ms?:number}} params
+ * @returns {Promise<{runId:string, status:string, project_id:string, conversation_id:string, artifact: {name:string, path:string, url:string}|null, duration_ms:number, error?:string}>}
+ */
+export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000 } = {}) {
+  if (!brief || typeof brief !== 'string' || !brief.trim()) throw new Error('brief is required');
+  const agentId = agent_id || (await odListAgents())[0]?.id;
+  if (!agentId) throw new Error('No available agent');
+  let projectId = project_id;
+  let conversationId = conversation_id;
+  if (!projectId) {
+    const ts = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    const projectResp = await odCreateProject({ name: 'MCP-' + ts, skillId: skill_id, designSystemId: design_system_id });
+    projectId = projectResp.project.id;
+    if (!conversationId) conversationId = projectResp.conversationId;
   }
-  const payload = { agentId, message: brief };
+  if (!conversationId) {
+    const convResp = await odCreateConversation(projectId, {});
+    conversationId = convResp.conversation.id;
+  }
+  const payload = { agentId, message: brief, projectId, conversationId };
   if (skill_id) payload.skillId = skill_id;
   if (design_system_id) payload.designSystemId = design_system_id;
-  if (project_id) payload.projectId = project_id;
   if (model) payload.model = model;
-
-  const { runId } = await fetchFromDaemon('/api/runs', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  return { runId, status: 'started', poll_url: `${DAEMON_URL}/api/runs/${runId}`, daemon_url: DAEMON_URL };
+  const { runId } = await fetchFromDaemon('/api/runs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const TERMINAL = new Set(['succeeded', 'failed', 'canceled']);
+  const POLL_INTERVAL = 2000;
+  const start = Date.now();
+  let lastStatus = null;
+  while (Date.now() - start < timeout_ms) {
+    await new Promise((r) => setTimeout(r, POLL_INTERVAL));
+    const statusBody = await fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
+    lastStatus = statusBody.status;
+    if (TERMINAL.has(lastStatus)) break;
+  }
+  if (!TERMINAL.has(lastStatus)) {
+    try { await fetchFromDaemon('/api/runs/' + encodeURIComponent(runId) + '/cancel', { method: 'POST' }); } catch {}
+    throw new Error('Run timeout after ' + timeout_ms + 'ms (status: ' + (lastStatus || 'unknown') + ')');
+  }
+  if (lastStatus === 'failed' || lastStatus === 'canceled') {
+    return { runId, status: lastStatus, project_id: projectId, conversation_id: conversationId, error: 'Run did not succeed. Check daemon logs.' };
+  }
+  const filesResp = await fetchFromDaemon('/api/projects/' + encodeURIComponent(projectId) + '/files');
+  const files = Array.isArray(filesResp.files) ? filesResp.files : [];
+  const artifact = files.filter((f) => f.name && (f.name.endsWith('.html') || f.name.endsWith('.htm'))).sort((a, b) => (b.mtime || 0) - (a.mtime || 0))[0] || files[0] || null;
+  return {
+    runId,
+    status: 'succeeded',
+    project_id: projectId,
+    conversation_id: conversationId,
+    artifact: artifact ? { name: artifact.name, path: artifact.path || artifact.name, url: DAEMON_URL + '/api/projects/' + encodeURIComponent(projectId) + '/files/' + encodeURIComponent(artifact.name) } : null,
+    duration_ms: Date.now() - start,
+  };
 }
 
 /** @returns {Promise<{daemon_url:string, message:string}>} */
@@ -139,7 +199,7 @@ const TOOLS = [
   },
   {
     name: 'od_generate_prototype',
-    description: 'Start a new prototype generation in Open Design. Returns runId + poll_url to check status.',
+    description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -149,9 +209,26 @@ const TOOLS = [
         skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' },
         design_system_id: { type: 'string', description: 'Design system ID to use.' },
         project_id: { type: 'string', description: 'Project ID to attach the run to.' },
+        conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' },
+        timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' },
       },
       required: ['brief'],
     },
+  },
+  {
+    name: 'od_create_project',
+    description: 'Create a new Open Design project. Returns project metadata and default conversationId.',
+    inputSchema: { type: 'object', properties: { name: { type: 'string' }, skill_id: { type: 'string' }, design_system_id: { type: 'string' } }, required: [] },
+  },
+  {
+    name: 'od_create_conversation',
+    description: 'Create a new conversation under an existing project.',
+    inputSchema: { type: 'object', properties: { project_id: { type: 'string' }, title: { type: 'string' } }, required: ['project_id'] },
+  },
+  {
+    name: 'od_run_status',
+    description: 'Get status of an Open Design run by runId.',
+    inputSchema: { type: 'object', properties: { run_id: { type: 'string' } }, required: ['run_id'] },
   },
   {
     name: 'od_open',
@@ -177,6 +254,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     case 'od_list_design_systems':result = await odListDesignSystems(); break;
     case 'od_list_artifacts':     result = await odListArtifacts(args?.project_id); break;
     case 'od_generate_prototype': result = await odGenerate(args || {}); break;
+    case 'od_create_project': result = await odCreateProject({ name: args?.name, skillId: args?.skill_id, designSystemId: args?.design_system_id }); break;
+    case 'od_create_conversation': result = await odCreateConversation(args.project_id, { title: args?.title }); break;
+    case 'od_run_status': result = await odRunStatus(args.run_id); break;
     case 'od_open':               result = await odOpen(); break;
     default: throw new Error(`Unknown tool: ${name}`);
   }

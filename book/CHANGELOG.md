@@ -1,5 +1,29 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.6 — 2026-05-04
+
+OD MCP üretim hatası düzeltildi: conversation flow + auto-project + polling. `od_generate_prototype` artık gerçek üretim yapıyor.
+
+### Düzeltilen
+- **Sessiz fail bug:** OD daemon `/api/runs` çağrısı conversation context yokken subprocess spawn etmiyordu (run "succeeded" görünürdü ama hiç çıktı yoktu). MCP artık önce project + conversation hazırlıyor, sonra run başlatıyor.
+- 10 tool toplam (önceki 7 + yeni 3): `od_create_project`, `od_create_conversation`, `od_run_status` eklendi.
+- `od_generate_prototype` full flow: brief validate → ad-hoc proje (yoksa) → conversation (yoksa) → POST /api/runs → 2s polling (90s timeout) → terminal status → /api/projects/:id/files → en yeni .html artifact döndür.
+
+### Eklenen
+- `integrations/open-design/mcp-server.js` (268 satır, refactor).
+- `integrations/open-design/__tests__/mcp-server.test.js` (5 senaryo, integration test gerçek Gemini agent ile 17.5s'de end-to-end run yaptı).
+
+### Doğrulanan API shape
+- `POST /api/projects` → `{ project: {id, name, skillId, designSystemId, metadata, createdAt, updatedAt}, conversationId }` (daemon zaten conversation döndürüyor — ek conversation oluşturma opsiyonel).
+- `GET /api/projects/:id/files` → `{ files: [{name, path, type, size, mtime, kind, mime}] }`.
+
+### v0.4 hedefleri
+- v0.3.7 (sonraki): structured error codes + `od_help` tool + `MCP-USAGE.md` (UX/dokümantasyon)
+- Layer 2/3 (theme-import, od-bridge with Brain) MCP tool'larına dahil
+- SSE streaming for od_generate_prototype (uzun render'larda progress notification)
+
+---
+
 ## v0.3.5 — 2026-05-03
 
 OD Bridge Bonus: MCP server wrapper (cross-project orchestration).

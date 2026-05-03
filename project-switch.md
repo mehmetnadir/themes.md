@@ -10,7 +10,7 @@
 - od-bridge (integrations/open-design/, cli/src/commands/od-watch.js, integrations/open-design/mcp-server.js): Layer 1 capture bridge + MCP wrapper for cross-project orchestration. Layers 2-3 (theme-import, od-bridge with Brain) deferred to v0.4.
 
 ## Global Active State
-[STATE: V035_MCP_WRAPPER] -> v0.3.5 just landed: themes.md OD MCP server. 7 tools (od_health, od_list_agents/skills/design-systems/artifacts, od_generate_prototype, od_open) expose Open Design daemon HTTP API to Claude Code via @modelcontextprotocol/sdk. Cross-project orchestration unlocked: Claude in any project can now call OD directly. Setup: integrations/open-design/MCP-SETUP.md. v0.4 priorities: Layer 2 (theme-import), Layer 3 (od-bridge + Brain), stream support for od_generate.
+[STATE: V036_MCP_GENERATION_FIXED] -> v0.3.6 just landed: OD MCP üretim hatası çözüldü. Önceki sürümde `od_generate_prototype` daemon'a /api/runs çağrısı atıyordu ama conversation context yok diye subprocess hiç spawn olmuyordu (sessiz "succeeded"). Şimdi: ad-hoc project + conversation + run + polling + artifact return. 10 tool toplam (yeni: od_create_project, od_create_conversation, od_run_status). Integration test gerçek Gemini agent ile 17.5s'de end-to-end run yaptı. v0.3.7 sonraki: structured error codes + od_help tool + MCP-USAGE.md (UX katmanı). v0.4: Layer 2 (theme-import), Layer 3 (od-bridge + Brain), SSE streaming.
 
 ## Documentation Index
 - book/00-MASTER.md (master spec, 5-layer architecture, current state + v0.4 roadmap)
