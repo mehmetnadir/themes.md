@@ -16,7 +16,7 @@ This MCP wraps the Open Design daemon, a local-first HTML design generator. Use 
 
 Skip steps 2-3 after the first call within a session.
 
-## Tool reference (11 tools)
+## Tool reference (12 tools)
 
 | Tool | Purpose | Required args | Returns |
 |---|---|---|---|
@@ -31,6 +31,7 @@ Skip steps 2-3 after the first call within a session.
 | `od_generate_prototype` | Full flow: project + conversation + run + artifact | `brief` | `{ runId, status, project_id, conversation_id, artifact: { name, path, url }, duration_ms }` |
 | `od_run_status` | Poll a specific run | `run_id` | `{ id, status, ... }` |
 | `od_open` | Get daemon UI URL | none | `{ daemon_url, message }` |
+| `od_smoke_agent` | CLI sanity check: --help parse + ping + verdict | `agent_id` | `{ agent_id, version, compatibility, notes, help_parsed, ping, verdict }` |
 
 Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, message, hint, retry_safe } }`. The MCP `isError` flag is set when ok is false.
 
@@ -55,6 +56,11 @@ Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, me
 **Meaning:** The requested `agent_id` is not installed or its `available` field is false.
 **First action:** Call `od_list_agents`; pick an entry where `available: true`.
 **Escalation:** If no agents are available, install one: `npm install -g @google/gemini-cli` (Gemini) or `npm install -g @anthropic-ai/claude-code` (Claude Code), then restart daemon.
+
+### OD_AGENT_BROKEN
+**Meaning:** Agent version is in the `known_broken` list of `compatibility.json` or smoke ping failed.
+**First action:** `od_list_agents` to see compatibility for all installed CLIs.
+**Escalation:** Switch agent or downgrade. Notes for each agent are in `compatibility.json`.
 
 ### OD_PROJECT_CREATE_FAILED
 **Meaning:** `POST /api/projects` returned non-2xx or response missing `project.id`.
@@ -95,6 +101,10 @@ Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, me
 **Meaning:** Unhandled exception inside the MCP server (should not occur in stable paths).
 **First action:** Read the `message` field — it is the raw exception text.
 **Escalation:** File a bug with the full request payload; this code indicates an MCP wrapper bug.
+
+## Version drift handling
+
+The MCP keeps a compatibility matrix at `compatibility.json` mapping CLI versions to `tested` / `untested` / `known_broken` buckets. `od_health` and `od_list_agents` surface this per-agent. Call `od_smoke_agent({ agent_id })` for a 3-second sanity ping before a real generate; pass `strict: true` to `od_generate_prototype` to auto-fail early when the configured agent is in the broken list.
 
 ## Scenarios
 

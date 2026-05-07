@@ -1,5 +1,27 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.8a — 2026-05-04
+
+OD MCP defansif katman: kurulu CLI sürümleri için compatibility matrix + erken-tespit smoke testi. Kullanıcı broken kombinasyona düşmeden uyarılır, gereksiz 90s timeout beklemez.
+
+### Eklenen
+- `integrations/open-design/compatibility.json` — schema v1.0, agent başına `tested` / `untested` / `known_broken` semver-minor listesi + workaround notu
+- 12. tool: `od_smoke_agent` — agent CLI `--help` parse + 3s "OK" ping + verdict (`ok` / `degraded` / `broken` / `untested`)
+- 13. error code: `OD_AGENT_BROKEN` — strict mode'da broken agent yakalandığında erken throw
+- `od_generate_prototype({ ..., strict: true })` — pre-flight smoke ile fail-fast
+
+### Zenginleşen
+- `od_health` ve `od_list_agents` her agent için `compatibility` + `notes` field
+- `od_help`: 12 tool + 13 error code + yeni "pre-flight" örnek senaryo
+- `MCP-USAGE.md`: tool reference + error tree + version drift handling section
+
+### v0.3.8b hedefleri (sıradaki adım)
+- `od_run_native` tool: OD daemon bypass, agent'ı doğrudan spawn et, capability-probe args, motion/captures/'a yaz
+- `strict: true` veya `auto_fallback: true` modunda broken agent yakalandığında otomatik native'e düş
+- Daemon sadece skill prompt + DS metadata için sorgulanır (asıl run bizde)
+
+---
+
 ## v0.3.7 — 2026-05-04
 
 OD MCP UX katmanı: structured error codes + `od_help` tool + `MCP-USAGE.md` rehberi. AI agent'ları artık MCP'yi nasıl kullanacağını biliyor, hata durumlarında ne yapacağını net görebiliyor.

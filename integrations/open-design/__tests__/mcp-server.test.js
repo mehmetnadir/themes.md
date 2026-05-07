@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { OdError, odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation } from '../mcp-server.js';
+import { OdError, odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation, classifyVersion } from '../mcp-server.js';
 
 const DAEMON_URL = 'http://127.0.0.1:7456';
 let daemonUp = false;
@@ -84,6 +84,16 @@ describe('MCP Server helpers', () => {
   it('odHealth against unreachable URL throws OdError with code OD_DAEMON_DOWN', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))));
     await expect(odHealth()).rejects.toMatchObject({ code: 'OD_DAEMON_DOWN' });
+  });
+
+  // Scenario 8: classifyVersion known_broken
+  it('classifyVersion returns known_broken for matching minor', () => {
+    expect(classifyVersion('gemini', '0.40.1').compatibility).toBe('known_broken');
+  });
+
+  // Scenario 9: classifyVersion tested
+  it('classifyVersion returns tested for matching minor', () => {
+    expect(classifyVersion('gemini', '0.38.2').compatibility).toBe('tested');
   });
 
   // Scenario 5: odGenerate full flow — integration test (skipped if daemon or gemini not available)

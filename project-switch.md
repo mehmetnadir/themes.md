@@ -10,7 +10,7 @@
 - od-bridge (integrations/open-design/, cli/src/commands/od-watch.js, integrations/open-design/mcp-server.js): Layer 1 capture bridge + MCP wrapper for cross-project orchestration. Layers 2-3 (theme-import, od-bridge with Brain) deferred to v0.4.
 
 ## Global Active State
-[STATE: V037_MCP_UX_LAYER] -> v0.3.7 just landed: OD MCP'ye UX katmanı. 11 structured error code (OdError class), yeni od_help tool (11. tool), MCP-USAGE.md uzun rehber. AI agent'ları artık MCP'yi öz-keşfedebilir + hata durumlarında structured response ile hızlı recover. v0.4 priorities: Layer 2/3 (theme-import, od-bridge with Brain), SSE streaming.
+[STATE: V038A_DEFENSIVE_MCP] -> v0.3.8a just landed: compatibility matrix + od_smoke_agent (12. tool) + strict pre-flight + OD_AGENT_BROKEN error code. MCP now warns the user before broken combos burn a 90s timeout. v0.3.8b next: native runner fallback (daemon bypass) for full auto-recover. Layer 2/3 still deferred.
 
 ## Documentation Index
 - book/00-MASTER.md (master spec, 5-layer architecture, current state + v0.4 roadmap)

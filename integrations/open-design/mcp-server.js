@@ -3,7 +3,29 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 
+const execFileAsync = promisify(execFile);
+const __dir = dirname(fileURLToPath(import.meta.url));
+let _compat = null;
+function loadCompat() {
+  if (_compat) return _compat;
+  try { _compat = JSON.parse(readFileSync(join(__dir, 'compatibility.json'), 'utf8')); }
+  catch { _compat = { agents: {} }; }
+  return _compat;
+}
+export function classifyVersion(agentId, ver) {
+  if (!ver) return { compatibility: 'unknown', notes: null };
+  const e = loadCompat().agents?.[agentId];
+  if (!e) return { compatibility: 'unknown', notes: null };
+  const mk = ver.split('.').slice(0, 2).join('.') + '.x';
+  const bucket = e.known_broken?.includes(mk) ? 'known_broken' : e.tested?.includes(mk) ? 'tested' : e.untested?.includes(mk) ? 'untested' : 'unknown';
+  return { compatibility: bucket, notes: e.notes ?? null };
+}
 export class OdError extends Error {
   constructor({ code, message, hint, retry_safe = false, http_status, daemon_url }) {
     super(message);
@@ -45,7 +67,12 @@ async function fetchFromDaemon(path, options = {}) {
 
 export async function odHealth() {
   const health = await fetchFromDaemon('/api/health');
-  return { ok: health.ok === true, version: '0.1.0', daemonUrl: DAEMON_URL };
+  let agents = [];
+  try {
+    const raw = await fetchFromDaemon('/api/agents');
+    agents = (raw.agents || []).map(({ id, name, version, available }) => ({ id, name, version, available, ...classifyVersion(id, version) }));
+  } catch { /* non-fatal */ }
+  return { ok: health.ok === true, version: '0.3.8a', daemonUrl: DAEMON_URL, agents };
 }
 
 export async function odListAgents() {
@@ -55,6 +82,7 @@ export async function odListAgents() {
   return list.map(({ id, name, version, available, models }) => ({
     id, name, version, available,
     models: (models || []).map((m) => m.id),
+    ...classifyVersion(id, version),
   }));
 }
 
@@ -109,13 +137,17 @@ export async function odRunStatus(runId) {
   return fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
 }
 
-export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000 } = {}) {
+export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000, strict = false } = {}) {
   if (!brief || typeof brief !== 'string' || !brief.trim()) {
     throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required and must be a non-empty string', hint: 'En az birkaç cümlelik string brief gönder', retry_safe: false });
   }
   const agentId = agent_id || (await odListAgents())[0]?.id;
   if (!agentId) {
     throw new OdError({ code: 'OD_AGENT_UNAVAILABLE', message: 'No available agent found', hint: 'od_list_agents ile mevcutları listele', retry_safe: false });
+  }
+  if (strict) {
+    const smoke = await odSmoke({ agent_id: agentId, timeout_ms: 8000 });
+    if (smoke.verdict === 'broken') throw new OdError({ code: 'OD_AGENT_BROKEN', message: `Agent '${agentId}' v${smoke.version || 'unknown'} is in the known_broken list or failed smoke ping.`, hint: 'Try a different agent (od_list_agents) or downgrade. See compatibility.json for details.', retry_safe: false });
   }
   let projectId = project_id;
   let conversationId = conversation_id;
@@ -173,20 +205,43 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
   };
 }
 
+export async function odSmoke({ agent_id, timeout_ms = 5000 } = {}) {
+  if (!agent_id) throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'agent_id required', hint: 'Pass agent_id e.g. "gemini"', retry_safe: false });
+  let agentVersion = null;
+  try { agentVersion = (await odListAgents()).find((a) => a.id === agent_id)?.version || null; } catch { /**/ }
+  const helpParsed = { flags_detected: [] };
+  try {
+    const h = (await execFileAsync(agent_id, ['--help'], { timeout: 2000 }).catch(() => ({ stdout: '' }))).stdout || '';
+    if (h.includes('-p') || h.includes('--prompt')) helpParsed.flags_detected.push('-p/--prompt');
+    if (h.includes('--yolo')) helpParsed.flags_detected.push('--yolo'); if (h.includes('--model')) helpParsed.flags_detected.push('--model'); if (h.includes('--output-format') || h.includes('-o')) helpParsed.flags_detected.push('--output-format/-o');
+  } catch { /**/ }
+  const ping = await odSmokePing(agent_id, timeout_ms); const { compatibility, notes } = classifyVersion(agent_id, agentVersion); const verdict = (compatibility === 'known_broken' || !ping.success) ? 'broken' : compatibility === 'untested' ? 'untested' : compatibility === 'unknown' ? 'degraded' : 'ok'; return { agent_id, version: agentVersion, compatibility, notes, help_parsed: helpParsed, ping, verdict };
+}
+async function odSmokePing(agent_id, timeout_ms) {
+  const token = 'OK_REPLY_' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const t0 = Date.now();
+  try {
+    const { stdout } = await execFileAsync(agent_id, ['-p', `Reply with exactly: ${token}`], { timeout: timeout_ms });
+    return { success: stdout.includes(token), response_time_ms: Date.now() - t0, output_sample: stdout.slice(0, 120).trim() };
+  } catch (err) {
+    return { success: false, response_time_ms: Date.now() - t0, output_sample: String(err.message || err).slice(0, 120) };
+  }
+}
 export async function odOpen() {
   return { daemon_url: DAEMON_URL, message: 'Open in browser to see Open Design UI' };
 }
 
 export async function odHelp() {
   return {
-    version: '0.3.7',
+    version: '0.3.8a',
     daemon_url: DAEMON_URL,
     quickstart: [
-      '1. od_health — verify daemon is up',
-      '2. od_list_agents — see installed CLIs and their models',
-      '3. od_list_skills + od_list_design_systems — pick skill+brand',
-      '4. od_generate_prototype({ brief, agent_id, skill_id, design_system_id, model }) — generate',
-      '5. Result includes artifact.path (relative) and artifact.url (full daemon URL)',
+      '1. od_health — verify daemon is up (now includes per-agent compatibility)',
+      '2. od_list_agents — see installed CLIs, models, and compatibility status',
+      '3. od_smoke_agent({ agent_id }) — optional 3s sanity ping before generate',
+      '4. od_list_skills + od_list_design_systems — pick skill+brand',
+      '5. od_generate_prototype({ brief, agent_id, skill_id, design_system_id, model }) — generate',
+      '6. Result includes artifact.path (relative) and artifact.url (full daemon URL)',
     ],
     examples: [
       {
@@ -233,12 +288,22 @@ export async function odHelp() {
         expected_time_s: 35,
         cost: 'free',
       },
+      {
+        scenario: 'Pre-flight: smoke check before generate (catch version drift early)',
+        calls: [
+          { tool: 'od_smoke_agent', args: { agent_id: 'gemini' } },
+          { tool: 'od_generate_prototype', args: { brief: 'SaaS landing page with dark theme', agent_id: 'gemini', strict: true } },
+        ],
+        expected_time_s: 35,
+        cost: 'free',
+      },
     ],
     error_codes: {
       OD_DAEMON_DOWN: { description: 'Daemon is not reachable at the configured URL', hint: DAEMON_DOWN_HINT },
       OD_DAEMON_UNHEALTHY: { description: '/api/health returned 5xx or ok:false', hint: 'Daemon log: /tmp/od-daemon.log' },
       OD_INVALID_BRIEF: { description: 'brief field is empty or wrong type', hint: 'En az birkaç cümlelik string brief gönder' },
       OD_AGENT_UNAVAILABLE: { description: 'Requested agentId not found or available:false', hint: 'od_list_agents ile mevcutları listele' },
+      OD_AGENT_BROKEN: { description: 'Agent version is in the known_broken list or smoke ping failed', hint: 'Try a different agent (od_list_agents) or downgrade. See compatibility.json for details.' },
       OD_PROJECT_CREATE_FAILED: { description: 'POST /api/projects returned 4xx/5xx or missing project.id', hint: 'Daemon log + body shape kontrol; id field UUID olmalı' },
       OD_CONVERSATION_CREATE_FAILED: { description: 'POST /api/projects/:id/conversations failed or missing conversation.id', hint: 'Project ID geçerli mi? (od_create_project ile yenile)' },
       OD_RUN_TIMEOUT: { description: 'Polling exceeded timeout_ms', hint: 'timeout_ms parametresi yükseltilebilir; ya da od_run_status ile manuel takip' },
@@ -254,16 +319,17 @@ export async function odHelp() {
       artifact_format: 'HTML files served at /api/projects/:id/files/<name>',
     },
     tools: [
-      { name: 'od_health', summary: 'Daemon status' },
-      { name: 'od_list_agents', summary: 'Installed CLIs + models' },
+      { name: 'od_health', summary: 'Daemon status + per-agent compatibility' },
+      { name: 'od_list_agents', summary: 'Installed CLIs + models + compatibility status' },
       { name: 'od_list_skills', summary: '30+ skills grouped by mode' },
       { name: 'od_list_design_systems', summary: '137 brand DESIGN.md entries' },
       { name: 'od_list_artifacts', summary: 'Past prototypes from .od/artifacts/' },
       { name: 'od_create_project', summary: 'Ad-hoc project; returns project + conversationId' },
       { name: 'od_create_conversation', summary: 'Explicit conversation under project' },
-      { name: 'od_generate_prototype', summary: 'Full flow: project + conversation + run + artifact' },
+      { name: 'od_generate_prototype', summary: 'Full flow: project + conversation + run + artifact. strict:true adds smoke pre-flight.' },
       { name: 'od_run_status', summary: 'Poll a run' },
       { name: 'od_open', summary: 'Daemon URL for browser open' },
+      { name: 'od_smoke_agent', summary: 'Quick CLI sanity check: --help parse + ping + compatibility verdict' },
       { name: 'od_help', summary: 'This guide' },
     ],
     see_also: 'integrations/open-design/MCP-USAGE.md (extended scenarios + decision tree)',
@@ -276,11 +342,16 @@ const TOOLS = [
   { name: 'od_list_skills', description: 'List Open Design skills grouped by mode (prototype, audio, etc.).', inputSchema: { type: 'object', properties: {}, required: [] } },
   { name: 'od_list_design_systems', description: 'List available Open Design design systems (id, title, category, surface).', inputSchema: { type: 'object', properties: {}, required: [] } },
   { name: 'od_list_artifacts', description: 'List succeeded generation runs/artifacts, optionally filtered by project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string', description: 'Optional project ID to filter artifacts.' } } } },
-  { name: 'od_generate_prototype', description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' }, model: { type: 'string', description: 'Model ID override for the agent.' }, skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' }, design_system_id: { type: 'string', description: 'Design system ID to use.' }, project_id: { type: 'string', description: 'Project ID to attach the run to.' }, conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' }, timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' } }, required: ['brief'] } },
+  { name: 'od_generate_prototype', description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL. Pass strict:true to run smoke pre-flight first.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' }, model: { type: 'string', description: 'Model ID override for the agent.' }, skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' }, design_system_id: { type: 'string', description: 'Design system ID to use.' }, project_id: { type: 'string', description: 'Project ID to attach the run to.' }, conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' }, timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' }, strict: { type: 'boolean', description: 'If true, run od_smoke_agent pre-flight and fail early if agent is broken (default false).' } }, required: ['brief'] } },
   { name: 'od_create_project', description: 'Create a new Open Design project. Returns project metadata and default conversationId.', inputSchema: { type: 'object', properties: { name: { type: 'string' }, skill_id: { type: 'string' }, design_system_id: { type: 'string' } }, required: [] } },
   { name: 'od_create_conversation', description: 'Create a new conversation under an existing project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string' }, title: { type: 'string' } }, required: ['project_id'] } },
   { name: 'od_run_status', description: 'Get status of an Open Design run by runId.', inputSchema: { type: 'object', properties: { run_id: { type: 'string' } }, required: ['run_id'] } },
   { name: 'od_open', description: 'Get the daemon UI URL so the user can open Open Design in their browser.', inputSchema: { type: 'object', properties: {}, required: [] } },
+  {
+    name: 'od_smoke_agent',
+    description: 'Quick sanity check on an installed CLI: parse --help for capabilities, run a 3s "OK" ping, verify output shape. Use before od_generate_prototype to detect version drift early.',
+    inputSchema: { type: 'object', properties: { agent_id: { type: 'string', description: 'Agent ID (e.g. gemini, claude). Required.' }, timeout_ms: { type: 'integer', description: 'Max wait for the smoke ping (default 5000).' } }, required: ['agent_id'] },
+  },
   {
     name: 'od_help',
     description: 'Quick reference: recommended call sequence, examples, error codes, limits. AI agents should call this on first use to learn the MCP.',
@@ -289,7 +360,7 @@ const TOOLS = [
 ];
 
 const server = new Server(
-  { name: 'themes-md-open-design', version: '0.1.0' },
+  { name: 'themes-md-open-design', version: '0.3.8a' },
   { capabilities: { tools: {} } },
 );
 
@@ -310,6 +381,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       case 'od_create_conversation': result = await odCreateConversation(args.project_id, { title: args?.title }); break;
       case 'od_run_status': result = await odRunStatus(args.run_id); break;
       case 'od_open': result = await odOpen(); break;
+      case 'od_smoke_agent': result = await odSmoke(args || {}); break;
       case 'od_help': result = await odHelp(); break;
       default: throw new OdError({ code: 'OD_UNKNOWN', message: 'Unknown tool: ' + name, hint: 'od_help ile mevcut tool listesini gör', retry_safe: false });
     }
@@ -324,4 +396,4 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error('[themes-md-od-mcp] Open Design MCP server connected via stdio.');
+console.error('[themes-md-od-mcp] Open Design MCP server v0.3.8a connected via stdio.');

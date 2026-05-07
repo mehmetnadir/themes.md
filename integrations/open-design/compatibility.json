@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-05-04",
+  "agents": {
+    "gemini": {
+      "tested": ["0.38.x", "0.39.x"],
+      "untested": ["0.36.x", "0.37.x"],
+      "known_broken": ["0.40.x"],
+      "notes": "0.40.x produces empty artifact directories. Suspected output format drift. Workaround: downgrade to 0.38.x, or use a different agent (claude, codex)."
+    },
+    "claude": {
+      "tested": ["2.1.x"],
+      "untested": ["2.0.x", "2.2.x"],
+      "known_broken": [],
+      "notes": "Stable across 2.1.x. MCP tool support enables more skill features."
+    },
+    "codex": {
+      "tested": ["0.120.x"],
+      "untested": ["0.118.x", "0.119.x", "0.121.x"],
+      "known_broken": [],
+      "notes": "Requires OpenAI billing/auth. Reasoning effort is configurable per call."
+    }
+  }
+}
