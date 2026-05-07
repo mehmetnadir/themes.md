@@ -1,5 +1,19 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.8b — 2026-05-07
+
+OD MCP otomatik düzeltme katmanı: native runner fallback. Daemon broken olduğunda MCP agent'ı doğrudan spawn eder, capability-probe ile args üretir, `<artifact>` HTML'i parse eder, motion/captures/'a yazar. Kullanıcı broken kombinasyona düşmeden otomatik recover olur.
+
+### Eklenen
+- 13. tool: `od_run_native` — daemon bypass, agent CLI doğrudan spawn, capability-probe args, output parse, save to motion/captures/
+- `od_generate_prototype({ ..., auto_fallback: true })` — daemon dene, broken ise native'e otomatik düş
+
+### v0.4 hedefleri
+- Layer 2 (theme-import) MCP tool'larına dahil
+- Layer 3 (od-bridge with Brain matrix)
+- SSE streaming (uzun render'larda progress)
+
+---
 ## v0.3.8a — 2026-05-04
 
 OD MCP defansif katman: kurulu CLI sürümleri için compatibility matrix + erken-tespit smoke testi. Kullanıcı broken kombinasyona düşmeden uyarılır, gereksiz 90s timeout beklemez.

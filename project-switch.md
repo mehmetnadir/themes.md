@@ -10,7 +10,7 @@
 - od-bridge (integrations/open-design/, cli/src/commands/od-watch.js, integrations/open-design/mcp-server.js): Layer 1 capture bridge + MCP wrapper for cross-project orchestration. Layers 2-3 (theme-import, od-bridge with Brain) deferred to v0.4.
 
 ## Global Active State
-[STATE: V038A_DEFENSIVE_MCP] -> v0.3.8a just landed: compatibility matrix + od_smoke_agent (12. tool) + strict pre-flight + OD_AGENT_BROKEN error code. MCP now warns the user before broken combos burn a 90s timeout. v0.3.8b next: native runner fallback (daemon bypass) for full auto-recover. Layer 2/3 still deferred.
+[STATE: V038B_AUTO_RECOVER] -> v0.3.8b just landed: native runner fallback. od_run_native (13. tool) + auto_fallback parameter. MCP capability-probes CLI help, builds args dynamically, spawns agent directly, parses <artifact> from stdout, saves to motion/captures/. Daemon bypass enabled when broken. Layer 2/3 still deferred.
 
 ## Documentation Index
 - book/00-MASTER.md (master spec, 5-layer architecture, current state + v0.4 roadmap)
@@ -21,7 +21,7 @@
 - integrations/open-design/INTEGRATION.md (OD bridge plan: 4 layers, capture / theme-import / pre-launch / skill registry)
 - integrations/open-design/MCP-SETUP.md (MCP server setup for Claude Code)
 - integrations/open-design/MCP-USAGE.md (MCP usage guide: flow, error tree, scenarios, performance)
-- integrations/open-design/mcp-server.js (Open Design MCP wrapper, 11 tools, v0.3.7)
+- integrations/open-design/mcp-server.js (Open Design MCP wrapper, 13 tools, v0.3.8b — native runner fallback)
 - docs/AI-DESIGN-PROFILE-v2.md (canonical lightweight theme spec — Foundation Layer source of truth)
 - docs/THEME-FORMAT.md (heavy package spec — clones/<slug>/ format)
 - docs/HANDOFF-V03-CONSOLIDATION.md (this consolidation's handoff brief)

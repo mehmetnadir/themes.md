@@ -3,10 +3,10 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
@@ -72,7 +72,7 @@ export async function odHealth() {
     const raw = await fetchFromDaemon('/api/agents');
     agents = (raw.agents || []).map(({ id, name, version, available }) => ({ id, name, version, available, ...classifyVersion(id, version) }));
   } catch { /* non-fatal */ }
-  return { ok: health.ok === true, version: '0.3.8a', daemonUrl: DAEMON_URL, agents };
+  return { ok: health.ok === true, version: '0.3.8b', daemonUrl: DAEMON_URL, agents };
 }
 
 export async function odListAgents() {
@@ -137,13 +137,20 @@ export async function odRunStatus(runId) {
   return fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
 }
 
-export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000, strict = false } = {}) {
+export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000, strict = false, auto_fallback = false } = {}) {
   if (!brief || typeof brief !== 'string' || !brief.trim()) {
     throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required and must be a non-empty string', hint: 'En az birkaç cümlelik string brief gönder', retry_safe: false });
   }
   const agentId = agent_id || (await odListAgents())[0]?.id;
   if (!agentId) {
     throw new OdError({ code: 'OD_AGENT_UNAVAILABLE', message: 'No available agent found', hint: 'od_list_agents ile mevcutları listele', retry_safe: false });
+  }
+  if (auto_fallback) {
+    const smoke = await odSmoke({ agent_id: agentId, timeout_ms: 8000 }).catch(() => ({ verdict: 'broken' }));
+    if (smoke.verdict === 'broken') {
+      const nativeResult = await runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms });
+      return { ...nativeResult, fallback_used: 'native', status: 'succeeded' };
+    }
   }
   if (strict) {
     const smoke = await odSmoke({ agent_id: agentId, timeout_ms: 8000 });
@@ -181,6 +188,10 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
     throw new OdError({ code: 'OD_RUN_TIMEOUT', message: 'Run timeout after ' + timeout_ms + 'ms (status: ' + (lastStatus || 'unknown') + ')', hint: 'timeout_ms parametresi yükseltilebilir; ya da od_run_status ile manuel takip', retry_safe: true });
   }
   if (lastStatus === 'failed') {
+    if (auto_fallback) {
+      const nativeResult = await runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms });
+      return { ...nativeResult, fallback_used: 'native', status: 'succeeded' };
+    }
     throw new OdError({ code: 'OD_RUN_FAILED', message: 'Run failed. Check daemon logs.', hint: 'od_run_status veya GET /api/runs/:id/events ile detay', retry_safe: false });
   }
   if (lastStatus === 'canceled') {
@@ -192,12 +203,17 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
   const artifact = files.filter((f) => f.name && (f.name.endsWith('.html') || f.name.endsWith('.htm'))).sort((a, b) => (b.mtime || 0) - (a.mtime || 0))[0] || files[0] || null;
 
   if (!artifact) {
+    if (auto_fallback) {
+      const nativeResult = await runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms });
+      return { ...nativeResult, fallback_used: 'native', status: 'succeeded' };
+    }
     throw new OdError({ code: 'OD_NO_ARTIFACT', message: 'Run succeeded but no artifact files found', hint: 'Brief\'i daha somut yap; agent çıktı üretmedi', retry_safe: false });
   }
 
   return {
     runId,
     status: 'succeeded',
+    fallback_used: 'daemon',
     project_id: projectId,
     conversation_id: conversationId,
     artifact: artifact ? { name: artifact.name, path: artifact.path || artifact.name, url: DAEMON_URL + '/api/projects/' + encodeURIComponent(projectId) + '/files/' + encodeURIComponent(artifact.name) } : null,
@@ -227,13 +243,103 @@ async function odSmokePing(agent_id, timeout_ms) {
     return { success: false, response_time_ms: Date.now() - t0, output_sample: String(err.message || err).slice(0, 120) };
   }
 }
+export async function runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms = 120000 } = {}) {
+  if (!brief || typeof brief !== 'string' || !brief.trim()) {
+    throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required', hint: 'Provide a non-empty brief string', retry_safe: false });
+  }
+  const startTime = Date.now();
+  const binName = agentId || 'gemini';
+  const pathSep = process.platform === 'win32' ? ';' : ':';
+  const pathDirs = (process.env.PATH || '').split(pathSep);
+  let resolvedBin = null;
+  for (const dir of pathDirs) {
+    const fp = join(dir, binName);
+    if (fp && existsSync(fp)) { resolvedBin = fp; break; }
+  }
+  if (!resolvedBin) {
+    throw new OdError({ code: 'OD_AGENT_UNAVAILABLE', message: `Agent binary "${binName}" not found in PATH`, hint: 'Install the CLI or check PATH', retry_safe: false });
+  }
+  let caps = { hasPromptFlag: false, hasOutputFormat: false, hasStreamJson: false, hasYolo: false, hasApprovalMode: false, hasSkipTrust: false };
+  try {
+    const { stdout: h } = await execFileAsync(resolvedBin, ['--help'], { timeout: 2000 }).catch(() => ({ stdout: '' }));
+    caps = {
+      hasPromptFlag: h.includes('--prompt') || h.includes('-p'),
+      hasOutputFormat: h.includes('--output-format') || h.includes('-o'),
+      hasStreamJson: h.includes('stream-json'),
+      hasYolo: h.includes('--yolo'),
+      hasApprovalMode: h.includes('--approval-mode'),
+      hasSkipTrust: h.includes('--skip-trust') || h.includes('--respect-workspace-trust'),
+    };
+  } catch { /* probe failed, caps stay false */ }
+  const composedPrompt = `You are a design generator. Output a complete, standalone HTML file in a <artifact> tag.\n\nSkill context: ${skill_id || 'general web prototype'}\nDesign system: ${design_system_id || 'none'}\n\nBrief:\n${brief}\n\nRespond with the complete HTML wrapped in <artifact name="index.html">...</artifact>`;
+  const args = [];
+  if (caps.hasOutputFormat && caps.hasStreamJson) args.push('--output-format', 'stream-json');
+  else if (caps.hasOutputFormat) args.push('--output-format', 'text');
+  if (caps.hasYolo) args.push('--yolo');
+  else if (caps.hasApprovalMode) args.push('--approval-mode', 'yolo');
+  if (model) args.push('--model', model);
+  const usePromptFlag = caps.hasPromptFlag;
+  if (usePromptFlag) args.push('-p', composedPrompt);
+  const child = spawn(resolvedBin, args, {
+    stdio: [usePromptFlag ? 'ignore' : 'pipe', 'pipe', 'pipe'],
+    env: { ...process.env, FORCE_COLOR: '0' },
+  });
+  let stdoutAccum = '';
+  let stderrAccum = '';
+  child.stdout.setEncoding('utf8');
+  child.stderr.setEncoding('utf8');
+  child.stdout.on('data', (c) => { stdoutAccum += c; });
+  child.stderr.on('data', (c) => { stderrAccum += c; });
+  if (!usePromptFlag && child.stdin) { child.stdin.write(composedPrompt); child.stdin.end(); }
+  const exitCode = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      child.kill('SIGTERM');
+      reject(new OdError({ code: 'OD_RUN_TIMEOUT', message: `Agent timed out after ${timeout_ms}ms`, hint: 'Increase timeout_ms or simplify brief', retry_safe: true }));
+    }, timeout_ms);
+    child.on('error', (err) => { clearTimeout(timer); reject(err); });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (code !== 0) reject(new OdError({ code: 'OD_RUN_FAILED', message: `Agent exited ${code}: ${stderrAccum.slice(0, 200)}`, hint: 'Check agent auth/config', retry_safe: false }));
+      else resolve(code ?? 0);
+    });
+  });
+  const elapsed = Date.now() - startTime;
+  let combinedText = '';
+  if (caps.hasStreamJson) {
+    for (const line of stdoutAccum.split('\n')) {
+      if (!line.trim()) continue;
+      try {
+        const p = JSON.parse(line);
+        // claude-stream-json: { type: 'text', text: '...' }
+        if (p.type === 'text' && typeof p.text === 'string') combinedText += p.text;
+        // gemini stream-json: { type: 'message', role: 'assistant', content: '...' }
+        else if (p.type === 'message' && p.role === 'assistant' && typeof p.content === 'string') combinedText += p.content;
+        // generic content field (other CLIs)
+        else if (p.role !== 'user' && typeof p.content === 'string') combinedText += p.content;
+      } catch { /* skip */ }
+    }
+  }
+  const artifactRe = /<artifact[^>]*>([\s\S]*?)<\/artifact>/s;
+  const match = combinedText.match(artifactRe) || stdoutAccum.match(artifactRe);
+  if (!match) throw new OdError({ code: 'OD_NO_ARTIFACT', message: 'No <artifact> tag found in agent output', hint: 'Make the brief more specific', retry_safe: false });
+  const htmlContent = match[1].trim();
+  const capturesDir = join(process.env.HOME || process.env.USERPROFILE || '~', '01dev', 'themes.md', 'motion', 'captures');
+  mkdirSync(capturesDir, { recursive: true });
+  const slug = brief.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30);
+  const filename = `native-${Date.now()}-${slug}.html`;
+  const fullPath = join(capturesDir, filename);
+  writeFileSync(fullPath, htmlContent, 'utf8');
+  writeFileSync(fullPath.replace('.html', '.meta.json'), JSON.stringify({ source: 'native', agent_id: agentId, version: null, brief, captured_at: new Date().toISOString(), exit_code: exitCode, duration_ms: elapsed }, null, 2), 'utf8');
+  return { artifact: { name: filename, path: `motion/captures/${filename}`, full_path: fullPath }, agent_invocation: { args, exit_code: exitCode, duration_ms: elapsed }, native: true };
+}
+
 export async function odOpen() {
   return { daemon_url: DAEMON_URL, message: 'Open in browser to see Open Design UI' };
 }
 
 export async function odHelp() {
   return {
-    version: '0.3.8a',
+    version: '0.3.8b',
     daemon_url: DAEMON_URL,
     quickstart: [
       '1. od_health — verify daemon is up (now includes per-agent compatibility)',
@@ -289,6 +395,14 @@ export async function odHelp() {
         cost: 'free',
       },
       {
+        scenario: 'Auto-fallback: try daemon, fall back to native if broken',
+        calls: [
+          { tool: 'od_generate_prototype', args: { brief: 'Dark hero landing page with CTA button', agent_id: 'gemini', auto_fallback: true } },
+        ],
+        expected_time_s: 60,
+        cost: 'free',
+      },
+      {
         scenario: 'Pre-flight: smoke check before generate (catch version drift early)',
         calls: [
           { tool: 'od_smoke_agent', args: { agent_id: 'gemini' } },
@@ -330,6 +444,7 @@ export async function odHelp() {
       { name: 'od_run_status', summary: 'Poll a run' },
       { name: 'od_open', summary: 'Daemon URL for browser open' },
       { name: 'od_smoke_agent', summary: 'Quick CLI sanity check: --help parse + ping + compatibility verdict' },
+      { name: 'od_run_native', summary: 'Bypass daemon: capability-probe CLI, build args, spawn agent, parse <artifact> from stdout, save to motion/captures/' },
       { name: 'od_help', summary: 'This guide' },
     ],
     see_also: 'integrations/open-design/MCP-USAGE.md (extended scenarios + decision tree)',
@@ -352,15 +467,15 @@ const TOOLS = [
     description: 'Quick sanity check on an installed CLI: parse --help for capabilities, run a 3s "OK" ping, verify output shape. Use before od_generate_prototype to detect version drift early.',
     inputSchema: { type: 'object', properties: { agent_id: { type: 'string', description: 'Agent ID (e.g. gemini, claude). Required.' }, timeout_ms: { type: 'integer', description: 'Max wait for the smoke ping (default 5000).' } }, required: ['agent_id'] },
   },
-  {
-    name: 'od_help',
+  { name: 'od_run_native', description: 'Run a generation directly via agent CLI, bypassing the OD daemon. Useful when the daemon is broken or out of sync (e.g. Gemini 0.40.x output drift). Capability-probes the CLI for current flags, builds args dynamically, parses output for <artifact> HTML, and saves to motion/captures/.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent. Required.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to gemini).' }, model: { type: 'string', description: 'Model ID override.' }, skill_id: { type: 'string', description: 'Skill ID for context.' }, design_system_id: { type: 'string', description: 'DS ID for context.' }, timeout_ms: { type: 'integer', description: 'Max wait for the agent (default 120000).' } }, required: ['brief'] } },
+  { name: 'od_help',
     description: 'Quick reference: recommended call sequence, examples, error codes, limits. AI agents should call this on first use to learn the MCP.',
     inputSchema: { type: 'object', properties: {}, required: [] },
   },
 ];
 
 const server = new Server(
-  { name: 'themes-md-open-design', version: '0.3.8a' },
+  { name: 'themes-md-open-design', version: '0.3.8b' },
   { capabilities: { tools: {} } },
 );
 
@@ -382,6 +497,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       case 'od_run_status': result = await odRunStatus(args.run_id); break;
       case 'od_open': result = await odOpen(); break;
       case 'od_smoke_agent': result = await odSmoke(args || {}); break;
+      case 'od_run_native': result = await runAgentNative(args || {}); break;
       case 'od_help': result = await odHelp(); break;
       default: throw new OdError({ code: 'OD_UNKNOWN', message: 'Unknown tool: ' + name, hint: 'od_help ile mevcut tool listesini gör', retry_safe: false });
     }
@@ -396,4 +512,4 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error('[themes-md-od-mcp] Open Design MCP server v0.3.8a connected via stdio.');
+console.error('[themes-md-od-mcp] Open Design MCP server v0.3.8b connected via stdio.');

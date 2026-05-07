@@ -6,3 +6,6 @@ clones/
 .env.*
 .claude/
 
+
+# Aider workspace
+.aider*

@@ -16,7 +16,7 @@ This MCP wraps the Open Design daemon, a local-first HTML design generator. Use 
 
 Skip steps 2-3 after the first call within a session.
 
-## Tool reference (12 tools)
+## Tool reference (13 tools)
 
 | Tool | Purpose | Required args | Returns |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Skip steps 2-3 after the first call within a session.
 | `od_run_status` | Poll a specific run | `run_id` | `{ id, status, ... }` |
 | `od_open` | Get daemon UI URL | none | `{ daemon_url, message }` |
 | `od_smoke_agent` | CLI sanity check: --help parse + ping + verdict | `agent_id` | `{ agent_id, version, compatibility, notes, help_parsed, ping, verdict }` |
+| `od_run_native` | Bypass daemon: capability-probe CLI, spawn agent, parse `<artifact>` from stdout, save to motion/captures/ | `brief` | `{ artifact: { name, path, full_path }, agent_invocation: { args, exit_code, duration_ms }, native: true }` |
 
 Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, message, hint, retry_safe } }`. The MCP `isError` flag is set when ok is false.
 
@@ -105,6 +106,16 @@ Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, me
 ## Version drift handling
 
 The MCP keeps a compatibility matrix at `compatibility.json` mapping CLI versions to `tested` / `untested` / `known_broken` buckets. `od_health` and `od_list_agents` surface this per-agent. Call `od_smoke_agent({ agent_id })` for a 3-second sanity ping before a real generate; pass `strict: true` to `od_generate_prototype` to auto-fail early when the configured agent is in the broken list.
+
+## Auto-recovery (native fallback)
+
+When the OD daemon's agent runner can't produce artifacts (e.g. due to a
+CLI version mismatch like Gemini 0.40.x), the MCP can spawn the agent CLI
+directly. Pass `auto_fallback: true` to `od_generate_prototype` to enable.
+The MCP capability-probes the CLI's --help, builds compatible args
+dynamically, parses `<artifact>` HTML out of stdout, and saves to
+motion/captures/. Daemon is bypassed entirely for that run. Use
+`od_run_native` to invoke this path explicitly.
 
 ## Scenarios
 
@@ -206,6 +217,7 @@ User opens the URL in their browser for the full Open Design visual interface.
 | Gemini 3.1 Flash Lite (preview) | 20-30s | Free (OAuth) |
 | Claude Sonnet 4.5 | 35-50s | Max plan quota |
 | Codex GPT-5 | 40-60s | OpenAI billing |
+| Native fallback (any agent) | ~5-10s slower than daemon (no SSE buffering) | Free |
 
 Rule of thumb: use Flash for iteration, Pro for final polish, Sonnet when you need MCP tool calls inside the generated design agent.
 
