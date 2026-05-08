@@ -16,7 +16,7 @@ This MCP wraps the Open Design daemon, a local-first HTML design generator. Use 
 
 Skip steps 2-3 after the first call within a session.
 
-## Tool reference (13 tools)
+## Tool reference (14 tools)
 
 | Tool | Purpose | Required args | Returns |
 |---|---|---|---|
@@ -33,6 +33,7 @@ Skip steps 2-3 after the first call within a session.
 | `od_open` | Get daemon UI URL | none | `{ daemon_url, message }` |
 | `od_smoke_agent` | CLI sanity check: --help parse + ping + verdict | `agent_id` | `{ agent_id, version, compatibility, notes, help_parsed, ping, verdict }` |
 | `od_run_native` | Bypass daemon: capability-probe CLI, spawn agent, parse `<artifact>` from stdout, save to motion/captures/ | `brief` | `{ artifact: { name, path, full_path }, agent_invocation: { args, exit_code, duration_ms }, native: true }` |
+| `od_brain_suggest` | Query Brain matrix for past patterns matching brief (domain/locale/feedback ranked top-N) | `brief` | `{ suggestions: [...], domain_inferred: [...], matrix_total: N }` |
 
 Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, message, hint, retry_safe } }`. The MCP `isError` flag is set when ok is false.
 
@@ -106,6 +107,14 @@ Every tool returns `{ ok: true, ...payload }` or `{ ok: false, error: { code, me
 ## Version drift handling
 
 The MCP keeps a compatibility matrix at `compatibility.json` mapping CLI versions to `tested` / `untested` / `known_broken` buckets. `od_health` and `od_list_agents` surface this per-agent. Call `od_smoke_agent({ agent_id })` for a 3-second sanity ping before a real generate; pass `strict: true` to `od_generate_prototype` to auto-fail early when the configured agent is in the broken list.
+
+## Brain integration (learning loop)
+
+The MCP can write back to the Brain (`~/.claude/canavar/remix-matrix.json`) automatically on every successful generation. Pass `auto_pattern: true` to `od_generate_prototype` or `od_run_native`; on success the result is appended as a pattern (id derived from inferred domain + locale + project, sources pointing to skill/DS/motion path).
+
+Before generating, call `od_brain_suggest({ brief, domain?, locale? })` to retrieve top-N past patterns ranked by domain/locale overlap + feedback score. Use the suggestions as inputs to your next `od_generate_prototype` (e.g. reuse the design_system from a high-scoring pattern).
+
+The matrix grows organically: every shipped artifact becomes a future suggestion candidate. After ~5 patterns the suggestions become useful; after ~20 the Brain starts proposing combinations the user hasn't tried yet.
 
 ## Auto-recovery (native fallback)
 
@@ -218,6 +227,7 @@ User opens the URL in their browser for the full Open Design visual interface.
 | Claude Sonnet 4.5 | 35-50s | Max plan quota |
 | Codex GPT-5 | 40-60s | OpenAI billing |
 | Native fallback (any agent) | ~5-10s slower than daemon (no SSE buffering) | Free |
+| Brain query (od_brain_suggest) | <100ms | Free (local file) |
 
 Rule of thumb: use Flash for iteration, Pro for final polish, Sonnet when you need MCP tool calls inside the generated design agent.
 

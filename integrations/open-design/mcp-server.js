@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
+import * as brain from './lib/brain.js';
 
 const execFileAsync = promisify(execFile);
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -72,7 +73,7 @@ export async function odHealth() {
     const raw = await fetchFromDaemon('/api/agents');
     agents = (raw.agents || []).map(({ id, name, version, available }) => ({ id, name, version, available, ...classifyVersion(id, version) }));
   } catch { /* non-fatal */ }
-  return { ok: health.ok === true, version: '0.3.8b', daemonUrl: DAEMON_URL, agents };
+  return { ok: health.ok === true, version: '0.3.9', daemonUrl: DAEMON_URL, agents };
 }
 
 export async function odListAgents() {
@@ -137,7 +138,7 @@ export async function odRunStatus(runId) {
   return fetchFromDaemon('/api/runs/' + encodeURIComponent(runId));
 }
 
-export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000, strict = false, auto_fallback = false } = {}) {
+export async function odGenerate({ brief, agent_id, model, skill_id, design_system_id, project_id, conversation_id, timeout_ms = 90000, strict = false, auto_fallback = false, auto_pattern = false } = {}) {
   if (!brief || typeof brief !== 'string' || !brief.trim()) {
     throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required and must be a non-empty string', hint: 'En az birkaç cümlelik string brief gönder', retry_safe: false });
   }
@@ -210,7 +211,7 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
     throw new OdError({ code: 'OD_NO_ARTIFACT', message: 'Run succeeded but no artifact files found', hint: 'Brief\'i daha somut yap; agent çıktı üretmedi', retry_safe: false });
   }
 
-  return {
+  const response = {
     runId,
     status: 'succeeded',
     fallback_used: 'daemon',
@@ -219,6 +220,30 @@ export async function odGenerate({ brief, agent_id, model, skill_id, design_syst
     artifact: artifact ? { name: artifact.name, path: artifact.path || artifact.name, url: DAEMON_URL + '/api/projects/' + encodeURIComponent(projectId) + '/files/' + encodeURIComponent(artifact.name) } : null,
     duration_ms: Date.now() - start,
   };
+  if (auto_pattern) {
+    try {
+      const inferredDomain = brain.inferDomainFromBrief(brief);
+      const pattern = brain.buildPattern({
+        project: project_id || projectId,
+        domain: inferredDomain.length ? inferredDomain : ['unknown'],
+        locale: 'en',
+        sources: {
+          structure: skill_id ? `skill/${skill_id}` : null,
+          soul: design_system_id ? `design-system/${design_system_id}` : null,
+          motion: response.artifact?.path ?? null,
+        },
+        tokens: {},
+        outcome: 'shipped',
+        feedback_score: null,
+        notes: brief.slice(0, 120),
+      });
+      const result = brain.appendPattern(pattern);
+      response.brain = { auto_saved: true, pattern_id: pattern.id, ...result };
+    } catch (err) {
+      response.brain = { auto_saved: false, error: err.message };
+    }
+  }
+  return response;
 }
 
 export async function odSmoke({ agent_id, timeout_ms = 5000 } = {}) {
@@ -243,7 +268,7 @@ async function odSmokePing(agent_id, timeout_ms) {
     return { success: false, response_time_ms: Date.now() - t0, output_sample: String(err.message || err).slice(0, 120) };
   }
 }
-export async function runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms = 120000 } = {}) {
+export async function runAgentNative({ agentId, brief, skill_id, design_system_id, model, timeout_ms = 120000, auto_pattern = false } = {}) {
   if (!brief || typeof brief !== 'string' || !brief.trim()) {
     throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required', hint: 'Provide a non-empty brief string', retry_safe: false });
   }
@@ -330,7 +355,41 @@ export async function runAgentNative({ agentId, brief, skill_id, design_system_i
   const fullPath = join(capturesDir, filename);
   writeFileSync(fullPath, htmlContent, 'utf8');
   writeFileSync(fullPath.replace('.html', '.meta.json'), JSON.stringify({ source: 'native', agent_id: agentId, version: null, brief, captured_at: new Date().toISOString(), exit_code: exitCode, duration_ms: elapsed }, null, 2), 'utf8');
-  return { artifact: { name: filename, path: `motion/captures/${filename}`, full_path: fullPath }, agent_invocation: { args, exit_code: exitCode, duration_ms: elapsed }, native: true };
+  const nativeResponse = { artifact: { name: filename, path: `motion/captures/${filename}`, full_path: fullPath }, agent_invocation: { args, exit_code: exitCode, duration_ms: elapsed }, native: true };
+  if (auto_pattern) {
+    try {
+      const inferredDomain = brain.inferDomainFromBrief(brief);
+      const pattern = brain.buildPattern({
+        project: agentId || 'native',
+        domain: inferredDomain.length ? inferredDomain : ['unknown'],
+        locale: 'en',
+        sources: {
+          structure: skill_id ? `skill/${skill_id}` : null,
+          soul: design_system_id ? `design-system/${design_system_id}` : null,
+          motion: nativeResponse.artifact.path,
+        },
+        tokens: {},
+        outcome: 'shipped',
+        feedback_score: null,
+        notes: brief.slice(0, 120),
+      });
+      const result = brain.appendPattern(pattern);
+      nativeResponse.brain = { auto_saved: true, pattern_id: pattern.id, ...result };
+    } catch (err) {
+      nativeResponse.brain = { auto_saved: false, error: err.message };
+    }
+  }
+  return nativeResponse;
+}
+
+export async function odBrainSuggest({ brief, domain, locale, limit = 3 } = {}) {
+  if (!brief || typeof brief !== 'string' || !brief.trim()) {
+    throw new OdError({ code: 'OD_INVALID_BRIEF', message: 'brief is required for od_brain_suggest', hint: 'Pass a non-empty brief string', retry_safe: false });
+  }
+  const domainArr = domain && domain.length ? domain : brain.inferDomainFromBrief(brief);
+  const suggestions = brain.suggestFromBrain({ brief, domain: domainArr, locale: locale || null, limit });
+  const matrix = brain.loadMatrix();
+  return { suggestions, domain_inferred: domainArr, matrix_total: matrix.patterns.length };
 }
 
 export async function odOpen() {
@@ -339,7 +398,7 @@ export async function odOpen() {
 
 export async function odHelp() {
   return {
-    version: '0.3.8b',
+    version: '0.3.9',
     daemon_url: DAEMON_URL,
     quickstart: [
       '1. od_health — verify daemon is up (now includes per-agent compatibility)',
@@ -411,6 +470,15 @@ export async function odHelp() {
         expected_time_s: 35,
         cost: 'free',
       },
+      {
+        scenario: 'Brain-aware generation: ask the matrix first, then generate with auto-save',
+        calls: [
+          { tool: 'od_brain_suggest', args: { brief: 'B2B Turkish fintech landing', domain: ['fintech', 'b2b'] } },
+          { tool: 'od_generate_prototype', args: { brief: 'B2B Turkish fintech landing, dark red accent, 3 text rows + CTA', agent_id: 'gemini', auto_pattern: true, auto_fallback: true } },
+        ],
+        expected_time_s: 35,
+        cost: 'free',
+      },
     ],
     error_codes: {
       OD_DAEMON_DOWN: { description: 'Daemon is not reachable at the configured URL', hint: DAEMON_DOWN_HINT },
@@ -445,6 +513,7 @@ export async function odHelp() {
       { name: 'od_open', summary: 'Daemon URL for browser open' },
       { name: 'od_smoke_agent', summary: 'Quick CLI sanity check: --help parse + ping + compatibility verdict' },
       { name: 'od_run_native', summary: 'Bypass daemon: capability-probe CLI, build args, spawn agent, parse <artifact> from stdout, save to motion/captures/' },
+      { name: 'od_brain_suggest', summary: 'Query Brain matrix for past patterns matching brief (domain/locale/feedback-score ranked top-N)' },
       { name: 'od_help', summary: 'This guide' },
     ],
     see_also: 'integrations/open-design/MCP-USAGE.md (extended scenarios + decision tree)',
@@ -457,7 +526,7 @@ const TOOLS = [
   { name: 'od_list_skills', description: 'List Open Design skills grouped by mode (prototype, audio, etc.).', inputSchema: { type: 'object', properties: {}, required: [] } },
   { name: 'od_list_design_systems', description: 'List available Open Design design systems (id, title, category, surface).', inputSchema: { type: 'object', properties: {}, required: [] } },
   { name: 'od_list_artifacts', description: 'List succeeded generation runs/artifacts, optionally filtered by project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string', description: 'Optional project ID to filter artifacts.' } } } },
-  { name: 'od_generate_prototype', description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL. Pass strict:true to run smoke pre-flight first.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' }, model: { type: 'string', description: 'Model ID override for the agent.' }, skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' }, design_system_id: { type: 'string', description: 'Design system ID to use.' }, project_id: { type: 'string', description: 'Project ID to attach the run to.' }, conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' }, timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' }, strict: { type: 'boolean', description: 'If true, run od_smoke_agent pre-flight and fail early if agent is broken (default false).' } }, required: ['brief'] } },
+  { name: 'od_generate_prototype', description: 'Generate a prototype in Open Design. Waits for completion and returns artifact URL. Pass strict:true to run smoke pre-flight first.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to first available).' }, model: { type: 'string', description: 'Model ID override for the agent.' }, skill_id: { type: 'string', description: 'Skill ID (e.g. landing-page, blog-post).' }, design_system_id: { type: 'string', description: 'Design system ID to use.' }, project_id: { type: 'string', description: 'Project ID to attach the run to.' }, conversation_id: { type: 'string', description: 'Existing conversation ID (skips creating a new one).' }, timeout_ms: { type: 'number', description: 'Max wait ms for run completion (default 90000).' }, strict: { type: 'boolean', description: 'If true, run od_smoke_agent pre-flight and fail early if agent is broken (default false).' }, auto_pattern: { type: 'boolean', description: 'If true, auto-save successful run as a Brain pattern to ~/.claude/canavar/remix-matrix.json (best-effort, does not break on failure).' }, auto_fallback: { type: 'boolean', description: 'If true, fall back to native runner when daemon is broken.' } }, required: ['brief'] } },
   { name: 'od_create_project', description: 'Create a new Open Design project. Returns project metadata and default conversationId.', inputSchema: { type: 'object', properties: { name: { type: 'string' }, skill_id: { type: 'string' }, design_system_id: { type: 'string' } }, required: [] } },
   { name: 'od_create_conversation', description: 'Create a new conversation under an existing project.', inputSchema: { type: 'object', properties: { project_id: { type: 'string' }, title: { type: 'string' } }, required: ['project_id'] } },
   { name: 'od_run_status', description: 'Get status of an Open Design run by runId.', inputSchema: { type: 'object', properties: { run_id: { type: 'string' } }, required: ['run_id'] } },
@@ -468,6 +537,20 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { agent_id: { type: 'string', description: 'Agent ID (e.g. gemini, claude). Required.' }, timeout_ms: { type: 'integer', description: 'Max wait for the smoke ping (default 5000).' } }, required: ['agent_id'] },
   },
   { name: 'od_run_native', description: 'Run a generation directly via agent CLI, bypassing the OD daemon. Useful when the daemon is broken or out of sync (e.g. Gemini 0.40.x output drift). Capability-probes the CLI for current flags, builds args dynamically, parses output for <artifact> HTML, and saves to motion/captures/.', inputSchema: { type: 'object', properties: { brief: { type: 'string', description: 'Design brief / user message for the agent. Required.' }, agent_id: { type: 'string', description: 'Agent ID (defaults to gemini).' }, model: { type: 'string', description: 'Model ID override.' }, skill_id: { type: 'string', description: 'Skill ID for context.' }, design_system_id: { type: 'string', description: 'DS ID for context.' }, timeout_ms: { type: 'integer', description: 'Max wait for the agent (default 120000).' } }, required: ['brief'] } },
+  {
+    name: 'od_brain_suggest',
+    description: 'Query the Brain (~/.claude/canavar/remix-matrix.json) for past patterns matching a brief. Returns top-N suggestions ranked by domain/locale overlap + feedback score. Use before od_generate_prototype to learn from past production decisions.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        brief: { type: 'string', description: 'Design brief or description (used for keyword matching).' },
+        domain: { type: 'array', items: { type: 'string' }, description: 'Optional domain tags (e.g. ["saas","fintech"]). If omitted, inferred from brief.' },
+        locale: { type: 'string', description: 'Locale code (e.g. "tr", "en"). Optional.' },
+        limit: { type: 'integer', description: 'Max suggestions to return (default 3).' },
+      },
+      required: ['brief'],
+    },
+  },
   { name: 'od_help',
     description: 'Quick reference: recommended call sequence, examples, error codes, limits. AI agents should call this on first use to learn the MCP.',
     inputSchema: { type: 'object', properties: {}, required: [] },
@@ -475,7 +558,7 @@ const TOOLS = [
 ];
 
 const server = new Server(
-  { name: 'themes-md-open-design', version: '0.3.8b' },
+  { name: 'themes-md-open-design', version: '0.3.9' },
   { capabilities: { tools: {} } },
 );
 
@@ -498,6 +581,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       case 'od_open': result = await odOpen(); break;
       case 'od_smoke_agent': result = await odSmoke(args || {}); break;
       case 'od_run_native': result = await runAgentNative(args || {}); break;
+      case 'od_brain_suggest': result = await odBrainSuggest(args || {}); break;
       case 'od_help': result = await odHelp(); break;
       default: throw new OdError({ code: 'OD_UNKNOWN', message: 'Unknown tool: ' + name, hint: 'od_help ile mevcut tool listesini gör', retry_safe: false });
     }
@@ -512,4 +596,4 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error('[themes-md-od-mcp] Open Design MCP server v0.3.8b connected via stdio.');
+console.error('[themes-md-od-mcp] Open Design MCP server v0.3.9 connected via stdio.');

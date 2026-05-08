@@ -1,5 +1,24 @@
 # Tasarım Kitabı Changelog
 
+## v0.3.9 — 2026-05-08
+
+OD MCP öğrenme döngüsü: Brain entegrasyonu. Her başarılı üretim otomatik pattern'e dönüşür, gelecekteki brief'ler matrix'ten geçmiş kararları çağırır.
+
+### Eklenen
+- 14. tool: `od_brain_suggest` — `~/.claude/canavar/remix-matrix.json`'dan domain/locale eşleşmeli + feedback-score sıralı top-N pattern öner
+- `od_generate_prototype` ve `od_run_native` için `auto_pattern: true` parametresi — başarı sonrası otomatik pattern-save (best-effort, fail MCP akışını bozmaz)
+- `integrations/open-design/lib/brain.js` — Brain helper module: `loadMatrix`, `appendPattern`, `suggestFromBrain`, `buildPattern`, `inferDomainFromBrief`
+
+### Yeni davranış
+- Pattern ID auto-generate: `<first-domain>-<locale>-<project-slug>` (slugified)
+- Domain inference: brief'ten anahtar kelime ile (saas, fintech, b2b, tr, landing, dashboard, ...)
+- Sources: `motion: artifact.path`, `structure: skill/<id>`, `soul: design-system/<id>`
+
+### v0.4 hedefleri
+- Layer 2 (theme-import): OD DS çıktısı → themes/<slug>.md
+- Layer 3 deepening: brain matrix'in kendi iyileşme loop'u (feedback_score collection, pattern decay)
+
+---
 ## v0.3.8b — 2026-05-07
 
 OD MCP otomatik düzeltme katmanı: native runner fallback. Daemon broken olduğunda MCP agent'ı doğrudan spawn eder, capability-probe ile args üretir, `<artifact>` HTML'i parse eder, motion/captures/'a yazar. Kullanıcı broken kombinasyona düşmeden otomatik recover olur.

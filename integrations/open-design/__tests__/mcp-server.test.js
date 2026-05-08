@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { OdError, odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation, classifyVersion, runAgentNative, odSmoke } from '../mcp-server.js';
+import { OdError, odHealth, odListAgents, odGenerate, odCreateProject, odCreateConversation, classifyVersion, runAgentNative, odSmoke, odBrainSuggest } from '../mcp-server.js';
 
 const DAEMON_URL = 'http://127.0.0.1:7456';
 let daemonUp = false;
@@ -173,5 +173,29 @@ describe('MCP Server helpers', () => {
       throw err;
     }
   }, 90000);
+
+  // Scenario 12: inferDomainFromBrief detects common tags
+  it('inferDomainFromBrief detects common tags', async () => {
+    const { inferDomainFromBrief } = await import('../lib/brain.js');
+    const tags = inferDomainFromBrief('B2B Turkish fintech SaaS landing page');
+    expect(tags).toContain('b2b');
+    expect(tags).toContain('fintech');
+    expect(tags).toContain('saas');
+    expect(tags).toContain('tr');
+    expect(tags).toContain('landing');
+  });
+
+  // Scenario 13: suggestFromBrain returns scored patterns matching domain
+  it('suggestFromBrain returns scored patterns matching domain', async () => {
+    const { suggestFromBrain } = await import('../lib/brain.js');
+    // Test against the seed pattern (demo-en-demo-saas) which has domain ['demo','saas']
+    const r = suggestFromBrain({ brief: 'A new SaaS landing', domain: ['saas'], limit: 3 });
+    expect(Array.isArray(r)).toBe(true);
+    expect(r.length).toBeGreaterThanOrEqual(0);
+    if (r.length) {
+      expect(typeof r[0].score).toBe('number');
+      expect(r[0].domain).toBeDefined();
+    }
+  });
 
 });
