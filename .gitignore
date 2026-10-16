@@ -12,3 +12,6 @@ clones/
 
 # kişisel editör ayarı (16.10)
 .vscode/
+
+# 16.10: depo dışına symlink (boş hedef)
+marketplace/public/clones
