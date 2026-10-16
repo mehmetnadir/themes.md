@@ -9,3 +9,6 @@ clones/
 
 # Aider workspace
 .aider*
+
+# kişisel editör ayarı (16.10)
+.vscode/
