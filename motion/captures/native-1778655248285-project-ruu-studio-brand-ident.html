@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUU Studio // Brand Identity Exploration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* RUU CORE TOKENS - Light/Editorial */
+            --ruu-bg: #FDFCF8; /* Warm Paper */
+            --ruu-fg: #1A1A1A; /* Ink */
+            --ruu-primary: #2D3FE2; /* Scholar Blue */
+            --ruu-accent: #E67E22; /* Bookcloth Ochre */
+            --ruu-surface: #F4F2E9; /* Card/Beige */
+            --ruu-border: #E5E1D1;
+            
+            /* ATELIER TOKENS - Dark/Operational */
+            --atl-bg: #0C0D0F; /* Deep Ink */
+            --atl-fg: #E0E0E0;
+            --atl-surface: #181A1E;
+            --atl-border: #2D3139;
+            --atl-accent: #38BDF8; /* Tech Blue */
+
+            /* TYPO */
+            --font-display: 'Instrument Serif', serif;
+            --font-ui: 'Geist', 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            font-family: var(--font-ui); 
+            background: #F0F0F0; 
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #111;
+            color: #999;
+            padding: 2rem 1.5rem;
+            border-right: 1px solid #222;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 4rem;
+            max-width: 1100px;
+        }
+
+        section { margin-bottom: 6rem; }
+
+        /* Typography */
+        h1, h2, h3 { font-family: var(--font-display); color: #000; font-weight: 400; }
+        h1 { font-size: 4rem; margin: 0 0 1rem 0; letter-spacing: -0.02em; }
+        h2 { font-size: 2.5rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; margin-bottom: 2rem; }
+        .tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ruu-accent); font-weight: 700; margin-bottom: 0.5rem; display: block; }
+        
+        /* Analysis Cards */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .card { background: white; padding: 2rem; border-radius: 8px; border: 1px solid #eee; }
+        .card.dark { background: #111; color: #fff; border-color: #333; }
+        .card h4 { margin-top: 0; font-family: var(--font-ui); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; color: #888; }
+
+        /* Specs */
+        .swatch-group { display: flex; gap: 1rem; margin-top: 1rem; }
+        .swatch { width: 60px; height: 60px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); position: relative; }
+        .swatch span { position: absolute; bottom: -20px; font-size: 10px; font-family: monospace; }
+
+        .logo-box { 
+            padding: 3rem; 
+            background: #fff; 
+            border: 1px solid #eee; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .logo-variant { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; }
+        .logo-variant.v1 { font-style: italic; }
+        .logo-variant.v2 { font-weight: 400; text-transform: lowercase; letter-spacing: -0.05em; }
+        .logo-variant.v3 { font-weight: 400; border-bottom: 2px solid var(--ruu-primary); }
+
+        /* Mockup Containers */
+        .mockup-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 8px solid #333;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            margin-top: 2rem;
+            background: #fff;
+        }
+
+        /* Surface: Atelier */
+        .surface-atelier { background: var(--atl-bg); color: var(--atl-fg); height: 500px; display: flex; }
+        .atl-side { width: 200px; border-right: 1px solid var(--atl-border); padding: 1rem; }
+        .atl-main { flex: 1; padding: 2rem; }
+        .atl-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .atl-card { background: var(--atl-surface); border: 1px solid var(--atl-border); padding: 1rem; border-radius: 4px; }
+        .atl-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+        /* Surface: Console/Marketing */
+        .surface-marketing { background: var(--ruu-bg); color: var(--ruu-fg); padding: 4rem; text-align: center; }
+        .mkt-hero { max-width: 700px; margin: 0 auto; }
+        .mkt-hero h1 { font-size: 5rem; line-height: 0.9; margin-bottom: 2rem; }
+        .btn-pill { 
+            padding: 1rem 2.5rem; 
+            border-radius: 100px; 
+            border: none; 
+            font-family: var(--font-ui); 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-pill.primary { background: var(--ruu-fg); color: #fff; }
+        .btn-pill.accent { background: var(--ruu-accent); color: #fff; }
+
+        /* Token Table */
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: monospace; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 8px; overflow-x: auto; }
+
+        .nav-item { display: block; padding: 0.5rem 0; color: #666; text-decoration: none; font-size: 0.9rem; }
+        .nav-item:hover { color: #fff; }
+        .nav-item.active { color: #fff; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div style="color: #fff; font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 2rem;">RUU Studio</div>
+        <a href="#analysis" class="nav-item">01. Creem Analysis</a>
+        <a href="#strategy" class="nav-item">02. The Duality Strategy</a>
+        <a href="#visuals" class="nav-item">03. Visual Specimens</a>
+        <a href="#mockups" class="nav-item">04. Surface Prototypes</a>
+        <a href="#tokens" class="nav-item">05. CSS Tokens</a>
+    </nav>
+
+    <div class="main">
+        <section id="analysis">
+            <span class="tag">Strategic Research</span>
+            <h1>The Creem.io Duality</h1>
+            <p>Creem.io succeeds by bifurcating its identity based on <strong>intent</strong> rather than unified consistency.</p>
+            
+            <div class="grid">
+                <div class="card dark">
+                    <h4>Internal: Trust & Data</h4>
+                    <p><strong>Noir Dashboard:</strong> High-contrast, dark-mode surfaces. Multi-accent icons suggest complexity and hierarchical depth. It feels like a <em>Terminal for Commerce</em>.</p>
+                    <p><em>Why it works:</em> Reduces eye strain for long sessions, looks "expensive" and secure.</p>
+                </div>
+                <div class="card">
+                    <h4>Public: Warmth & Invitation</h4>
+                    <p><strong>Neobrutalist Marketing:</strong> Soft pastels (Peach/Purple/Cream), bold black borders, and cartoon mascots. It feels <em>Human-First</em>.</p>
+                    <p><em>Why it works:</em> Disrupts the "boring B2B" expectation. Lowers the barrier to entry for solo creators.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy">
+            <span class="tag">RUU Adaptation</span>
+            <h2>Option β: Editorial Professional</h2>
+            <p>For RUU Studio, we reject pure Neobrutalism. K-12 Publishers deal in <strong>Literacy</strong> and <strong>Curriculum</strong>. They require the "Expert" tone. We adopt a softened duality:</p>
+            
+            <ul style="margin-left: 0; padding-left: 1.2rem; color: #555;">
+                <li><strong>Atelier (Internal Operators):</strong> Deep Ink (not pure black). High information density. Multi-accent sidebar for rapid navigation.</li>
+                <li><strong>Console (Publishers):</strong> Light, crisp, and editorial. Feels like an upscale CMS. Uses "Paper" backgrounds rather than sterile white.</li>
+                <li><strong>Runtime (Classroom):</strong> White-label invisible. Minimal chrome. Focus strictly on content.</li>
+                <li><strong>Marketing:</strong> Bold typography (Serif headlines) combined with friendly, precise layouts. No cartoons, but <em>Human Artifacts</em> (sketches, margin notes).</li>
+            </ul>
+
+            <div class="card" style="background: #FFF9F2; border-left: 4px solid var(--ruu-accent);">
+                <strong>Recommendation:</strong> Use <em>Serif Typography</em> as the brand anchor. It connects the tech to the heritage of the book. Avoid the "Creem Panda"—it signals "Startup App" when we need to signal "Global Publishing Infrastructure."
+            </div>
+        </section>
+
+        <section id="visuals">
+            <span class="tag">Identity Specs</span>
+            <h2>Visual Specimens</h2>
+            
+            <h3>Wordmark Treatments</h3>
+            <div class="logo-box">
+                <div>
+                    <span class="tag">V1: The Literary Italics</span>
+                    <div class="logo-variant v1">RUU Studio</div>
+                </div>
+                <div>
+                    <span class="tag">V2: Modern Lowercase (Precision)</span>
+                    <div class="logo-variant v2">ruu studio</div>
+                </div>
+                <div>
+                    <span class="tag">V3: Structural (Anchor)</span>
+                    <div class="logo-variant v3">RUU STUDIO</div>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top: 3rem;">
+                <div>
+                    <h3>Editorial Palette (Console/Mkt)</h3>
+                    <div class="swatch-group">
+                        <div class="swatch" style="background: var(--ruu-bg);"><span>#FDFCF8</span></div>
+                        <div class="swatch" style="background: var(--ruu-primary);"><span>#2D3FE2</span></div>
+                        <div class="swatch" style="background: var(--ruu-accent);"><span>#E67E22</span></div>
+                        <div class="swatch" style="background: var(--ruu-fg);"><span>#1A1A1A</span></div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Atelier Palette (Internal)</h3>
+                    <div class="swatch-group">
+                        <div class="swatch" style="background: var(--atl-bg);"><span>#0C0D0F</span></div>
+                        <div class="swatch" style="background: var(--atl-surface);"><span>#181A1E</span></div>
+                        <div class="swatch" style="background: var(--atl-accent);"><span>#38BDF8</span></div>
+                        <div class="swatch" style="background: #E0E0E0;"><span>#E0E0E0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <h3>Typography Pairing</h3>
+                <div style="display: flex; gap: 4rem;">
+                    <div>
+                        <span class="tag">Headlines</span>
+                        <div style="font-family: var(--font-display); font-size: 2.5rem;">Instrument Serif</div>
+                        <p style="font-style: italic; font-family: var(--font-display); font-size: 1.5rem;">The texture of literature.</p>
+                    </div>
+                    <div>
+                        <span class="tag">Interface</span>
+                        <div style="font-family: var(--font-ui); font-size: 2rem; font-weight: 600;">Geist Sans</div>
+                        <p style="font-family: var(--font-ui); color: #666;">Precision for the digital age.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mockups">
+            <span class="tag">Execution</span>
+            <h2>Surface Prototypes</h2>
+
+            <h3>Surface A: Atelier (Operational Dark)</h3>
+            <div class="mockup-frame">
+                <div class="surface-atelier">
+                    <div class="atl-side">
+                        <div class="logo-variant v2" style="font-size: 1.2rem; color: #fff; margin-bottom: 2rem;">ruu</div>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.8rem;">
+                            <div style="color: var(--atl-accent);"><span class="atl-dot" style="background: var(--atl-accent);"></span>Shipments</div>
+                            <div><span class="atl-dot" style="background: #10B981;"></span>Publishers</div>
+                            <div><span class="atl-dot" style="background: #F43F5E;"></span>AI Audit</div>
+                            <div><span class="atl-dot" style="background: #F59E0B;"></span>Payments</div>
+                        </div>
+                    </div>
+                    <div class="atl-main">
+                        <h3 style="color: #fff; font-family: var(--font-ui); font-size: 1.2rem; margin-top: 0;">Global Queue</h3>
+                        <div class="atl-kpi">
+                            <div class="atl-card">
+                                <div class="tag" style="font-size: 0.6rem;">Active Renders</div>
+                                <div style="font-size: 1.5rem; font-weight: 600;">412</div>
+                            </div>
+                            <div class="atl-card">
+                                <div class="tag" style="font-size: 0.6rem;">Throughput</div>
+                                <div style="font-size: 1.5rem; font-weight: 600;">98.4%</div>
+                            </div>
+                            <div class="atl-card">
+                                <div class="tag" style="font-size: 0.6rem;">Wait Time</div>
+                                <div style="font-size: 1.5rem; font-weight: 600;">12ms</div>
+                            </div>
+                        </div>
+                        <div class="atl-card" style="margin-top: 1rem; height: 150px; border-style: dashed; opacity: 0.5; display: flex; align-items: center; justify-content: center;">
+                            Live Traffic Visualization
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 4rem;">Surface B: Marketing Hero (Editorial Bold)</h3>
+            <div class="mockup-frame">
+                <div class="surface-marketing">
+                    <div class="mkt-hero">
+                        <div class="tag" style="color: var(--ruu-primary);">RUU Studio // Stealth V1</div>
+                        <h1>The New Era of Interactive Books.</h1>
+                        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Ship digital-first K-12 curricula in days, not months. AI-powered typesetting meeting world-class pedagogical standards.</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button class="btn-pill primary">Request Publisher Access</button>
+                            <button class="btn-pill" style="border: 1px solid #ddd;">View Examples</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tokens">
+            <span class="tag">Implementation</span>
+            <h2>CSS Custom Properties</h2>
+            <p>Ready to drop into <code>atelier.css</code> and global theme files.</p>
+            <pre><code>/* RUU Studio Brand Tokens v1.0 */
+:root {
+  /* Semantic Colors */
+  --ruu-ink: #1A1A1A;
+  --ruu-paper: #FDFCF8;
+  --ruu-scholar: #2D3FE2;
+  --ruu-ochre: #E67E22;
+  --ruu-neutral-100: #F4F2E9;
+  
+  /* Internal / Dark Mode */
+  --ruu-dark-bg: #0C0D0F;
+  --ruu-dark-surface: #181A1E;
+  --ruu-dark-border: #2D3139;
+  
+  /* Typography */
+  --ruu-font-serif: 'Instrument Serif', serif;
+  --ruu-font-sans: 'Geist', 'Inter', system-ui;
+  
+  /* Shadows & Radius */
+  --ruu-radius-sm: 4px;
+  --ruu-radius-pill: 100px;
+  --ruu-shadow-soft: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Base Styles */
+h1, .display-text {
+  font-family: var(--ruu-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.button-pill {
+  font-family: var(--ruu-font-sans);
+  font-weight: 600;
+  border-radius: var(--ruu-radius-pill);
+}</code></pre>
+        </section>
+
+        <section>
+            <div class="card" style="text-align: center; border: none; background: #eee;">
+                <p style="margin: 0; font-size: 0.9rem; color: #888;">&copy; 2026 RUU Studio // Stealth Phase // Global B2B Exploration</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple scroll spy for active nav link
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            document.querySelectorAll(".nav-item").forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

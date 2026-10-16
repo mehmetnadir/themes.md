@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couture Noir v2 - Billionaire Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,200;0,400;0,900;1,200&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg: #0e0c0a;
+            --fg: #f6f1e8;
+            --accent: #d8c79f;
+            --border: rgba(216, 199, 159, 0.3);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        .text-giant { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 9rem); font-weight: 200; line-height: 0.9; letter-spacing: -0.03em; }
+        .text-giant strong { font-weight: 900; font-style: italic; }
+        .h1 { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 200; line-height: 1.05; letter-spacing: -0.02em; }
+        .h1 strong { font-weight: 900; }
+        .h2 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 200; line-height: 1.1; letter-spacing: -0.01em; }
+        .h2 strong { font-weight: 900; }
+        .h3 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
+        
+        .body-text { font-family: var(--font-body); font-size: 1rem; color: var(--fg); opacity: 0.85; font-weight: 400; }
+        .body-large { font-family: var(--font-body); font-size: 1.125rem; color: var(--fg); opacity: 0.9; font-weight: 400; line-height: 1.8; }
+        
+        .meta, .label { font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; color: var(--accent); }
+        .meta-wide { letter-spacing: 0.25em; }
+
+        .chapter-marker {
+            font-family: var(--font-display); font-size: 4rem; font-weight: 200; color: var(--accent); opacity: 0.5;
+            line-height: 1; margin-bottom: 1.5rem; display: block;
+        }
+
+        .issue-marker {
+            position: absolute; left: 2rem; top: 50vh; transform: translateY(-50%) rotate(180deg);
+            writing-mode: vertical-rl; font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.25em; color: var(--accent); z-index: 10;
+        }
+
+        /* Layout & Spacing */
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 2rem; }
+        .container-narrow { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 8rem 0; position: relative; }
+        
+        .spacer-2 { height: 2rem; }
+        .spacer-4 { height: 4rem; }
+        .spacer-8 { height: 8rem; }
+        .text-center { text-align: center; }
+
+        .divider { height: 1px; background-color: var(--border); width: 100%; margin: 3rem 0; }
+        .divider-short { height: 1px; background-color: var(--border); width: 60px; margin: 2rem 0; }
+
+        .grid-2-asym { display: grid; grid-template-columns: 1fr; gap: 4rem; }
+        @media (min-width: 768px) {
+            .grid-2-asym { grid-template-columns: 5fr 7fr; align-items: center; }
+            .grid-2-asym.reverse { grid-template-columns: 7fr 5fr; }
+            .grid-2-asym.align-top { align-items: start; }
+        }
+
+        /* Navigation */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 2rem; display: flex; justify-content: space-between;
+            align-items: center; z-index: 100; background: linear-gradient(to bottom, rgba(14, 12, 10, 0.95) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(216, 199, 159, 0.1); backdrop-filter: blur(8px);
+        }
+        .nav-left { flex: 1; display: flex; gap: 2rem; }
+        .nav-center { flex: 1; text-align: center; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; }
+
+        .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; letter-spacing: 0.05em; color: var(--fg); text-decoration: none; text-transform: uppercase; }
+        .nav-link { font-family: var(--font-body); font-size: 0.75rem; color: var(--fg); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.3s var(--ease); display: inline-flex; align-items: center; gap: 0.5rem; }
+        .nav-link:hover { color: var(--accent); }
+
+        /* Prototype navigation banner */
+        .prototype-nav {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg);
+            padding: 0.75rem 2rem; border-radius: 100px; display: flex; gap: 2rem; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .prototype-nav a { color: var(--bg); font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; font-weight: 500; }
+        .prototype-nav a:hover { opacity: 0.7; }
+
+        /* Buttons & Forms */
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; font-family: var(--font-body);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; transition: all 0.4s var(--ease);
+            cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--fg);
+        }
+        .btn svg { transition: transform 0.4s var(--ease); }
+        .btn:hover svg { transform: translateX(4px); }
+        
+        .btn-outline { border-color: var(--accent); color: var(--accent); }
+        .btn-outline:hover { background-color: var(--accent); color: var(--bg); }
+        .btn-filled { background-color: var(--accent); color: var(--bg); font-weight: 500; }
+        .btn-filled:hover { background-color: var(--fg); border-color: var(--fg); }
+
+        .input-group { position: relative; margin-bottom: 2.5rem; }
+        .input-line {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(246, 241, 232, 0.3);
+            color: var(--fg); font-family: var(--font-display); font-size: 1.5rem; padding: 0.5rem 0; transition: border-color 0.3s var(--ease);
+        }
+        .input-line:focus { outline: none; border-bottom-color: var(--accent); }
+        .input-line::placeholder { color: transparent; }
+        .floating-label {
+            position: absolute; top: 0.75rem; left: 0; font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.1em; color: rgba(246, 241, 232, 0.5); transition: all 0.3s var(--ease); pointer-events: none;
+        }
+        .input-line:focus ~ .floating-label, .input-line:not(:placeholder-shown) ~ .floating-label {
+            top: -1.25rem; font-size: 0.65rem; color: var(--accent);
+        }
+
+        /* Images & Media */
+        .img-wrap { overflow: hidden; background: #1a1815; display: block; }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 2s var(--ease), filter 2s var(--ease); filter: brightness(0.8) grayscale(20%); display: block; }
+        .img-wrap:hover img { transform: scale(1.05); filter: brightness(1) grayscale(0%); }
+        
+        /* Overlapping Gallery */
+        .gallery-asym { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; position: relative; padding-bottom: 6rem; }
+        .go-img-1 { grid-column: 1 / 8; aspect-ratio: 16/9; z-index: 1; }
+        .go-img-2 { grid-column: 7 / 13; margin-top: -15%; z-index: 2; aspect-ratio: 3/4; border: 1px solid var(--border); padding: 1rem; background: var(--bg); }
+        
+        /* Hero */
+        .hero { height: 100vh; min-height: 800px; display: flex; align-items: center; position: relative; padding-top: 5rem; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0.5; filter: grayscale(30%); }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, transparent 0%, var(--bg) 100%); z-index: -1; }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s var(--ease); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Badge & Elements */
+        .badge {
+            border: 1px solid var(--border); padding: 0.25rem 0.75rem; font-family: var(--font-body); font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 0.15em; color: var(--fg); border-radius: 100px; display: inline-block;
+        }
+
+        /* Showcase Wrappers */
+        .showcase-section { border: 1px dashed var(--border); padding: 4rem; margin-bottom: 6rem; position: relative; background: rgba(255,255,255,0.01); }
+        .showcase-label {
+            position: absolute; top: -0.75rem; left: 2rem; background: var(--bg); padding: 0 1rem; font-family: var(--font-body);
+            font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em;
+        }
+        .section-separator { text-align: center; padding: 4rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 8rem 0; background: rgba(216, 199, 159, 0.02); }
+
+        /* Sub-menus for demo */
+        .nav-dropdown { position: relative; display: inline-block; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; background: var(--bg); border: 1px solid var(--border); padding: 1.5rem;
+            min-width: 220px; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; opacity: 0; pointer-events: none;
+            transition: all 0.3s var(--ease); transform: translateY(10px);
+        }
+        .nav-dropdown:hover .dropdown-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="prototype-nav">
+        <a href="#landing">Landing</a>
+        <a href="#subpages">Sub-pages</a>
+        <a href="#components">UI Elements</a>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav-left">
+            <a href="#atelier" class="nav-link">Atelier</a>
+            <div class="nav-dropdown">
+                <a href="#destinations" class="nav-link">Destinations 
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="#" class="nav-link">The Bosphorus</a>
+                    <a href="#" class="nav-link">Lake Como</a>
+                    <a href="#" class="nav-link">Amalfi Coast</a>
+                </div>
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="#" class="logo">Billionaire</a>
+        </div>
+        <div class="nav-right">
+            <a href="#contact-page" class="btn btn-outline">Inquire</a>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- PAGE: LANDING                                  -->
+    <!-- ============================================== -->
+    <main id="landing">
+        
+        <!-- HERO -->
+        <section class="hero">
+            <div class="issue-marker">Issue 01 &mdash; Istanbul</div>
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2400&q=80" alt="Cinematic wedding" class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="container reveal">
+                <h1 class="text-giant">Couture<br><strong>Noir</strong></h1>
+                <div class="divider-short"></div>
+                <p class="meta meta-wide">Exclusive Wedding Architect &mdash; Bosphorus & Beyond</p>
+            </div>
+        </section>
+
+        <!-- SERVICES (01) -->
+        <section id="atelier" class="container">
+            <div class="grid-2-asym align-top">
+                <div class="reveal">
+                    <span class="chapter-marker">01</span>
+                    <h2 class="h2">The <strong>Art</strong> of<br>Restrained Opulence</h2>
+                    <div class="divider"></div>
+                    <p class="body-text">We do not merely plan events; we architect fleeting, magnificent realities. Every detail is curated with the precision of a haute couture house, ensuring an experience that is both overwhelmingly beautiful and intimately profound. Our philosophy strips away the superfluous to reveal pure, undeniable elegance.</p>
+                    <br><br>
+                    <a href="#" class="btn btn-outline">Explore Atelier 
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="img-wrap reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80" alt="Atelier Detail" style="aspect-ratio: 3/4;">
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTINATIONS (02) -->
+        <section id="destinations" class="container">
+            <div class="reveal">
+                <span class="chapter-marker">02</span>
+                <h2 class="h2" style="margin-bottom: 6rem;">Global <strong>Canvas</strong></h2>
+            </div>
+            
+            <div class="gallery-asym">
+                <div class="img-wrap go-img-1 reveal">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80" alt="Destination Landscape">
+                </div>
+                <div class="go-img-2 reveal" style="transition-delay: 0.3s;">
+                    <div class="img-wrap" style="height: 100%;">
+                        <img src="https://images.unsplash.com/photo-1549416878-b9ca95e1ebf7?auto=format&fit=crop&w=800&q=80" alt="Destination Portrait">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUITES (03) -->
+        <section class="container">
+            <div class="grid-2-asym reverse align-top">
+                <div class="img-wrap reveal">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80" alt="Suite Architecture" style="aspect-ratio: 4/5;">
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s; padding-top: 4rem;">
+                    <span class="chapter-marker">03</span>
+                    <h2 class="h2">The <strong>Mansion</strong> Suites</h2>
+                    <div class="divider"></div>
+                    <p class="body-text">Reside in architectural splendor on the edge of the Bosphorus. Our private mansion offers curated suites for the wedding party, blending Ottoman grandeur with avant-garde minimalism.</p>
+                    <br><br>
+                    <a href="#suite-detail" class="btn btn-outline">View Residences 
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG TEASER (04) -->
+        <section class="container">
+            <div class="reveal text-center">
+                <span class="chapter-marker">04</span>
+                <h2 class="h2">The <strong>Editorial</strong></h2>
+            </div>
+            <div class="spacer-4"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <!-- Post 1 -->
+                <a href="#blog-detail" style="text-decoration: none; color: inherit; display: block;" class="reveal">
+                    <div class="img-wrap" style="aspect-ratio: 4/5; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Blog 1">
+                    </div>
+                    <div class="meta" style="margin-bottom: 0.75rem;">Vol. IV &mdash; Aesthetics</div>
+                    <h3 class="h3">The Anatomy of a Couture Gown</h3>
+                </a>
+                
+                <!-- Post 2 -->
+                <a href="#blog-detail" style="text-decoration: none; color: inherit; display: block;" class="reveal" style="transition-delay: 0.15s;">
+                    <div class="img-wrap" style="aspect-ratio: 4/5; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Blog 2">
+                    </div>
+                    <div class="meta" style="margin-bottom: 0.75rem;">Vol. III &mdash; Architecture</div>
+                    <h3 class="h3">Minimalism in Floral Design</h3>
+                </a>
+                
+                <!-- Post 3 -->
+                <a href="#blog-detail" style="text-decoration: none; color: inherit; display: block;" class="reveal" style="transition-delay: 0.3s;">
+                    <div class="img-wrap" style="aspect-ratio: 4/5; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?auto=format&fit=crop&w=800&q=80" alt="Blog 3">
+                    </div>
+                    <div class="meta" style="margin-bottom: 0.75rem;">Vol. II &mdash; Destinations</div>
+                    <h3 class="h3">Lake Como vs Bosphorus</h3>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================== -->
+    <!-- PROTOTYPE SUB-PAGES                            -->
+    <!-- ============================================== -->
+    <div id="subpages" class="section-separator">
+        <h2 class="meta meta-wide">Prototype Views &mdash; Mini Sub-pages</h2>
+    </div>
+
+    <!-- BLOG DETAIL -->
+    <section id="blog-detail" class="container showcase-section reveal">
+        <div class="showcase-label">Sub-page: Editorial Article</div>
+        
+        <!-- Breadcrumb -->
+        <div class="meta" style="margin-bottom: 4rem; text-align: center;">
+            <a href="#" style="color: var(--fg); text-decoration: none;">Home</a> 
+            <span style="margin: 0 0.5rem; color: var(--border);">/</span> 
+            <a href="#" style="color: var(--fg); text-decoration: none;">Journal</a>
+            <span style="margin: 0 0.5rem; color: var(--border);">/</span> 
+            <span style="color: var(--accent);">The Anatomy of a Couture Gown</span>
+        </div>
+
+        <div class="container-narrow">
+            <div class="meta text-center" style="margin-bottom: 2rem;">Vol. IV &mdash; Aesthetics &bull; Oct 24</div>
+            <h1 class="h1 text-center" style="margin-bottom: 4rem;">The Anatomy of a<br><strong>Couture Gown</strong></h1>
+        </div>
+        
+        <div class="img-wrap" style="margin-bottom: 4rem; width: 100%; aspect-ratio: 21/9;">
+            <img src="https://images.unsplash.com/photo-1550005809-91ad75fb315f?auto=format&fit=crop&w=2400&q=80" alt="Couture Gown">
+        </div>
+        
+        <div class="container-narrow">
+            <p class="body-large" style="margin-bottom: 2rem;">
+                <span style="float: left; font-family: var(--font-display); font-size: 5rem; line-height: 0.8; margin-right: 1rem; color: var(--accent); margin-top: 0.5rem;">T</span>he modern wedding dress transcends mere fabric; it is an architectural marvel tailored to the individual form. Drawing inspiration from runway collections, we examine the structural integrity and aesthetic fluidity that defines genuine bridal couture.
+            </p>
+            <p class="body-large">
+                Embracing the profound impact of negative space, designers are opting for silhouettes that command attention through sheer simplicity. The juxtaposition of heavy silk faille against diaphanous tulle creates a tension that is both dramatic and hopelessly romantic.
+            </p>
+        </div>
+    </section>
+
+    <!-- SUITE DETAIL -->
+    <section id="suite-detail" class="container showcase-section reveal">
+        <div class="showcase-label">Sub-page: Suite Detail</div>
+        
+        <div class="img-wrap" style="margin-bottom: 4rem; width: 100%; aspect-ratio: 21/9;">
+            <img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?auto=format&fit=crop&w=2400&q=80" alt="The Bosphorus Suite">
+        </div>
+
+        <div class="grid-2-asym align-top">
+            <div>
+                <h1 class="h1">The <strong>Bosphorus</strong><br>Suite</h1>
+                <div class="meta" style="margin-top: 2rem;">200 SQM &mdash; Panoramic Views</div>
+            </div>
+            <div>
+                <p class="body-text">An enclave of absolute serenity. The master suite features floor-to-ceiling windows framing the continental divide, accented by curated antiquities and bespoke minimalist furnishings. Designed as a sanctuary for the couple prior to the grand event.</p>
+                <div class="divider"></div>
+                <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; color: var(--accent); font-family: var(--font-body); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                    <li>&mdash; Private Terrace</li>
+                    <li>&mdash; 24/7 Butler Service</li>
+                    <li>&mdash; Monolithic Marble Bath</li>
+                    <li>&mdash; Helipad Priority Access</li>
+                </ul>
+                <br><br><br>
+                <button class="btn btn-filled">Reserve Suite 
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact-page" class="container showcase-section reveal">
+        <div class="showcase-label">Sub-page: Contact & Inquiry</div>
+        
+        <div class="grid-2-asym">
+            <div class="img-wrap" style="aspect-ratio: 3/4;">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=80" alt="Contact Aesthetic">
+            </div>
+            <div style="padding-left: 2rem;">
+                <h2 class="h2" style="margin-bottom: 3rem;">Begin the <strong>Dialogue</strong></h2>
+                
+                <form onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <input type="text" id="name" class="input-line" placeholder="Name" required>
+                        <label for="name" class="floating-label">Full Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" class="input-line" placeholder="Email" required>
+                        <label for="email" class="floating-label">Email Address</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="date" class="input-line" placeholder="Projected Date">
+                        <label for="date" class="floating-label">Projected Season / Year</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="details" class="input-line" placeholder="Details" rows="1" style="resize: none;"></textarea>
+                        <label for="details" class="floating-label">Curious Details & Vision</label>
+                    </div>
+                    <button type="submit" class="btn btn-filled" style="margin-top: 1rem;">Submit Inquiry 
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- UI/UX COMPONENT SHOWCASE                       -->
+    <!-- ============================================== -->
+    <div id="components" class="section-separator">
+        <h2 class="meta meta-wide">Design System Showcase</h2>
+    </div>
+
+    <section class="container showcase-section reveal">
+        <div class="showcase-label">UI/UX Components</div>
+        
+        <div class="grid-2-asym align-top">
+            <div>
+                <!-- Typography -->
+                <div style="margin-bottom: 5rem;">
+                    <h3 class="meta" style="margin-bottom: 2rem;">Typography Hierarchy</h3>
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div>
+                            <div class="meta" style="opacity: 0.5; margin-bottom: 0.5rem;">Display Giant (H1 Alt)</div>
+                            <div class="text-giant"><strong>Aa</strong></div>
+                        </div>
+                        <div>
+                            <div class="meta" style="opacity: 0.5; margin-bottom: 0.5rem;">Heading 2</div>
+                            <div class="h2">The <strong>Art</strong> of Design</div>
+                        </div>
+                        <div>
+                            <div class="meta" style="opacity: 0.5; margin-bottom: 0.5rem;">Heading 3</div>
+                            <div class="h3">Anatomy of a Couture Gown</div>
+                        </div>
+                        <div>
+                            <div class="meta" style="opacity: 0.5; margin-bottom: 0.5rem;">Body Text</div>
+                            <div class="body-text">We do not merely plan events; we architect fleeting realities.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tags / Badges -->
+                <div style="margin-bottom: 5rem;">
+                    <h3 class="meta" style="margin-bottom: 2rem;">Tags & Badges</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <span class="badge">Editorial</span>
+                        <span class="badge">Architecture</span>
+                        <span class="badge" style="border-color: transparent; background: var(--accent); color: var(--bg);">New Issue</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- Buttons -->
+                <div style="margin-bottom: 5rem;">
+                    <h3 class="meta" style="margin-bottom: 2rem;">Interactive: Buttons</h3>
+                    <div style="display: flex; flex-direction: column; gap: 2rem; align-items: flex-start;">
+                        <button class="btn btn-filled">Primary Action 
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                        
+                        <button class="btn btn-outline">Secondary Outline 
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </button>
+                        
+                        <button class="btn">Text Button Only 
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Field State -->
+                <div style="margin-bottom: 5rem;">
+                    <h3 class="meta" style="margin-bottom: 2rem;">Form Elements</h3>
+                    <div style="max-width: 300px;">
+                        <div class="input-group">
+                            <input type="text" id="demo-focus" class="input-line" placeholder="Demo" value="Focused State">
+                            <label for="demo-focus" class="floating-label" style="top: -1.25rem; font-size: 0.65rem; color: var(--accent);">Active Field</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="border-top: 1px solid var(--border); padding: 8rem 0 4rem; text-align: center; margin-top: 8rem;">
+        <div class="container">
+            <a href="#" class="logo" style="font-size: 2rem;">Billionaire</a>
+            <div class="spacer-4"></div>
+            <div style="display: flex; justify-content: center; gap: 3rem; margin-bottom: 4rem;">
+                <a href="#" class="nav-link">Instagram</a>
+                <a href="#" class="nav-link">Pinterest</a>
+                <a href="#" class="nav-link">Press</a>
+                <a href="#" class="nav-link">Privacy</a>
+            </div>
+            <p class="meta" style="opacity: 0.5;">&copy; 2026 Billionaire Wedding Atelier. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer Script for Reveal Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billionaire Wedding | Architectural Minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F4F4F4;
+    --color-text: #0F0F0F;
+    --color-accent: #8A2E2A;
+    --color-white: #FFFFFF;
+    
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 8rem;
+
+    --border-hairline: 1px solid var(--color-text);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: var(--space-sm);
+  }
+
+  h1 { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.01em; }
+  h3 { font-size: 2rem; }
+  h4 { font-size: 1.25rem; font-family: var(--font-body); font-weight: 600; text-transform: none; }
+
+  p { margin-bottom: var(--space-sm); color: #333; }
+  a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--color-accent); }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* Grid Layouts */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-md);
+    padding: 0 var(--space-md);
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* Section Padding */
+  section { padding: var(--space-xl) 0; }
+  .section-title {
+    grid-column: span 12;
+    border-bottom: var(--border-hairline);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: var(--border-hairline);
+    padding: var(--space-sm) var(--space-md);
+    position: sticky;
+    top: 0;
+    background: var(--color-bg);
+    z-index: 100;
+  }
+  .site-header .grid-container { padding: 0; align-items: center; }
+  .logo {
+    grid-column: span 4;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .main-nav { grid-column: 5 / -1; display: flex; justify-content: flex-end; gap: var(--space-md); }
+  .main-nav a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 0;
+    border-bottom: var(--border-hairline);
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-content {
+    padding: var(--space-md);
+    flex-shrink: 0;
+  }
+  .hero-content h1 { margin: 0; }
+  .hero-image {
+    flex-grow: 1;
+    width: 100%;
+    position: relative;
+    border-top: var(--border-hairline);
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Services Grid */
+  .services-list {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+  .service-item {
+    border-top: var(--border-hairline);
+    padding-top: var(--space-sm);
+  }
+  .service-number {
+    font-family: var(--font-display);
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+    display: block;
+  }
+
+  /* Destinations */
+  .destination-grid {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+  .dest-card { position: relative; border: var(--border-hairline); }
+  .dest-card img { aspect-ratio: 4/3; }
+  .dest-info {
+    padding: var(--space-sm);
+    border-top: var(--border-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dest-info h3 { margin: 0; font-size: 1.5rem; }
+
+  /* Mansion Feature */
+  .mansion-feature { background: var(--color-text); color: var(--color-bg); }
+  .mansion-feature .section-title { border-color: var(--color-bg); }
+  .mansion-grid { grid-column: span 12; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .mansion-text h2 { color: var(--color-bg); }
+  .mansion-text p { color: #ccc; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: var(--border-hairline);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .btn-primary { background: var(--color-text); color: var(--color-bg); }
+  .btn-primary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+  .btn-secondary { background: transparent; color: var(--color-text); }
+  .btn-secondary:hover { background: var(--color-text); color: var(--color-bg); }
+  .btn-ghost { border-color: transparent; border-bottom: 1px solid var(--color-text); padding: 0.25rem 0; }
+  .btn-ghost:hover { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+
+  /* Forms */
+  .form-group { margin-bottom: var(--space-md); }
+  .form-label { display: block; font-weight: 500; margin-bottom: var(--space-xs); text-transform: uppercase; font-size: 0.75rem; }
+  .form-control {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: var(--border-hairline);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+  .form-control:focus { outline: none; border-color: var(--color-accent); }
+
+  /* Separator Section (Showcase wrapper) */
+  .separator {
+    background: var(--color-accent);
+    color: var(--color-white);
+    padding: var(--space-md);
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: 2rem;
+  }
+
+  /* Tags/Pills */
+  .tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border: var(--border-hairline);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* Layout Dividers */
+  hr.divider {
+    border: none;
+    border-top: var(--border-hairline);
+    margin: var(--space-lg) 0;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .main-nav { display: none; /* simplified for mobile prototype */ }
+    .services-list { grid-template-columns: 1fr; }
+    .destination-grid { grid-template-columns: 1fr; }
+    .mansion-grid { grid-template-columns: 1fr; }
+    .grid-container { padding: 0 var(--space-sm); gap: var(--space-sm); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. FULL LANDING PAGE -->
+  <header class="site-header">
+    <div class="grid-container">
+      <div class="logo">Billionaire Wedding</div>
+      <nav class="main-nav">
+        <a href="#services">Services</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#mansion">The Mansion</a>
+        <a href="#editorial">Journal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Architecting <span style="color: var(--color-accent);">Eternity</span>.</h1>
+      </div>
+      <div class="hero-image">
+        <img src="/legacy/hero.jpg" alt="Luxury Bosphorus Wedding" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80'">
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="grid-container">
+        <h2 class="section-title">The Masterplan</h2>
+        <div class="services-list">
+          <div class="service-item">
+            <span class="service-number">01</span>
+            <h3>Event Architecture</h3>
+            <p>Structural planning and spatial design for high-scale global celebrations. From ground-up pavilion builds to historic venue transformations.</p>
+          </div>
+          <div class="service-item">
+            <span class="service-number">02</span>
+            <h3>Global Logistics</h3>
+            <p>Precision-engineered travel, accommodation, and security protocols for elite guest lists operating across international borders.</p>
+          </div>
+          <div class="service-item">
+            <span class="service-number">03</span>
+            <h3>Aesthetic Direction</h3>
+            <p>Rigorous visual styling. We control every material, texture, and light source to construct a cohesive, immersive environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" style="background: var(--color-white); border-top: var(--border-hairline);">
+      <div class="grid-container">
+        <h2 class="section-title">Global Territories</h2>
+        <div class="destination-grid">
+          <div class="dest-card">
+            <img src="/legacy/bosphorus-wedding.jpg" alt="Istanbul" onerror="this.src='https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=80'">
+            <div class="dest-info">
+              <h3>Istanbul</h3>
+              <a href="#" class="btn btn-ghost">View Case</a>
+            </div>
+          </div>
+          <div class="dest-card">
+            <img src="/legacy/italian.jpg" alt="Lake Como" onerror="this.src='https://images.unsplash.com/photo-1523906630133-f6934a1ab2b9?auto=format&fit=crop&w=800&q=80'">
+            <div class="dest-info">
+              <h3>Lake Como</h3>
+              <a href="#" class="btn btn-ghost">View Case</a>
+            </div>
+          </div>
+          <div class="dest-card">
+            <img src="/legacy/dubai.jpg" alt="Dubai" onerror="this.src='https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80'">
+            <div class="dest-info">
+              <h3>Dubai</h3>
+              <a href="#" class="btn btn-ghost">View Case</a>
+            </div>
+          </div>
+          <div class="dest-card">
+            <img src="/legacy/greece.jpg" alt="Mykonos" onerror="this.src='https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=800&q=80'">
+            <div class="dest-info">
+              <h3>Mykonos</h3>
+              <a href="#" class="btn btn-ghost">View Case</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mansion -->
+    <section id="mansion" class="mansion-feature">
+      <div class="grid-container">
+        <h2 class="section-title">The Headquarters</h2>
+        <div class="mansion-grid">
+          <div class="mansion-text">
+            <h2>Bosphorus Estate</h2>
+            <p>Our privately owned brutalist-revival mansion in Istanbul serves as the ultimate staging ground. Featuring 16 meticulously designed suites, high-security perimeters, and direct yacht access.</p>
+            <p style="margin-top: var(--space-md);">
+              <a href="#" class="btn btn-secondary" style="border-color: var(--color-bg); color: var(--color-bg);">Explore Suites</a>
+            </p>
+          </div>
+          <div class="mansion-image" style="border: 1px solid var(--color-bg);">
+            <img src="/legacy/mansion-wedding.jpg" alt="Mansion Estate" onerror="this.src='https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80'" style="height: 100%; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" style="background: var(--color-accent); color: var(--color-white);">
+      <div class="grid-container">
+        <div style="grid-column: span 12; text-align: center;">
+          <h2 style="font-size: clamp(3rem, 10vw, 10rem); margin-bottom: 0;">INITIATE</h2>
+          <p style="color: var(--color-white); font-size: 1.25rem; margin-bottom: var(--space-md);">Begin the architectural planning of your legacy.</p>
+          <a href="#" class="btn btn-primary" style="background: var(--color-white); color: var(--color-text);">Contact the Atelier</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="padding: var(--space-lg) 0; border-top: var(--border-hairline);">
+    <div class="grid-container">
+      <div style="grid-column: span 4;">
+        <h3 style="font-size: 1.25rem;">Billionaire Wedding</h3>
+        <p>Istanbul &bull; Global</p>
+      </div>
+      <div style="grid-column: span 4;">
+        <h4 style="margin-bottom: var(--space-xs); font-family: var(--font-display); text-transform: uppercase;">Index</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Suites</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div style="grid-column: span 4;">
+        <h4 style="margin-bottom: var(--space-xs); font-family: var(--font-display); text-transform: uppercase;">Connect</h4>
+        <p>atelier@billionairewedding.com</p>
+        <p>+90 555 000 0000</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="separator">System Components</div>
+
+  <!-- 2. UI/UX SHOWCASE -->
+  <section style="background: var(--color-bg); padding: var(--space-xl) 0;">
+    <div class="grid-container">
+      
+      <div style="grid-column: span 12; margin-bottom: var(--space-lg);">
+        <h2 style="border-bottom: var(--border-hairline); padding-bottom: var(--space-xs);">Buttons & Actions</h2>
+        <div style="display: flex; gap: var(--space-sm); align-items: center; margin-top: var(--space-sm);">
+          <button class="btn btn-primary">Primary Button</button>
+          <button class="btn btn-secondary">Secondary Button</button>
+          <button class="btn btn-ghost">Ghost Link</button>
+        </div>
+      </div>
+
+      <div style="grid-column: span 6; margin-bottom: var(--space-lg);">
+        <h2 style="border-bottom: var(--border-hairline); padding-bottom: var(--space-xs);">Form Elements</h2>
+        <div style="margin-top: var(--space-sm);">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destination</label>
+            <select class="form-control">
+              <option>Select a region</option>
+              <option>Istanbul</option>
+              <option>Lake Como</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="3" placeholder="Project brief..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="grid-column: span 6; margin-bottom: var(--space-lg);">
+        <h2 style="border-bottom: var(--border-hairline); padding-bottom: var(--space-xs);">Navigation & Badges</h2>
+        <div style="margin-top: var(--space-sm);">
+          <!-- Breadcrumb -->
+          <div style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: var(--space-md);">
+            <a href="#">Index</a> <span style="margin: 0 0.5rem;">/</span> 
+            <a href="#">Journal</a> <span style="margin: 0 0.5rem;">/</span> 
+            <span style="color: var(--color-accent);">Current Page</span>
+          </div>
+          
+          <!-- Tags -->
+          <div style="display: flex; gap: var(--space-xs); margin-bottom: var(--space-md);">
+            <span class="tag">Architecture</span>
+            <span class="tag">Planning</span>
+            <span class="tag" style="background: var(--color-text); color: var(--color-bg);">Featured</span>
+          </div>
+
+          <!-- Quote Block -->
+          <blockquote style="border-left: 4px solid var(--color-accent); padding-left: var(--space-sm); font-size: 1.25rem; font-family: var(--font-display); text-transform: uppercase;">
+            "Precision is not an option; it is the foundation of luxury."
+            <footer style="font-size: 0.875rem; font-family: var(--font-body); text-transform: none; margin-top: var(--space-xs); font-weight: 500;">— The Directors</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div style="grid-column: span 12;">
+        <h2 style="border-bottom: var(--border-hairline); padding-bottom: var(--space-xs);">Image Galleries</h2>
+        <!-- 3-up -->
+        <h4 style="margin: var(--space-sm) 0;">3-Up Gallery</h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" style="aspect-ratio: 1; border: var(--border-hairline);">
+          <img src="https://images.unsplash.com/photo-1523906630133-f6934a1ab2b9?auto=format&fit=crop&w=400&q=80" style="aspect-ratio: 1; border: var(--border-hairline);">
+          <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=400&q=80" style="aspect-ratio: 1; border: var(--border-hairline);">
+        </div>
+        
+        <!-- 2-up -->
+        <h4 style="margin: var(--space-sm) 0;">2-Up Gallery</h4>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm);">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" style="aspect-ratio: 16/9; border: var(--border-hairline);">
+          <img src="https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?auto=format&fit=crop&w=800&q=80" style="aspect-ratio: 16/9; border: var(--border-hairline);">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="separator">Sub-Page Layouts</div>
+
+  <!-- 3. MINI SUB-PAGES -->
+  <div style="background: var(--color-white);">
+    
+    <!-- Blog Post Detail Layout -->
+    <section style="border-bottom: 8px solid var(--color-text);">
+      <div class="grid-container">
+        <div style="grid-column: span 12; margin-bottom: var(--space-lg);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: var(--space-md);">
+            <a href="#">Journal</a> / <span style="color: var(--color-accent);">Case Study</span>
+          </div>
+          <h1 style="font-size: clamp(2.5rem, 6vw, 6rem);">Constructing a Dynasty in Lake Como</h1>
+          <div style="display: flex; gap: var(--space-md); border-top: var(--border-hairline); border-bottom: var(--border-hairline); padding: var(--space-xs) 0; margin-top: var(--space-sm);">
+            <div><strong style="text-transform: uppercase; font-size: 0.75rem;">Date</strong><br>Oct 14, 2026</div>
+            <div><strong style="text-transform: uppercase; font-size: 0.75rem;">Category</strong><br>Logistics</div>
+          </div>
+        </div>
+        <div style="grid-column: 3 / 11;">
+          <img src="https://images.unsplash.com/photo-1523906630133-f6934a1ab2b9?auto=format&fit=crop&w=1200&q=80" style="width: 100%; border: var(--border-hairline); margin-bottom: var(--space-md);">
+          <p style="font-size: 1.125rem; line-height: 1.7; margin-bottom: var(--space-sm);">The structural demands of a multi-day event at Villa del Balbianello require more than aesthetic vision; they demand military-grade logistical precision. We mapped the grounds down to the centimeter...</p>
+          <h3 style="margin-top: var(--space-md);">The Framework</h3>
+          <p>By erecting a temporary cantilevered pavilion over the lake, we maximized floor space while adhering strictly to Italian preservation laws. Materials were barged in under the cover of night.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suite Detail Layout -->
+    <section style="border-bottom: 8px solid var(--color-text); background: var(--color-bg);">
+      <div class="grid-container">
+        <div style="grid-column: span 6; padding-right: var(--space-md);">
+          <div style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: var(--space-md);">
+            <a href="#">Suites</a> / <span style="color: var(--color-accent);">No. 04</span>
+          </div>
+          <h1 style="font-size: clamp(2rem, 5vw, 5rem);">The Imperial Quarters</h1>
+          <p style="font-size: 1.125rem; margin-bottom: var(--space-md);">120sqm of uncompromising brutalist design overlooking the Bosphorus strait. Raw concrete meets fine Turkish silk.</p>
+          <ul style="list-style: none; padding: 0; border-top: var(--border-hairline); margin-bottom: var(--space-md);">
+            <li style="border-bottom: var(--border-hairline); padding: var(--space-xs) 0; display: flex; justify-content: space-between;"><span>Capacity</span> <strong>2 Guests</strong></li>
+            <li style="border-bottom: var(--border-hairline); padding: var(--space-xs) 0; display: flex; justify-content: space-between;"><span>View</span> <strong>Full Bosphorus</strong></li>
+            <li style="border-bottom: var(--border-hairline); padding: var(--space-xs) 0; display: flex; justify-content: space-between;"><span>Service</span> <strong>24/7 Butler</strong></li>
+          </ul>
+          <button class="btn btn-primary">Request Availability</button>
+        </div>
+        <div style="grid-column: span 6;">
+          <div style="display: grid; grid-template-rows: 2fr 1fr; gap: var(--space-sm); height: 100%;">
+            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 100%; object-fit: cover; border: var(--border-hairline);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+              <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=400&q=80" style="width: 100%; height: 100%; object-fit: cover; border: var(--border-hairline); filter: grayscale(100%);">
+              <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=400&q=80" style="width: 100%; height: 100%; object-fit: cover; border: var(--border-hairline); filter: sepia(50%);">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Page Layout -->
+    <section>
+      <div class="grid-container">
+        <div style="grid-column: span 12; text-align: center; margin-bottom: var(--space-lg);">
+          <h1 style="font-size: clamp(3rem, 8vw, 8rem);">File a Brief</h1>
+          <p>Direct communication with the Senior Planning Bureau.</p>
+        </div>
+        <div style="grid-column: 4 / 10;">
+          <form style="border: var(--border-hairline); padding: var(--space-md); background: var(--color-white);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+              <div class="form-group">
+                <label class="form-label">Client Name 01</label>
+                <input type="text" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Client Name 02</label>
+                <input type="text" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Date</label>
+              <input type="text" class="form-control" placeholder="YYYY / MM / DD">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Scope & Vision</label>
+              <textarea class="form-control" rows="5"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%;">Submit Dossier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

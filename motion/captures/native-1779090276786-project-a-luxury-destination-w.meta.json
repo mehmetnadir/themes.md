@@ -1,0 +1,9 @@
+{
+  "source": "native",
+  "agent_id": "gemini",
+  "version": null,
+  "brief": "Project: A luxury destination wedding planning company's website redesign.\n\nBusiness context:\n- Istanbul-based wedding atelier with global reach (Turkey, N.Cyprus, Italy, Greece, Bahamas, Dubai, India).\n- Owns a private Bosphorus mansion (venue + luxury accommodation).\n- Full-service: planning, venue, design, catering, entertainment, logistics.\n- Site scope: homepage, ~75 blog posts, ~138 SEO landing pages, 16 suites, 3 planners, contact.\n\nAudience: affluent international couples (30s–50s).\n\nTHEME DIRECTION (#4 of 5 — independent style): **Mediterranean Warmth**\n- Sun-bleached, coastal, romantic.\n- Terracotta, honey, Aegean blue, bone white, olive shadow.\n- Humanist serif display + slightly imperfect rustic sans body.\n- Arched frames, plaster textures (CSS gradients), travertine feel.\n- Imagery treatment: warm overlays, golden-hour mood.\n\nDeliverable in a SINGLE standalone HTML file:\n1. Full landing page (nav, hero, services, destinations, mansion suites, editorial blog teaser, team, contact CTA, footer).\n2. UI/UX components showcase section with labeled examples of:\n   - Primary, secondary, ghost buttons.\n   - Form inputs (text, email, textarea, select).\n   - Card variants (image, text, suite, blog) — note: cards may use arch framing.\n   - Multi-level navigation + dropdown.\n   - Breadcrumb.\n   - Tag / badge / pill.\n   - Image gallery (3-up, 2-up).\n   - Testimonial / quote block.\n   - Footer.\n3. Mini example sub-pages stacked:\n   - Blog post detail layout.\n   - Suite detail layout.\n   - Contact page layout.\n\nImages: pull from https://billionairewedding.com.\n\nHard requirements:\n- WCAG AA contrast.\n- Mobile-first responsive.\n- Vanilla CSS only, self-contained <style>.",
+  "captured_at": "2026-05-18T07:44:36.787Z",
+  "exit_code": 0,
+  "duration_ms": 110027
+}

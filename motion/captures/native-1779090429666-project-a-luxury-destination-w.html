@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billionaire Wedding | Couture Noir Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables - Couture Noir */
+        :root {
+            --color-bg: #050505;
+            --color-surface: #121212;
+            --color-surface-light: #1e1e1e;
+            --color-espresso: #141110;
+            --color-ivory: #f4f0ec;
+            --color-champagne: #e6dfd3;
+            --color-gold: #c9a875;
+            --color-muted: #8c857b;
+            --color-border: #333333;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Jost', sans-serif;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 8rem;
+            
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-champagne);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            color: var(--color-ivory);
+            line-height: 1.1;
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+        h3 { font-size: clamp(2rem, 3vw, 3rem); }
+        h4 { font-size: 1.75rem; }
+        
+        p { font-size: 1.1rem; max-width: 65ch; margin-bottom: var(--space-md); }
+        
+        .meta, .overline, .badge {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            font-weight: 400;
+        }
+
+        .overline {
+            color: var(--color-gold);
+            display: block;
+            margin-bottom: var(--space-sm);
+        }
+
+        a {
+            color: var(--color-ivory);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--color-gold);
+        }
+
+        /* Layout Utility */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .section {
+            padding: var(--space-xl) 0;
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        .grid-2 { grid-template-columns: 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .grid-4 { grid-template-columns: 1fr; }
+
+        @media (min-width: 768px) {
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Imagery */
+        .img-wrap {
+            overflow: hidden;
+            position: relative;
+            background: var(--color-surface);
+        }
+        
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+            display: block;
+        }
+
+        .img-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Components */
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-ivory);
+            color: var(--color-bg);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-gold);
+            color: var(--color-bg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-ivory);
+            border-color: var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-ivory);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-ivory);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .btn-ghost:hover {
+            border-bottom-color: var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        /* Header & Nav */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-md) 0;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .nav-links {
+            display: none;
+            gap: var(--space-md);
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links { display: flex; }
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #fff;
+        }
+
+        .dropdown {
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            padding: var(--space-sm) 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.5rem var(--space-md);
+            color: var(--color-champagne);
+            mix-blend-mode: normal;
+        }
+
+        .dropdown-menu a:hover {
+            color: var(--color-ivory);
+            background: var(--color-surface);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0.8) 100%);
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(1.2);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            text-align: center;
+            margin-top: 10vh;
+        }
+
+        .hero-subtitle {
+            color: var(--color-gold);
+            margin-bottom: var(--space-md);
+        }
+
+        /* Sections specific styles */
+        .editorial-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .editorial-layout {
+                grid-template-columns: 5fr 7fr;
+            }
+            .editorial-layout.reverse {
+                grid-template-columns: 7fr 5fr;
+            }
+            .editorial-layout.reverse .editorial-text {
+                order: -1;
+            }
+        }
+
+        .editorial-text {
+            padding: var(--space-md) 0;
+        }
+
+        /* Destination Cards */
+        .card-dest {
+            position: relative;
+            display: block;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            group: dest;
+        }
+
+        .card-dest::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%);
+            transition: var(--transition);
+        }
+
+        .card-dest:hover::after {
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%);
+        }
+
+        .card-dest .img-wrap {
+            height: 100%;
+        }
+
+        .card-dest-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-md);
+            z-index: 2;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .card-dest:hover .card-dest-content {
+            transform: translateY(0);
+        }
+
+        .card-dest h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            color: var(--color-ivory);
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            transition: var(--transition);
+            border-radius: 0;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--color-gold);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-border);
+        }
+
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* Badges & Tags */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid var(--color-border);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-muted);
+            border-radius: 100px;
+        }
+
+        .badge {
+            background: var(--color-ivory);
+            color: var(--color-bg);
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* Quote */
+        .quote-block {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-block blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            color: var(--color-ivory);
+            line-height: 1.4;
+            margin-bottom: var(--space-md);
+        }
+
+        .quote-author {
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-xl) 0 var(--space-md);
+            background: var(--color-bg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-ivory);
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .footer-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-gold);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-ivory);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--color-border);
+            padding-top: var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Utility specific for the prototype display */
+        .prototype-divider {
+            margin: var(--space-xl) 0;
+            padding: var(--space-md) 0;
+            border-top: 1px dashed var(--color-border);
+            border-bottom: 1px dashed var(--color-border);
+            text-align: center;
+            background: var(--color-surface);
+        }
+        
+        .prototype-label {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-gold);
+            font-size: 0.8rem;
+        }
+
+        .component-label {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--color-gold);
+            color: #000;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+
+        .component-box {
+            position: relative;
+            border: 1px solid var(--color-border);
+            padding: var(--space-lg) var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         PART 1: FULL LANDING PAGE
+         ========================================== -->
+
+    <header class="site-header">
+        <div class="container flex-between">
+            <a href="#" class="logo">Billionaire</a>
+            <nav class="nav-links">
+                <a href="#">The Atelier</a>
+                <div class="dropdown">
+                    <a href="#">Destinations</a>
+                    <div class="dropdown-menu">
+                        <a href="#">Istanbul</a>
+                        <a href="#">Bosphorus</a>
+                        <a href="#">Bodrum</a>
+                        <a href="#">Italy</a>
+                        <a href="#">Dubai</a>
+                    </div>
+                </div>
+                <a href="#">The Mansion</a>
+                <a href="#">Editorial</a>
+                <a href="#">Contact</a>
+            </nav>
+            <a href="#" class="btn btn-secondary" style="padding: 0.5rem 1.5rem; font-size: 0.7rem;">Inquire</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://billionairewedding.com/legacy/hero.jpg" alt="Luxury Wedding Setting" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=80'">
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="overline hero-subtitle">Istanbul & Worldwide</span>
+                    <h1>Couture Noir</h1>
+                    <p style="margin: 0 auto var(--space-lg); color: var(--color-ivory);">Crafting unapologetically luxurious celebrations for the global elite. Where avant-garde fashion meets timeless romance.</p>
+                    <a href="#" class="btn btn-primary">Discover the Atelier</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services / Intro -->
+        <section class="section" style="background: var(--color-espresso);">
+            <div class="container">
+                <div class="editorial-layout">
+                    <div class="img-wrap" style="aspect-ratio: 4/5;">
+                        <img src="https://billionairewedding.com/legacy/european.jpg" alt="European Wedding" onerror="this.src='https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="editorial-text">
+                        <span class="overline">The Philosophy</span>
+                        <h2>A Symphony in Shadow & Light</h2>
+                        <p>We do not merely plan weddings; we direct cinematic experiences. Based in Istanbul, our atelier blends high-fashion editorial styling with meticulous orchestration. From private Bosphorus mansions to remote Mediterranean villas, every detail is considered, curated, and executed with devastating precision.</p>
+                        <a href="#" class="btn btn-ghost">Explore Our Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations -->
+        <section class="section">
+            <div class="container">
+                <div class="flex-between" style="margin-bottom: var(--space-lg);">
+                    <h2>Iconic Destinations</h2>
+                    <a href="#" class="btn btn-ghost">View All Locations</a>
+                </div>
+                <div class="grid grid-3">
+                    <a href="#" class="card-dest">
+                        <div class="img-wrap">
+                            <img src="https://billionairewedding.com/legacy/bosphorus-wedding.jpg" alt="Bosphorus" onerror="this.src='https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="card-dest-content">
+                            <span class="meta">Turkey</span>
+                            <h3>The Bosphorus</h3>
+                        </div>
+                    </a>
+                    <a href="#" class="card-dest" style="transform: translateY(2rem);">
+                        <div class="img-wrap">
+                            <img src="https://billionairewedding.com/legacy/italian.jpg" alt="Italy" onerror="this.src='https://images.unsplash.com/photo-1533667586627-9f5cefbdd0dc?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="card-dest-content">
+                            <span class="meta">Italy</span>
+                            <h3>Lake Como</h3>
+                        </div>
+                    </a>
+                    <a href="#" class="card-dest">
+                        <div class="img-wrap">
+                            <img src="https://billionairewedding.com/legacy/dubai.jpg" alt="Dubai" onerror="this.src='https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="card-dest-content">
+                            <span class="meta">UAE</span>
+                            <h3>Dubai</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mansion Suites -->
+        <section class="section" style="background: var(--color-surface); margin-top: var(--space-lg);">
+            <div class="container">
+                <div class="editorial-layout reverse">
+                    <div class="img-wrap" style="aspect-ratio: 16/9;">
+                        <img src="https://billionairewedding.com/legacy/mansion-wedding.jpg" alt="The Mansion" onerror="this.src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80'">
+                    </div>
+                    <div class="editorial-text">
+                        <span class="overline">Exclusive Venue</span>
+                        <h2>The Private Mansion</h2>
+                        <p>Our exclusive Bosphorus estate offers complete privacy, luxurious accommodation across 16 meticulously designed suites, and a dramatic backdrop for celebrations that command attention.</p>
+                        <a href="#" class="btn btn-secondary">Discover the Suites</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote -->
+        <section class="section">
+            <div class="container">
+                <div class="quote-block">
+                    <blockquote>"Elegance is refusal. We strip away the unnecessary until only the breathtaking remains."</blockquote>
+                    <cite class="quote-author">The Founders</cite>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">Billionaire</a>
+                    <p style="color: var(--color-muted); font-size: 0.9rem;">Istanbul-based luxury wedding atelier orchestrating global celebrations for a discerning clientele.</p>
+                </div>
+                <div>
+                    <h5 class="footer-title">Inquiries</h5>
+                    <ul class="footer-links">
+                        <li><a href="mailto:atelier@billionairewedding.com">atelier@billionairewedding.com</a></li>
+                        <li><a href="tel:+905550000000">+90 (555) 000 00 00</a></li>
+                        <li style="margin-top: 1rem; color: var(--color-muted);">Zorlu Center, Besiktas<br>Istanbul, Turkey</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="footer-title">Follow</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                        <li><a href="#">Vogue Editorial</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Billionaire Wedding. All rights reserved.</span>
+                <span>Design: Couture Noir</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         PART 2: UI/UX COMPONENTS SHOWCASE
+         ========================================== -->
+
+    <div class="prototype-divider">
+        <span class="prototype-label">System Architecture: UI/UX Showcase</span>
+    </div>
+
+    <section class="container section">
+        
+        <div class="grid grid-2">
+            <!-- Buttons -->
+            <div class="component-box">
+                <span class="component-label">Buttons</span>
+                <div style="display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;">
+                    <button class="btn btn-primary">Primary Action</button>
+                    <button class="btn btn-secondary">Secondary Action</button>
+                    <button class="btn btn-ghost">Ghost Link</button>
+                </div>
+            </div>
+
+            <!-- Tags & Badges -->
+            <div class="component-box">
+                <span class="component-label">Tags & Badges</span>
+                <div class="tag-list" style="margin-bottom: 1rem;">
+                    <span class="tag">Editorial</span>
+                    <span class="tag">Real Weddings</span>
+                    <span class="tag">Inspiration</span>
+                </div>
+                <div>
+                    <span class="badge">New Suite</span>
+                    <span class="badge" style="background: var(--color-gold); color: #000;">Sold Out</span>
+                </div>
+            </div>
+
+            <!-- Forms -->
+            <div class="component-box">
+                <span class="component-label">Form Inputs</span>
+                <form onsubmit="event.preventDefault()">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estimated Guest Count</label>
+                        <select class="form-control">
+                            <option>Intimate (Under 50)</option>
+                            <option>Grand (50 - 200)</option>
+                            <option>Gala (200+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Vision</label>
+                        <textarea class="form-control" rows="1" placeholder="Briefly describe..."></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Navigation & Breadcrumbs -->
+            <div class="component-box">
+                <span class="component-label">Nav & Breadcrumb</span>
+                <nav style="font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; color: var(--color-muted);">
+                    <a href="#" style="color: var(--color-muted);">Home</a>
+                    <span style="margin: 0 0.5rem;">/</span>
+                    <a href="#" style="color: var(--color-muted);">Destinations</a>
+                    <span style="margin: 0 0.5rem;">/</span>
+                    <span style="color: var(--color-ivory);">Lake Como</span>
+                </nav>
+            </div>
+
+            <!-- Cards -->
+            <div class="component-box" style="grid-column: 1 / -1;">
+                <span class="component-label">Card Variants</span>
+                <div class="grid grid-3">
+                    <!-- Image Card -->
+                    <div>
+                        <div class="img-wrap" style="aspect-ratio: 1; margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1542728928-1413d1894ed1?auto=format&fit=crop&w=400&q=80" alt="Detail">
+                        </div>
+                        <h4 style="font-family: var(--font-sans); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.1em;">Floral Design</h4>
+                    </div>
+                    <!-- Suite Card -->
+                    <div style="background: var(--color-surface); padding: var(--space-md);">
+                        <span class="overline">The Mansion</span>
+                        <h4 style="margin-bottom: 0.5rem;">The Bosphorus Suite</h4>
+                        <p style="font-size: 0.9rem; color: var(--color-muted);">Panoramic views, dark wood paneling, and private terrace.</p>
+                        <a href="#" class="btn btn-ghost" style="padding-bottom: 0.2rem;">View Suite</a>
+                    </div>
+                    <!-- Blog Card -->
+                    <div>
+                        <span class="meta" style="color: var(--color-gold); display: block; margin-bottom: 0.5rem;">Oct 12, 2026</span>
+                        <h4 style="margin-bottom: 1rem;">An Avant-Garde Celebration in Dubai</h4>
+                        <p style="font-size: 0.9rem;">Breaking conventions under the desert stars.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="component-box" style="grid-column: 1 / -1;">
+                <span class="component-label">Image Gallery (3-up)</span>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                    <div class="img-wrap" style="aspect-ratio: 4/5;"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Gallery 1"></div>
+                    <div class="img-wrap" style="aspect-ratio: 4/5;"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=400&q=80" alt="Gallery 2"></div>
+                    <div class="img-wrap" style="aspect-ratio: 4/5;"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80" alt="Gallery 3"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PART 3: SUB-PAGE LAYOUTS (STACKED)
+         ========================================== -->
+
+    <div class="prototype-divider">
+        <span class="prototype-label">Layout: Blog Post Detail</span>
+    </div>
+
+    <article class="container section" style="max-width: 900px;">
+        <header style="text-align: center; margin-bottom: var(--space-lg);">
+            <div class="tag-list" style="justify-content: center; margin-bottom: var(--space-sm);">
+                <span class="tag">Real Weddings</span>
+            </div>
+            <h1 style="margin-bottom: var(--space-sm);">A Midnight Masquerade in Venice</h1>
+            <span class="meta">By Elif • November 2026</span>
+        </header>
+        
+        <div class="img-wrap" style="aspect-ratio: 16/9; margin-bottom: var(--space-lg);">
+            <img src="https://images.unsplash.com/photo-1505932785006-25805fcce477?auto=format&fit=crop&w=1200&q=80" alt="Venice Wedding">
+        </div>
+
+        <div style="font-size: 1.15rem; color: var(--color-ivory);">
+            <p>The concept was born from a single piece of black lace. Our clients desired an atmosphere that felt steeped in history yet shockingly modern. We selected a 16th-century palazzo along the Grand Canal, transforming its decaying grandeur into an immersive, couture-inspired dreamscape.</p>
+            <h3 style="margin: var(--space-md) 0 var(--space-sm);">The Tablescape</h3>
+            <p>We avoided traditional whites entirely. Instead, the tables were draped in deep espresso velvet. Cut crystal, tarnished silver candelabras, and arrangements of black baccara roses and decaying foliage created a scene that felt like an editorial spread from a dark fashion magazine.</p>
+        </div>
+    </article>
+
+
+    <div class="prototype-divider">
+        <span class="prototype-label">Layout: Suite Detail</span>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <nav style="margin-bottom: var(--space-md); font-family: var(--font-sans); text-transform: uppercase; font-size: 0.7rem;">
+                <a href="#" style="color: var(--color-muted);">The Mansion</a> <span style="color: var(--color-muted);">/</span> <span style="color: var(--color-ivory);">The Imperial Suite</span>
+            </nav>
+
+            <div class="editorial-layout">
+                <div class="img-wrap" style="aspect-ratio: 3/4;">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Suite Interior">
+                </div>
+                <div class="editorial-text">
+                    <h1 style="margin-bottom: var(--space-sm);">The Imperial Suite</h1>
+                    <div style="display: flex; gap: 1rem; margin-bottom: var(--space-md); color: var(--color-gold); font-size: 0.9rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.1em;">
+                        <span>120 SQM</span>
+                        <span>Bosphorus View</span>
+                        <span>Butler Service</span>
+                    </div>
+                    <p>Draped in charcoal silks and anchored by a monumental bespoke four-poster bed, the Imperial Suite is our most dramatic accommodation. Tall windows frame the kinetic energy of the Bosphorus strait, contrasting the dark, silent sanctuary within.</p>
+                    
+                    <h4 style="margin: var(--space-md) 0 var(--space-sm);">Amenities</h4>
+                    <ul style="list-style: none; color: var(--color-muted); margin-bottom: var(--space-lg);">
+                        <li style="border-bottom: 1px solid var(--color-border); padding: 0.5rem 0;">Freestanding Black Marble Tub</li>
+                        <li style="border-bottom: 1px solid var(--color-border); padding: 0.5rem 0;">Private Balcony</li>
+                        <li style="border-bottom: 1px solid var(--color-border); padding: 0.5rem 0;">Curated Mini Bar</li>
+                    </ul>
+
+                    <a href="#" class="btn btn-primary">Reserve Suite</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="prototype-divider">
+        <span class="prototype-label">Layout: Contact Page</span>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2" style="gap: var(--space-xl);">
+                <div>
+                    <h1 style="margin-bottom: var(--space-md);">Begin the Dialogue</h1>
+                    <p>We accept a strictly limited number of commissions per year to ensure absolute dedication to our clients. Please share the preliminary details of your celebration.</p>
+                    
+                    <div style="margin-top: var(--space-lg);">
+                        <span class="overline">The Atelier</span>
+                        <p style="font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted);">
+                            Zorlu Center, Besiktas<br>
+                            Istanbul, Turkey<br><br>
+                            By Appointment Only
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: var(--color-surface); padding: var(--space-lg);">
+                    <form onsubmit="event.preventDefault()">
+                        <div class="grid grid-2" style="gap: var(--space-md);">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Proposed Destination</label>
+                            <select class="form-control">
+                                <option>Istanbul / The Mansion</option>
+                                <option>Lake Como, Italy</option>
+                                <option>Dubai, UAE</option>
+                                <option>Other / Undecided</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Event Details & Vision</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

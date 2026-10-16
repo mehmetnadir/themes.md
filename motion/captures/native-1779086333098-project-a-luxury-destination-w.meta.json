@@ -1,0 +1,9 @@
+{
+  "source": "native",
+  "agent_id": "gemini",
+  "version": null,
+  "brief": "Project: A luxury destination wedding planning company's website redesign.\n\nPurpose:\n- Showcase the planner's services to high-end couples planning destination weddings.\n- Convert visitors into consultation inquiries (contact / WhatsApp).\n- Content hub for SEO landing pages and editorial blog stories.\n\nAudience:\n- Affluent international couples (30s-50s) planning weddings abroad.\n- Destinations: Istanbul/Bosphorus, Northern Cyprus, Italy, Greece, Bahamas, Dubai, India.\n\nBusiness identity:\n- Istanbul-based wedding atelier with global reach.\n- Owns a private Bosphorus mansion that doubles as wedding venue + luxury accommodation.\n- Full-service planning: venue, design, catering, entertainment, logistics.\n\nContent scope:\n- Homepage (hero, services, destinations, mansion suites, team, CTA).\n- ~75 editorial blog posts.\n- ~138 hierarchical SEO landing pages.\n- 16 mansion suite pages.\n- 3 planner profile pages.\n- Contact page.\n\nFunctional needs:\n- Multi-level navigation, breadcrumbs, editorial typography, WhatsApp + form CTA, image-rich, WCAG AA, mobile-first.\n\nImages:\n- You may pull from https://billionairewedding.com.\n\nOpen constraints:\n- No style/palette/typography preferences from our side. Pick what fits best.\n\nDeliverable:\n- A landing-page prototype demonstrating the design language.",
+  "captured_at": "2026-05-18T06:38:53.099Z",
+  "exit_code": 0,
+  "duration_ms": 57697
+}

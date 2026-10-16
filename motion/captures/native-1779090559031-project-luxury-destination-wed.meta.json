@@ -1,0 +1,9 @@
+{
+  "source": "native",
+  "agent_id": "gemini",
+  "version": null,
+  "brief": "Project: Luxury destination wedding planning company's website redesign.\n\nTHEME #1 of 5: **Classic-meets-Modern Editorial**\n- Refined serif display (e.g. Cormorant, Playfair) + clean geometric sans (e.g. Montserrat) body.\n- Symmetric, generous whitespace, balanced grid.\n- Warm neutral palette: cream, sand, charcoal, restrained gold metallic accent.\n- Editorial magazine feel with contemporary spacing.\n\nBusiness context: Istanbul wedding atelier with global reach (Bosphorus mansion + destination services). Site has homepage, ~75 blog posts, ~138 SEO landing pages, 16 suites, 3 planners, contact.\n\nAudience: affluent international couples (30s–50s).\n\nDeliverable: ONE standalone HTML file containing:\n1. Full landing page (nav, hero, services, destinations, mansion suites, editorial blog teaser, team, CTA, footer).\n2. UI/UX components showcase with labeled examples: buttons (primary/secondary/ghost), form inputs, card variants (image/text/suite/blog), nav + dropdown, breadcrumb, tag/badge, image gallery (3-up/2-up), testimonial, footer.\n3. Mini example sub-pages stacked: blog post detail, suite detail, contact page.\n\nImages: pull from https://billionairewedding.com.\n\nRequirements: WCAG AA, mobile-first, vanilla CSS only, self-contained <style>.",
+  "captured_at": "2026-05-18T07:49:19.031Z",
+  "exit_code": 0,
+  "duration_ms": 84345
+}

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Noir | Luxury Destination Weddings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@1,900&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0B0B0B;
+      --ivory: #F4F0E8;
+      --champagne: #C9A875;
+      --oxblood: #5a0000;
+      --text-on-black: #EAE6DF;
+      --text-on-ivory: #1A1A1A;
+      --border-black: rgba(234, 230, 223, 0.1);
+      --border-ivory: rgba(26, 26, 26, 0.1);
+      
+      --font-serif-display: 'Playfair Display', serif;
+      --font-serif-steady: 'Tenor Sans', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 8rem;
+      --space-xxl: 12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--text-on-black);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout & Sections */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+    .container-narrow {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+    
+    .section {
+      padding: var(--space-xl) 0;
+    }
+    .section-black {
+      background-color: var(--black);
+      color: var(--text-on-black);
+    }
+    .section-ivory {
+      background-color: var(--ivory);
+      color: var(--text-on-ivory);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-serif-steady);
+      font-weight: 400;
+      margin-top: 0;
+      line-height: 1.1;
+    }
+    h1 { font-size: clamp(3rem, 6vw, 6rem); margin-bottom: var(--space-md); }
+    h2 { font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: var(--space-md); }
+    h3 { font-size: clamp(1.5rem, 2vw, 2rem); margin-bottom: var(--space-sm); }
+    
+    .emotional-serif {
+      font-family: var(--font-serif-display);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+    
+    .tagline {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      line-height: 1.2;
+      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .chapter-marker {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: var(--space-md);
+    }
+    .chapter-marker::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: var(--champagne);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: var(--space-md);
+    }
+    .lead {
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+
+    /* Images */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cinematic-crop {
+      width: 100%;
+      height: 70vh;
+      object-fit: cover;
+    }
+    .portrait-crop {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+    }
+    .caption {
+      font-family: var(--font-serif-steady);
+      font-size: 0.9rem;
+      margin-top: var(--space-sm);
+      opacity: 0.7;
+    }
+
+    /* Interactive Elements (CTAs) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Buttons on Black */
+    .section-black .btn-primary {
+      background-color: var(--champagne);
+      color: var(--black);
+      border: 1px solid var(--champagne);
+    }
+    .section-black .btn-primary:hover {
+      background-color: transparent;
+      color: var(--champagne);
+    }
+    .section-black .btn-secondary {
+      background-color: transparent;
+      color: var(--text-on-black);
+      border: 1px solid var(--text-on-black);
+    }
+    .section-black .btn-secondary:hover {
+      background-color: var(--text-on-black);
+      color: var(--black);
+    }
+    .section-black .btn-ghost {
+      color: var(--champagne);
+      padding: 0.5rem 0;
+      border: none;
+    }
+    .section-black .btn-ghost::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--champagne);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+    .section-black .btn-ghost:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Buttons on Ivory */
+    .section-ivory .btn-primary {
+      background-color: var(--black);
+      color: var(--ivory);
+      border: 1px solid var(--black);
+    }
+    .section-ivory .btn-primary:hover {
+      background-color: transparent;
+      color: var(--black);
+    }
+    .section-ivory .btn-secondary {
+      background-color: transparent;
+      color: var(--text-on-ivory);
+      border: 1px solid var(--text-on-ivory);
+    }
+    .section-ivory .btn-secondary:hover {
+      background-color: var(--text-on-ivory);
+      color: var(--ivory);
+    }
+    .section-ivory .btn-ghost {
+      color: var(--black);
+      padding: 0.5rem 0;
+      border: none;
+      font-weight: 500;
+    }
+    .section-ivory .btn-ghost::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--black);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+    .section-ivory .btn-ghost:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .magnetic-wrap {
+      display: inline-block;
+      padding: 1rem;
+      margin: -1rem;
+    }
+    .magnetic-wrap:hover .btn {
+      transform: scale(1.05);
+    }
+
+    /* Badges / Tags */
+    .badge-featured {
+      background-color: var(--oxblood);
+      color: #fff;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+    }
+    .tag {
+      border: 1px solid currentColor;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 100px;
+      display: inline-block;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: var(--space-md);
+      position: relative;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-xs);
+    }
+    .form-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid currentColor;
+      padding: 1rem 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: inherit;
+      transition: border-color 0.3s ease;
+      outline: none;
+    }
+    .section-black .form-input:focus { border-color: var(--champagne); }
+    .section-ivory .form-input:focus { border-color: var(--black); border-width: 2px;}
+
+    /* Navigation Controller */
+    .nav-controller {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      background: rgba(11, 11, 11, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-controller .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-controller .logo {
+      font-family: var(--font-serif-steady);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-links button {
+      background: none;
+      border: none;
+      color: rgba(244, 240, 232, 0.6);
+      font-family: var(--font-sans);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: color 0.3s;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      color: var(--ivory);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding-top: 60px; /* offset for nav */
+    }
+    .view.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* View: Landing Page Specifics */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: var(--space-xxl);
+    }
+    .hero-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      z-index: -1;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    @media (min-width: 1024px) {
+      .editorial-grid {
+        grid-template-columns: 5fr 7fr;
+        align-items: center;
+      }
+      .editorial-grid.reverse {
+        grid-template-columns: 7fr 5fr;
+      }
+      .editorial-grid.reverse .ed-content {
+        order: -1;
+        padding-right: var(--space-xl);
+        padding-left: 0;
+      }
+      .ed-content {
+        padding-left: var(--space-xl);
+      }
+    }
+
+    /* Components Showcase Specifics */
+    .comp-block {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--border-black);
+    }
+    .section-ivory .comp-block {
+      border-bottom: 1px solid var(--border-ivory);
+    }
+    .comp-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-md);
+      opacity: 0.5;
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--space-xl) 0 var(--space-md);
+      border-top: 1px solid var(--border-black);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+    .footer-col h4 {
+      font-size: 1rem;
+      margin-bottom: var(--space-md);
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-col a {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .footer-col a:hover {
+      opacity: 1;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-black);
+      padding-top: var(--space-md);
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+    @media (min-width: 768px) {
+      .footer-bottom { flex-direction: row; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Controller Navigation -->
+  <nav class="nav-controller">
+    <div class="container">
+      <div class="logo">ATELIER NOIR</div>
+      <div class="nav-links">
+        <button onclick="switchView('landing')" class="active" data-target="landing">Landing</button>
+        <button onclick="switchView('components')" data-target="components">UI Library</button>
+        <button onclick="switchView('blog')" data-target="blog">Blog Detail</button>
+        <button onclick="switchView('suite')" data-target="suite">Suite Detail</button>
+        <button onclick="switchView('contact')" data-target="contact">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- VIEW 1: FULL LANDING PAGE -->
+  <div id="landing" class="view active">
+    
+    <!-- Hero -->
+    <header class="section-black hero">
+      <img src="https://billionairewedding.com/legacy/hero.jpg" alt="Luxury Wedding Setting" class="hero-img">
+      <div class="container">
+        <div class="hero-content">
+          <span class="chapter-marker">Atelier Noir</span>
+          <h1>Curators of the <br><span class="emotional-serif">Extraordinary</span></h1>
+          <p class="lead">From the shores of the Bosphorus to exclusive global enclaves, we architect celebrations of uncompromising luxury.</p>
+          <div class="magnetic-wrap">
+            <a href="#" class="btn btn-primary" onclick="switchView('contact')">Inquire</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tagline Section -->
+    <section class="section section-ivory">
+      <div class="container">
+        <h2 class="tagline">"Elegance is refusal. We craft spaces where <span class="emotional-serif">every detail</span> is a deliberate act of art."</h2>
+      </div>
+    </section>
+
+    <!-- Editorial Asymmetric 1: Mansion -->
+    <section class="section-black editorial-grid">
+      <img src="https://billionairewedding.com/legacy/mansion-wedding.jpg" alt="Bosphorus Mansion" class="cinematic-crop" style="height: 100vh;">
+      <div class="ed-content container">
+        <span class="chapter-marker">Chapter I</span>
+        <h2>The Bosphorus <span class="emotional-serif">Mansion</span></h2>
+        <p>Our private estate in Istanbul serves as the canvas for your legacy. With sweeping views of two continents, it offers an exclusive sanctuary for the world's most discerning couples.</p>
+        <a href="#" class="btn btn-ghost" onclick="switchView('suite')">Explore the Suites</a>
+      </div>
+    </section>
+
+    <!-- Editorial Asymmetric 2: Destinations -->
+    <section class="section-ivory editorial-grid reverse">
+      <img src="https://billionairewedding.com/legacy/tuscany.jpg" alt="Tuscany Destination" class="cinematic-crop" style="height: 100vh;">
+      <div class="ed-content container">
+        <span class="chapter-marker">Chapter II</span>
+        <h2>Global <span class="emotional-serif">Destinations</span></h2>
+        <p>Beyond our Istanbul home, our atelier designs immersive experiences across Europe and the Middle East. Whether a palazzo in Tuscany or a private island in the Aegean, our production team operates without borders.</p>
+        <a href="#" class="btn btn-secondary">View Destinations</a>
+      </div>
+    </section>
+
+    <!-- Services Teaser -->
+    <section class="section section-black">
+      <div class="container">
+        <span class="chapter-marker">Chapter III</span>
+        <div class="grid-2" style="margin-bottom: var(--space-lg);">
+          <h2>The Art of <br><span class="emotional-serif">Production</span></h2>
+          <p class="lead">A meticulous approach to high-end event architecture. We handle full-scale design, elite hospitality, and seamless execution.</p>
+        </div>
+        
+        <div class="grid-3">
+          <div>
+            <img src="https://billionairewedding.com/legacy/planner-bg.jpg" alt="Planning" class="portrait-crop">
+            <h3 style="margin-top: 1.5rem;">Couture Design</h3>
+            <p>Bespoke scenography and floral architecture tailored to your unique narrative.</p>
+          </div>
+          <div>
+            <img src="https://billionairewedding.com/legacy/bosphorus-wedding.jpg" alt="Production" class="portrait-crop">
+            <h3 style="margin-top: 1.5rem;">Technical Production</h3>
+            <p>Masterful lighting, structural builds, and sound engineering for sensory impact.</p>
+          </div>
+          <div>
+            <img src="https://billionairewedding.com/legacy/hero.jpg" alt="Hospitality" class="portrait-crop">
+            <h3 style="margin-top: 1.5rem;">White-Glove Hospitality</h3>
+            <p>Dedicated concierge services ensuring immaculate experiences for every guest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="section-black">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3 class="emotional-serif" style="margin-bottom: 1rem;">Atelier Noir</h3>
+            <p style="opacity: 0.7; font-size: 0.9rem;">Istanbul • Global</p>
+          </div>
+          <div class="footer-col">
+            <h4>Estates</h4>
+            <ul>
+              <li><a href="#">The Mansion</a></li>
+              <li><a href="#">Bosphorus Suites</a></li>
+              <li><a href="#">Private Gardens</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Atelier</h4>
+            <ul>
+              <li><a href="#">Our Philosophy</a></li>
+              <li><a href="#">Destinations</a></li>
+              <li><a href="#">Journal</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="#">Inquiries</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Atelier Noir. All rights reserved.</span>
+          <span>Site by Design</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: UI COMPONENTS SHOWCASE -->
+  <div id="components" class="view">
+    
+    <!-- Dark Mode Components -->
+    <section class="section section-black">
+      <div class="container">
+        <h1 class="emotional-serif">UI Library <span style="font-family: var(--font-serif-steady); font-style: normal; opacity: 0.5;">(Black)</span></h1>
+        
+        <div class="comp-block">
+          <div class="comp-title">Typography</div>
+          <h1>Heading 1 Steady</h1>
+          <h2 class="emotional-serif">Heading 2 Emotional</h2>
+          <h3>Heading 3 Steady</h3>
+          <p class="lead">Lead paragraph. Inter Regular 20px. The quick brown fox jumps over the lazy dog.</p>
+          <p>Body paragraph. Inter Light 17px. The quick brown fox jumps over the lazy dog. A meticulous approach to high-end event architecture.</p>
+          <span class="chapter-marker">Chapter Marker</span>
+          <p class="caption">Image Caption. Tenor Sans 14px.</p>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Buttons & Actions</div>
+          <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+            <a href="#" class="btn btn-primary">Primary Action</a>
+            <a href="#" class="btn btn-secondary">Secondary Action</a>
+            <a href="#" class="btn btn-ghost">Ghost Link</a>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Badges & Tags</div>
+          <span class="badge-featured">Featured Showcase</span><br>
+          <span class="tag">Editorial</span>
+          <span class="tag">Destination</span>
+          <span class="tag">Floral Design</span>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Form Elements</div>
+          <div style="max-width: 400px;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Jane Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Event Date</label>
+              <input type="text" class="form-input" placeholder="Autumn 2026">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Mode Components -->
+    <section class="section section-ivory">
+      <div class="container">
+        <h1 class="emotional-serif">UI Library <span style="font-family: var(--font-serif-steady); font-style: normal; opacity: 0.5;">(Ivory)</span></h1>
+        
+        <div class="comp-block">
+          <div class="comp-title">Typography</div>
+          <h1>Heading 1 Steady</h1>
+          <h2 class="emotional-serif">Heading 2 Emotional</h2>
+          <h3>Heading 3 Steady</h3>
+          <p class="lead">Lead paragraph. Inter Regular 20px. The quick brown fox jumps over the lazy dog.</p>
+          <p>Body paragraph. Inter Light 17px. The quick brown fox jumps over the lazy dog. A meticulous approach to high-end event architecture.</p>
+          <span class="chapter-marker">Chapter Marker</span>
+          <p class="caption">Image Caption. Tenor Sans 14px.</p>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Buttons & Actions</div>
+          <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+            <a href="#" class="btn btn-primary">Primary Action</a>
+            <a href="#" class="btn btn-secondary">Secondary Action</a>
+            <a href="#" class="btn btn-ghost">Ghost Link</a>
+          </div>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Badges & Tags</div>
+          <span class="badge-featured">Featured Showcase</span><br>
+          <span class="tag">Editorial</span>
+          <span class="tag">Destination</span>
+          <span class="tag">Floral Design</span>
+        </div>
+
+        <div class="comp-block">
+          <div class="comp-title">Form Elements</div>
+          <div style="max-width: 400px;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" placeholder="Jane Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Event Date</label>
+              <input type="text" class="form-input" placeholder="Autumn 2026">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- VIEW 3: BLOG DETAIL (Ivory) -->
+  <div id="blog" class="view section-ivory">
+    <div class="container-narrow section">
+      <span class="badge-featured" style="margin-bottom: 2rem;">Real Weddings</span>
+      <h1 style="font-size: clamp(2.5rem, 5vw, 4rem);">A Mediterranean <span class="emotional-serif">Symphony</span></h1>
+      <p class="chapter-marker" style="margin-bottom: var(--space-lg);">Bodrum, Turkey &mdash; August 2025</p>
+      
+      <img src="https://billionairewedding.com/legacy/bosphorus-wedding.jpg" alt="Wedding detail" class="cinematic-crop" style="height: 50vh; margin-bottom: var(--space-md);">
+      <p class="caption" style="margin-bottom: var(--space-xl); text-align: center;">The ceremonial setup overlooking the Aegean Sea.</p>
+      
+      <p class="lead">When designing for the coast, the environment demands respect. Our approach was not to compete with the dramatic cliffs, but to frame them.</p>
+      
+      <p>The concept was born from a singular word: flow. From the cascading ivory florals that mirrored the whitecaps of the sea, to the undulating silk of the custom canopy. Every element was chosen to catch the late afternoon breeze.</p>
+      
+      <h3 style="margin-top: var(--space-lg);">The Architecture of Light</h3>
+      <p>As the sun dipped below the horizon, the venue transitioned. We deployed over two thousand pillar candles, creating a grounded constellation that guided guests from the ceremony to the dining terrace.</p>
+      
+      <div class="grid-2" style="margin: var(--space-lg) 0;">
+        <img src="https://billionairewedding.com/legacy/tuscany.jpg" alt="Detail 1">
+        <img src="https://billionairewedding.com/legacy/planner-bg.jpg" alt="Detail 2">
+      </div>
+      
+      <p>The evening culminated in a dining experience beneath a bespoke structure of wrought iron and creeping jasmine, a nod to the region's historic courtyards, yet entirely modern in its execution.</p>
+      
+      <div style="margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--border-ivory); text-align: center;">
+        <span class="tag">Design</span>
+        <span class="tag">Coastal</span>
+        <span class="tag">Summer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: SUITE DETAIL (Split Hero/Body) -->
+  <div id="suite" class="view">
+    <section class="section-black" style="padding-top: var(--space-xl);">
+      <div class="container">
+        <span class="chapter-marker">The Mansion</span>
+        <h1 class="emotional-serif" style="margin-bottom: var(--space-lg);">The Sultan Suite</h1>
+        <img src="https://billionairewedding.com/legacy/mansion-wedding.jpg" alt="Suite interior" class="cinematic-crop">
+      </div>
+    </section>
+    
+    <section class="section-ivory section">
+      <div class="container-narrow">
+        <div class="grid-2" style="align-items: start;">
+          <div>
+            <h3>Refined <br><span class="emotional-serif">Sanctuary</span></h3>
+            <p>Spanning 150 square meters, the Sultan Suite is our crown jewel. Featuring original 19th-century moldings juxtaposed with contemporary minimalist furnishings, it offers the ultimate pre-ceremony retreat.</p>
+          </div>
+          <div>
+            <ul style="list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border-ivory);">
+              <li style="padding: 1rem 0; border-bottom: 1px solid var(--border-ivory); display: flex; justify-content: space-between;">
+                <span>View</span>
+                <span class="emotional-serif">Bosphorus Strait</span>
+              </li>
+              <li style="padding: 1rem 0; border-bottom: 1px solid var(--border-ivory); display: flex; justify-content: space-between;">
+                <span>Occupancy</span>
+                <span class="emotional-serif">Up to 4</span>
+              </li>
+              <li style="padding: 1rem 0; border-bottom: 1px solid var(--border-ivory); display: flex; justify-content: space-between;">
+                <span>Amenities</span>
+                <span class="emotional-serif">Butler Service</span>
+              </li>
+            </ul>
+            <div style="margin-top: 2rem;">
+              <a href="#" class="btn btn-primary">Request Availability</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW 5: CONTACT (Split Screen) -->
+  <div id="contact" class="view">
+    <div class="editorial-grid" style="min-height: 100vh;">
+      <!-- Left side (Ivory form) -->
+      <div class="section-ivory" style="height: 100%; display: flex; flex-direction: column; justify-content: center; padding: var(--space-xl) var(--space-lg);">
+        <div style="max-width: 500px; margin: 0 auto; width: 100%;">
+          <span class="chapter-marker" style="color: var(--black);">Inquiries</span>
+          <h2 style="margin-bottom: var(--space-lg);">Begin the <br><span class="emotional-serif">Dialogue</span></h2>
+          
+          <form>
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Event Type & Location</label>
+              <input type="text" class="form-input">
+            </div>
+            <div class="form-group" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Right side (Black image/info) -->
+      <div class="section-black" style="height: 100%; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-xl) var(--space-lg);">
+        <img src="https://billionairewedding.com/legacy/hero.jpg" alt="Contact background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; z-index: 0;">
+        <div style="position: relative; z-index: 1;">
+          <h3 class="emotional-serif">Atelier Noir</h3>
+        </div>
+        <div style="position: relative; z-index: 1;">
+          <p class="lead">Bosphorus Mansion<br>Istanbul, Turkey</p>
+          <p style="margin-bottom: 0;"><a href="mailto:concierge@ateliernoir.com" class="btn btn-ghost">concierge@ateliernoir.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchView(viewId) {
+      // Hide all views
+      document.querySelectorAll('.view').forEach(el => {
+        el.classList.remove('active');
+      });
+      // Show selected view
+      document.getElementById(viewId).classList.add('active');
+      
+      // Update nav active state
+      document.querySelectorAll('.nav-links button').forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.dataset.target === viewId) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>

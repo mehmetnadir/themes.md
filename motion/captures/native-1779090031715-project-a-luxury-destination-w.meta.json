@@ -1,0 +1,9 @@
+{
+  "source": "native",
+  "agent_id": "gemini",
+  "version": null,
+  "brief": "Project: A luxury destination wedding planning company's website redesign.\n\nBusiness context:\n- Istanbul-based wedding atelier with global reach (Turkey, N.Cyprus, Italy, Greece, Bahamas, Dubai, India).\n- Owns a private Bosphorus mansion (venue + luxury accommodation).\n- Full-service: planning, venue, design, catering, entertainment, logistics.\n- Site scope: homepage, ~75 blog posts, ~138 SEO landing pages, 16 suites, 3 planners, contact.\n\nAudience: affluent international couples (30s–50s).\n\nTHEME DIRECTION (#2 of 5 — independent style): **Botanical Organic Luxury**\n- Soft, organic, garden-inspired aesthetic.\n- Hand-drawn floral / botanical line illustrations as accents.\n- Earth tones: sage, olive, blush, ivory, soft terracotta.\n- Calligraphic script accent font + warm serif body.\n- Watercolor or soft-edge imagery framing; rounded organic shapes.\n\nDeliverable in a SINGLE standalone HTML file:\n1. Full landing page (nav, hero, services, destinations, mansion suites, editorial blog teaser, team, contact CTA, footer).\n2. UI/UX components showcase section with labeled examples of:\n   - Primary, secondary, ghost buttons.\n   - Form inputs (text, email, textarea, select).\n   - Card variants (image, text, suite, blog).\n   - Multi-level navigation + dropdown.\n   - Breadcrumb.\n   - Tag / badge / pill.\n   - Image gallery (3-up, 2-up).\n   - Testimonial / quote block.\n   - Footer.\n3. Mini example sub-pages stacked:\n   - Blog post detail layout.\n   - Suite detail layout.\n   - Contact page layout.\n\nImages: pull from https://billionairewedding.com.\n\nHard requirements:\n- WCAG AA contrast.\n- Mobile-first responsive.\n- Vanilla CSS only, self-contained <style>.\n- Use inline SVG for botanical accents (no external assets).",
+  "captured_at": "2026-05-18T07:40:31.717Z",
+  "exit_code": 0,
+  "duration_ms": 222830
+}

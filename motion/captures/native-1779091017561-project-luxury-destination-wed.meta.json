@@ -1,0 +1,9 @@
+{
+  "source": "native",
+  "agent_id": "gemini",
+  "version": null,
+  "brief": "Project: Luxury destination wedding planning company's website redesign.\n\nTHEME: **Botanical Organic Luxury** (regenerated, CSS-clean)\n\nVisual language:\n- Soft, garden-inspired, organic.\n- Inline SVG hand-drawn florals/leaves as light accents (sparingly).\n- Earth palette: ivory bg, sage primary, soft terracotta accent, blush and deep olive supporting.\n- Cormorant Garamond display + Lora body + ONE optional script accent (Great Vibes) for single hero phrase only.\n- Soft organic shapes only on photo frames (border-radius), NOT on UI controls.\n\nSTRICT CSS RULES (avoid prior render issues):\n- Define ALL CSS custom properties before use; double-check every var() has a definition in :root.\n- No undefined classes; every class referenced in HTML must have a CSS rule.\n- Validate every `clamp()`, `calc()`, `background:` and `border-radius:` syntax.\n- Test grid/flex layouts mobile-first; avoid layout collapse at <768px.\n- All images use object-fit: cover with explicit aspect-ratio.\n- No exotic clip-path shapes on text containers (only on decorative elements).\n\nBusiness context: Istanbul wedding atelier with global reach (Bosphorus mansion + destination services).\n\nDeliverable: ONE standalone HTML file with:\n1. Full landing page (nav, hero, services, destinations, mansion suites, blog teaser, team, CTA, footer).\n2. UI/UX components showcase: buttons (primary/secondary/ghost), form inputs, card variants, multi-level nav + dropdown, breadcrumb, tag/badge, image gallery (3-up/2-up), testimonial, footer.\n3. Mini sub-pages: blog post detail, suite detail, contact page.\n\nImages: pull from https://billionairewedding.com.\n\nRequirements: WCAG AA, mobile-first responsive, vanilla CSS only, self-contained <style>.",
+  "captured_at": "2026-05-18T07:56:57.562Z",
+  "exit_code": 0,
+  "duration_ms": 97195
+}

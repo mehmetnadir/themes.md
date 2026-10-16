@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billionaire Wedding | Luxury Destination Wedding Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C5A059; /* Champagne Gold */
+            --secondary: #1A1A1A; /* Charcoal */
+            --accent: #FDFBF7; /* Ivory */
+            --text: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--white);
+            padding: 15px 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        nav.scrolled .logo {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-nav {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 12px 25px;
+            border-radius: 0;
+            font-size: 0.75rem !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://billionairewedding.com/public/legacy/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            max-width: 900px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 1px solid var(--white);
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--secondary);
+        }
+
+        .btn-gold {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-gold:hover {
+            background: #b38f4d;
+            border-color: #b38f4d;
+            color: var(--white);
+        }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            background: var(--accent);
+        }
+
+        .intro span {
+            display: block;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: var(--white);
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Destinations */
+        .destinations h2 {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 400px;
+            gap: 20px;
+        }
+
+        .dest-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dest-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: var(--white);
+        }
+
+        .dest-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .dest-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .dest-item p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .dest-tall {
+            grid-row: span 2;
+        }
+
+        .dest-wide {
+            grid-column: span 2;
+        }
+
+        /* Mansion Section */
+        .mansion {
+            display: flex;
+            align-items: center;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0;
+        }
+
+        .mansion-content {
+            flex: 1;
+            padding: 100px 5%;
+        }
+
+        .mansion-image {
+            flex: 1;
+            height: 800px;
+            background: url('https://billionairewedding.com/public/legacy/mansion-wedding.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .mansion h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .mansion p {
+            margin-bottom: 40px;
+            opacity: 0.8;
+            max-width: 500px;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+        }
+
+        .stat-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Journal */
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .post-card img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .post-card .category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .post-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .post-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: var(--white);
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .footer-about p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .footer-newsletter h4 {
+            margin-bottom: 25px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            flex: 1;
+            padding: 10px 0;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .services-grid, .journal-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dest-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .section-padding {
+                padding: 60px 5%;
+            }
+            .mansion {
+                flex-direction: column;
+            }
+            .mansion-image {
+                width: 100%;
+                height: 400px;
+            }
+            .services-grid, .journal-grid, .dest-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/905000000000" class="whatsapp-float" target="_blank" aria-label="WhatsApp Us">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <nav id="navbar">
+        <div class="logo">BILLIONAIRE WEDDING</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#mansion">The Mansion</a></li>
+            <li><a href="#journal">Journal</a></li>
+            <li><a href="#contact" class="cta-nav">Book Consultation</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="reveal active">
+            <p>ISTANBUL · DUBAI · LONDON · BEYOND</p>
+            <h1>Crafting Unforgettable Love Stories Worldwide</h1>
+            <a href="#contact" class="btn btn-gold">Explore Our Atelier</a>
+        </div>
+    </header>
+
+    <section class="intro section-padding" id="about">
+        <div class="container reveal">
+            <span>The Atelier</span>
+            <h2>An Istanbul-based wedding architecture firm with a global vision for the extraordinary.</h2>
+            <p>From the historic banks of the Bosphorus to the sun-drenched shores of the Bahamas, we orchestrate bespoke celebrations for the world's most discerning couples.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Full Planning</h3>
+                    <p>End-to-end logistics, vendor management, and guest concierge services for a seamless experience.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Creative Design</h3>
+                    <p>Visual storytelling, floral architecture, and lighting design that transforms spaces into dreams.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Production</h3>
+                    <p>In-house technical support, stage management, and entertainment curation for high-impact events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="destinations section-padding" id="destinations">
+        <div class="container">
+            <h2 class="reveal">Iconic Destinations</h2>
+            <div class="dest-grid">
+                <div class="dest-item dest-tall reveal">
+                    <img src="https://billionairewedding.com/public/legacy/italy.jpg" alt="Italy Wedding">
+                    <div class="dest-overlay">
+                        <p>Europe</p>
+                        <h3>Italy</h3>
+                    </div>
+                </div>
+                <div class="dest-item reveal">
+                    <img src="https://billionairewedding.com/public/legacy/turkey.jpg" alt="Istanbul Wedding">
+                    <div class="dest-overlay">
+                        <p>Middle East</p>
+                        <h3>Istanbul</h3>
+                    </div>
+                </div>
+                <div class="dest-item dest-wide reveal">
+                    <img src="https://billionairewedding.com/public/legacy/dubai.jpg" alt="Dubai Wedding">
+                    <div class="dest-overlay">
+                        <p>Emirates</p>
+                        <h3>Dubai</h3>
+                    </div>
+                </div>
+                <div class="dest-item reveal">
+                    <img src="https://billionairewedding.com/public/legacy/greece.jpg" alt="Greece Wedding">
+                    <div class="dest-overlay">
+                        <p>Mediterranean</p>
+                        <h3>Greece</h3>
+                    </div>
+                </div>
+                <div class="dest-item reveal">
+                    <img src="https://billionairewedding.com/public/legacy/bahamas.jpg" alt="Bahamas Wedding">
+                    <div class="dest-overlay">
+                        <p>Caribbean</p>
+                        <h3>Bahamas</h3>
+                    </div>
+                </div>
+                <div class="dest-item reveal">
+                    <img src="https://billionairewedding.com/public/legacy/indian.jpg" alt="India Wedding">
+                    <div class="dest-overlay">
+                        <p>Asia</p>
+                        <h3>India</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mansion" id="mansion">
+        <div class="mansion-content reveal">
+            <span>Exclusive Venue</span>
+            <h2>The Bosphorus Mansion</h2>
+            <p>Our private waterfront estate in Istanbul offers unparalleled luxury. With 16 bespoke suites and a grand ballroom overlooking the strait, it is the ultimate venue for intimate multi-day celebrations.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <h4>16</h4>
+                    <p>Luxury Suites</p>
+                </div>
+                <div class="stat-item">
+                    <h4>350</h4>
+                    <p>Guest Capacity</p>
+                </div>
+                <div class="stat-item">
+                    <h4>24/7</h4>
+                    <p>Butler Service</p>
+                </div>
+            </div>
+            <br><br>
+            <a href="#" class="btn">Tour The Suites</a>
+        </div>
+        <div class="mansion-image"></div>
+    </section>
+
+    <section class="journal section-padding" id="journal">
+        <div class="container">
+            <div class="journal-header reveal">
+                <div>
+                    <span>Editorial</span>
+                    <h2>The Atelier Journal</h2>
+                </div>
+                <a href="#" class="serif" style="border-bottom: 1px solid var(--primary);">View All Stories</a>
+            </div>
+            
+            <div class="journal-grid">
+                <article class="post-card reveal">
+                    <img src="https://billionairewedding.com/public/legacy/bosphorus-wedding.jpg" alt="Bosphorus Story">
+                    <span class="category">Real Wedding</span>
+                    <h3>A Cinematic Celebration on the Bosphorus</h3>
+                    <p>Experience the magic of Yasmin & Omar's three-day Turkish extravaganza at the Billionaire Mansion.</p>
+                    <a href="#" class="btn btn-gold" style="padding: 10px 20px;">Read More</a>
+                </article>
+                <article class="post-card reveal">
+                    <img src="https://billionairewedding.com/public/legacy/italian.jpg" alt="Tuscany Design">
+                    <span class="category">Design Trends</span>
+                    <h3>Tuscan Minimalism: 2026 Floral Forecast</h3>
+                    <p>How we are reimagining Italian countryside aesthetics for the next generation of global couples.</p>
+                    <a href="#" class="btn btn-gold" style="padding: 10px 20px;">Read More</a>
+                </article>
+                <article class="post-card reveal">
+                    <img src="https://billionairewedding.com/public/legacy/hotel-wedding.jpg" alt="Planning Tips">
+                    <span class="category">Planning</span>
+                    <h3>The Logistics of Luxury: Destination ROI</h3>
+                    <p>Navigating the complex world of international vendor management and luxury event logistics.</p>
+                    <a href="#" class="btn btn-gold" style="padding: 10px 20px;">Read More</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="footer-logo">Billionaire Wedding</span>
+                    <p>Leading the way in global wedding architecture. Istanbul-based, world-travelled, excellence-driven.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">The Mansion</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Destinations</h4>
+                    <ul>
+                        <li><a href="#">Istanbul</a></li>
+                        <li><a href="#">Northern Cyprus</a></li>
+                        <li><a href="#">Tuscany, Italy</a></li>
+                        <li><a href="#">Mykonos, Greece</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>The Newsletter</h4>
+                    <p style="font-size: 0.8rem; margin-bottom: 20px; opacity: 0.6;">Subscribe for exclusive travel guides and wedding inspiration.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Billionaire Wedding Atelier. All Rights Reserved.</p>
+                <p>Designed for the extraordinary.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

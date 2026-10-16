@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billionaire Wedding | Luxury Destination Wedding Planners</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
+        
+        :root {
+            --color-gold: #C5A059;
+            --color-charcoal: #222222;
+            --color-cream: #FAF9F6;
+            --color-sand: #EAE6DF;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-charcoal);
+            background-color: var(--color-cream);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .btn-primary {
+            background-color: var(--color-charcoal);
+            color: white;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-gold);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--color-charcoal);
+            color: var(--color-charcoal);
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.75rem;
+            padding: 1rem 2rem;
+            display: inline-block;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-charcoal);
+            color: white;
+        }
+
+        .nav-link {
+            position: relative;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 400;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-charcoal);
+            transition: width 0.4s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-hover-zoom {
+            overflow: hidden;
+        }
+        
+        .image-hover-zoom img {
+            transition: transform 0.8s ease;
+        }
+        
+        .image-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-[#C5A059] selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="hidden md:flex space-x-8">
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+            </div>
+            
+            <a href="#" class="text-center group">
+                <div class="serif text-2xl tracking-widest uppercase">Billionaire Wedding</div>
+                <div class="text-[0.6rem] tracking-[0.3em] text-gray-500 uppercase mt-1">Istanbul & Beyond</div>
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#mansion" class="nav-link">The Mansion</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-charcoal">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-white text-center">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Elegant luxury wedding setup" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl px-6 pt-20">
+            <span class="block text-sm tracking-[0.3em] uppercase mb-6 fade-in-up">Curating Extraordinary Legacies</span>
+            <h1 class="text-5xl md:text-7xl font-light serif mb-8 leading-tight fade-in-up delay-1">Unrivaled Celebrations <br/><span class="italic text-[#C5A059]">Worldwide</span></h1>
+            <p class="text-lg md:text-xl font-light mb-12 max-w-2xl mx-auto opacity-90 fade-in-up delay-2">We are a premier wedding atelier dedicated to affluent international couples, crafting impeccable events from our Bosphorus headquarters to the world's most coveted destinations.</p>
+            <div class="fade-in-up delay-3">
+                <a href="#contact" class="btn-primary border border-white hover:border-[#C5A059] bg-transparent backdrop-blur-sm mr-4">Inquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-24 md:py-32 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Wedding Details" class="w-full h-auto object-cover shadow-2xl" />
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-sm tracking-[0.2em] text-gray-500 uppercase mb-4">Our Philosophy</h2>
+                <h3 class="text-4xl md:text-5xl serif mb-8 leading-tight">Masterpieces of <br/>Design & Logistics</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                    Based in Istanbul, our atelier blends transcontinental heritage with a modern, global perspective. We understand that a destination wedding is more than an event—it is a multi-day immersive experience for you and your esteemed guests.
+                </p>
+                <p class="text-gray-600 mb-10 leading-relaxed font-light">
+                    From orchestrating intricate logistics in the Bahamas to styling palatial venues in Italy, our approach ensures your celebration is as effortless as it is breathtaking.
+                </p>
+                <a href="#services" class="btn-outline">Discover Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Mansion Highlight -->
+    <section id="mansion" class="py-24 bg-[var(--color-sand)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <h2 class="text-sm tracking-[0.2em] text-gray-500 uppercase mb-4">Exclusive Venue</h2>
+                    <h3 class="text-4xl md:text-5xl serif mb-8 leading-tight">The Bosphorus Mansion</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                        Unique among wedding planners, we proudly own a private mansion situated on the serene shores of the Bosphorus. Serving as both a magnificent venue for intimate luxury celebrations and unparalleled accommodation for you and your VIP guests.
+                    </p>
+                    <ul class="space-y-4 mb-10 font-light text-gray-600">
+                        <li class="flex items-center"><span class="text-[#C5A059] mr-3">✦</span> 16 Luxury Suites</li>
+                        <li class="flex items-center"><span class="text-[#C5A059] mr-3">✦</span> Waterfront Terraces</li>
+                        <li class="flex items-center"><span class="text-[#C5A059] mr-3">✦</span> Private Chef & Butler Service</li>
+                        <li class="flex items-center"><span class="text-[#C5A059] mr-3">✦</span> In-house Spa & Retreat</li>
+                    </ul>
+                    <a href="#" class="btn-primary">Explore The Mansion</a>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mansion Interior" class="w-full h-64 object-cover mt-8" />
+                        <img src="https://images.unsplash.com/photo-1577902522851-e7cb2818610d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bosphorus View" class="w-full h-80 object-cover" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section id="destinations" class="py-24 md:py-32 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-sm tracking-[0.2em] text-gray-500 uppercase mb-4">A World of Possibilities</h2>
+            <h3 class="text-4xl md:text-5xl serif">Curated Destinations</h3>
+        </div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Istanbul -->
+            <a href="#" class="group block md:col-span-2 relative h-96 image-hover-zoom">
+                <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Istanbul Wedding" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/30 transition duration-500 group-hover:bg-black/20"></div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h4 class="text-3xl serif mb-2">Istanbul & The Bosphorus</h4>
+                    <span class="text-xs tracking-widest uppercase flex items-center">Explore <span class="ml-2">→</span></span>
+                </div>
+            </a>
+            
+            <!-- Italy -->
+            <a href="#" class="group block relative h-96 image-hover-zoom">
+                <img src="https://images.unsplash.com/photo-1516483638261-f40af5a52c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Italy Wedding" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/30 transition duration-500 group-hover:bg-black/20"></div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h4 class="text-3xl serif mb-2">Italy</h4>
+                    <span class="text-xs tracking-widest uppercase flex items-center">Explore <span class="ml-2">→</span></span>
+                </div>
+            </a>
+
+            <!-- Greece -->
+            <a href="#" class="group block relative h-96 image-hover-zoom">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Greece Wedding" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/30 transition duration-500 group-hover:bg-black/20"></div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h4 class="text-3xl serif mb-2">Greece</h4>
+                    <span class="text-xs tracking-widest uppercase flex items-center">Explore <span class="ml-2">→</span></span>
+                </div>
+            </a>
+
+            <!-- Bahamas / Dubai -->
+            <a href="#" class="group block md:col-span-2 relative h-96 image-hover-zoom">
+                <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Bahamas Wedding" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/30 transition duration-500 group-hover:bg-black/20"></div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <h4 class="text-3xl serif mb-2">The Bahamas & Beyond</h4>
+                    <span class="text-xs tracking-widest uppercase flex items-center">Explore <span class="ml-2">→</span></span>
+                </div>
+            </a>
+        </div>
+        <div class="text-center mt-12">
+            <a href="#" class="nav-link text-sm font-medium">View All Locations</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-sm tracking-[0.2em] text-gray-500 uppercase mb-4">Our Expertise</h2>
+                <h3 class="text-4xl md:text-5xl serif">Comprehensive Planning</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-500 bg-[var(--color-cream)]">
+                    <div class="text-4xl text-[#C5A059] mb-6 serif italic">01</div>
+                    <h4 class="text-xl serif mb-4">Full-Service Production</h4>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">
+                        End-to-end orchestration of your wedding weekend. From welcome dinners to farewell brunches, we manage budgets, timelines, and every intricate detail.
+                    </p>
+                </div>
+                
+                <div class="p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-500 bg-[var(--color-cream)]">
+                    <div class="text-4xl text-[#C5A059] mb-6 serif italic">02</div>
+                    <h4 class="text-xl serif mb-4">Design & Styling</h4>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">
+                        Translating your vision into an immersive aesthetic. We curate floristry, bespoke structures, lighting, and tablescapes that exude refined elegance.
+                    </p>
+                </div>
+                
+                <div class="p-8 border border-gray-100 hover:shadow-xl transition-shadow duration-500 bg-[var(--color-cream)]">
+                    <div class="text-4xl text-[#C5A059] mb-6 serif italic">03</div>
+                    <h4 class="text-xl serif mb-4">Global Sourcing</h4>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">
+                        Leveraging our international network to secure elite venues, Michelin-caliber catering, and world-class entertainment anywhere on the globe.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-32 bg-[var(--color-charcoal)] text-white text-center px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Floral background" class="w-full h-full object-cover" />
+        </div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <h2 class="text-4xl md:text-6xl serif mb-6">Let's Create History</h2>
+            <p class="text-gray-300 mb-10 font-light leading-relaxed text-lg">
+                We accept a limited number of commissions each year to ensure uncompromising quality. Schedule a private consultation to discuss your vision.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#" class="btn-primary border border-white hover:border-transparent hover:bg-white hover:text-[var(--color-charcoal)]">Contact via WhatsApp</a>
+                <a href="#" class="btn-outline border-white text-white hover:bg-white hover:text-[var(--color-charcoal)]">Submit Inquiry Form</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 px-6 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="block mb-6">
+                    <div class="serif text-2xl tracking-widest uppercase">Billionaire Wedding</div>
+                    <div class="text-[0.6rem] tracking-[0.3em] text-gray-500 uppercase mt-1">Istanbul & Beyond</div>
+                </a>
+                <p class="text-gray-500 font-light text-sm max-w-sm leading-relaxed">
+                    A luxury destination wedding planning atelier designing extraordinary celebrations worldwide. Proud owners of a private Bosphorus mansion for exclusive events.
+                </p>
+            </div>
+            
+            <div>
+                <h5 class="text-xs font-semibold tracking-widest uppercase mb-6">Explore</h5>
+                <ul class="space-y-3 text-sm text-gray-500 font-light">
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Services</a></li>
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Destinations</a></li>
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">The Mansion</a></li>
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Journal</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h5 class="text-xs font-semibold tracking-widest uppercase mb-6">Connect</h5>
+                <ul class="space-y-3 text-sm text-gray-500 font-light">
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Instagram</a></li>
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Pinterest</a></li>
+                    <li><a href="#" class="hover:text-[var(--color-charcoal)] transition">Press Inquiries</a></li>
+                    <li class="pt-4"><a href="mailto:hello@billionairewedding.com" class="text-black border-b border-black pb-1">hello@billionairewedding.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 font-light border-t border-gray-100 pt-8">
+            <p>&copy; 2026 Billionaire Wedding. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-gray-600">Privacy Policy</a>
+                <a href="#" class="hover:text-gray-600">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
